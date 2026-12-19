@@ -21,7 +21,7 @@ kernel has: the framekernel, kernelets and Graft.
    matters most (agent sandboxing, confidential computing). How it gets
    there (the framekernel) is left to the innovations. Two actions: *View the
    code* and *Read the docs*. A gallery of Asterinas NixOS screenshots shows
-   it running real software. An announcement chip points to Kernelets.
+   it running real software.
 2. **Why Asterinas.** Four features: safety, performance, generality,
    compatibility.
 3. **Rethinking the OS kernel in Rust.** The lead opens with Alan Perlis's

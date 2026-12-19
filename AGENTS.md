@@ -50,7 +50,5 @@ make book             # build the docs into _site/book (needs mdbook 0.5.2)
   lags the site. Update it only when asked.
 
 **Repository**
-- Never commit `idea.md`, `tmp.md` or `materials/`: local notes and
-  unpublished papers (they are in `.gitignore`).
 - `.claude/settings.json` turns off Claude Code's commit and PR attribution:
   commits carry no "Co-Authored-By" trailer.

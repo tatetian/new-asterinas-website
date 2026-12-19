@@ -19,12 +19,6 @@ tools/thank-you/.cache/
 # Personal Claude Code settings (the shared ones are .claude/settings.json)
 .claude/settings.local.json
 
-# Local notes and source material, never committed: materials/ holds
-# unpublished papers and slides.
-idea.md
-tmp.md
-materials/
-
 # Editors and operating systems
 .DS_Store
 *.swp

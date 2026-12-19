@@ -4,10 +4,6 @@
 # their neighbors (see the style guide, "Chinese pages").
 
 en:
-  announce:
-    badge: Soon
-    text: "Kernelets: an Asterinas kernel for every agent sandbox"
-    url: "#kernelets"
   title: "Toward a production&#8209;grade, Linux&#8209;compatible OS kernel in Rust"
   lead: Asterinas is a memory-safe kernel that runs Linux programs unmodified. It aims to be a drop-in replacement for Linux where security matters most, such as agent sandboxing and confidential computing.
   cta_code: View the code
@@ -105,7 +101,7 @@ en:
       kernel: Kernel
       hardware: Hardware
       apps: Linux applications
-      abi: Linux ABI · 240+ system calls
+      abi: Linux ABI · unmodified binaries
       aster: Asterinas kernel
       services: [System calls, Processes, Scheduling, Virtual memory, File systems, Networking, IPC, Device drivers]
       calls: Safe API calls
@@ -159,10 +155,6 @@ en:
         - { sw: fast, t: Fast I/O paths }
 
 zh:
-  announce:
-    badge: 即将发布
-    text: "Kernelet：为每个智能体沙箱提供一个星绽内核"
-    url: "#kernelets"
   title: "迈向<wbr>生产级、<wbr>兼容&nbsp;Linux&nbsp;的 Rust 操作系统<wbr>内核"
   lead: 星绽是一个内存安全的操作系统内核，无需修改即可运行 Linux 程序。它的目标是在安全要求最高的场景中直接替代 Linux，例如智能体沙箱和机密计算。
   cta_code: 查看代码
@@ -260,7 +252,7 @@ zh:
       kernel: 内核态
       hardware: 硬件
       apps: Linux 应用
-      abi: Linux ABI · 240 多个系统调用
+      abi: Linux ABI · 程序无需修改
       aster: 星绽内核
       services: [系统调用, 进程, 调度, 虚拟内存, 文件系统, 网络, 进程间通信, 设备驱动]
       calls: 安全 API 调用
