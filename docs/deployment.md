@@ -8,16 +8,21 @@ The site is built and published by GitHub Actions, with GitHub Pages.
 to `main`, on demand (*Actions › Deploy the website › Run workflow*), and
 after each nightly Thank-you update. It:
 
-1. builds the site with Jekyll (`make build`), with the base path GitHub
+1. looks up the kernel repository's star count and writes it to
+   `_data/github.yml`, so the GitHub buttons are right even for visitors
+   whose browser can't reach GitHub's API (rate-limited or blocked); the
+   count is refreshed at least nightly, by the deploy that follows the
+   Thank-you update;
+2. builds the site with Jekyll (`make build`), with the base path GitHub
    Pages reports: empty for a user site such as `asterinas.github.io`,
    `/<repository>` for a project site;
-2. checks out `book/` and `osdk/` from the latest `asterinas/asterinas`, and
+3. checks out `book/` and `osdk/` from the latest `asterinas/asterinas`, and
    builds the Asterinas Book with this repository's theme into `_site/book`
    (`make book`, with mdbook 0.5.2 and mdbook-mermaid 0.17.0, the versions
    the asterinas repository pins);
-3. checks every internal link (`tools/check-links.py`), and stops if one is
+4. checks every internal link (`tools/check-links.py`), and stops if one is
    broken;
-4. publishes `_site`.
+5. publishes `_site`.
 
 **`.github/workflows/thank-you.yml` — Thank-you data.** Runs every night at
 02:17 Beijing time. It updates the contribution data

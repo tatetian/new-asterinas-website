@@ -35,12 +35,11 @@ plugins:
 feed:
   path: feed.xml
 
-# Shown when JavaScript or the GitHub API is unavailable.
+# The kernel's repository. Its star count is in _data/github.yml.
 github:
   repo: asterinas/asterinas
   url: https://github.com/asterinas/asterinas
   releases: https://github.com/asterinas/asterinas/releases
-  stars_fallback: "4k+"
 
 links:
   book: /book/

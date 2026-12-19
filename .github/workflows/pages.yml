@@ -51,6 +51,20 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
+      # The star count on the GitHub buttons, current as of this build, so
+      # the page is right even where the browser can't reach GitHub's API.
+      # If the lookup fails, the committed count in _data/github.yml stays.
+      - name: Look up the star count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if stars=$(gh api repos/asterinas/asterinas --jq .stargazers_count); then
+            printf '# Written at build time by .github/workflows/pages.yml.\nstars: %s\n' "$stars" > _data/github.yml
+            echo "Stars: $stars"
+          else
+            echo "::warning::Could not look up the star count; the committed one stays."
+          fi
+
       - name: Build the website
         run: make build BASEURL="${{ steps.pages.outputs.base_path }}"
 

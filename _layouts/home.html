@@ -12,7 +12,7 @@ layout: default
       <h1 class="t-display hero__title" id="hero-title">{{ h.title }}</h1>
       <p class="t-lead hero__lead">{{ h.lead }}</p>
       <div class="hero__actions">
-        <a class="btn btn--primary repo" href="{{ site.github.url }}">{% include icon.html name="github" %}{{ h.cta_code }}<span class="repo__count">{% include icon.html name="star" %}<span data-stars>{{ site.github.stars_fallback }}</span></span></a>
+        <a class="btn btn--primary repo" href="{{ site.github.url }}">{% include icon.html name="github" %}{{ h.cta_code }}<span class="repo__count">{% include icon.html name="star" %}<span data-stars>{% include stars.html %}</span></span></a>
         <a class="btn btn--secondary" href="{{ site.links.book | relative_url }}">{% include icon.html name="docs" %}{{ h.cta_docs }}</a>
       </div>
     </div>

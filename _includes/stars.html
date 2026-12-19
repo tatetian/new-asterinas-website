@@ -1,0 +1,8 @@
+{%- comment -%}
+  The repository's star count, from _data/github.yml, shortened the way
+  site.js shortens the live count: 987, 5.2k, 12k.
+{%- endcomment -%}
+{%- assign n = site.data.github.stars | plus: 0 -%}
+{%- if n >= 10000 -%}{{ n | divided_by: 1000.0 | round }}k
+{%- elsif n >= 1000 -%}{{ n | divided_by: 100.0 | round | divided_by: 10.0 | remove: ".0" }}k
+{%- else -%}{{ n }}{%- endif -%}

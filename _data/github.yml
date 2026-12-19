@@ -1,0 +1,6 @@
+# The star count of asterinas/asterinas, shown on the GitHub buttons
+# (_includes/stars.html). CI rewrites this file with the current count before
+# every build (.github/workflows/pages.yml), so the committed value only
+# serves local builds. In the browser, site.js updates it again when GitHub's
+# API answers.
+stars: 5218

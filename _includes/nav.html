@@ -22,7 +22,7 @@
         {%- endfor %}
       </ul>
     </details>
-    <a class="btn btn--secondary btn--sm repo" href="{{ site.github.url }}">{% include icon.html name="github" %}{{ t.github }}<span class="repo__count">{% include icon.html name="star" %}<span data-stars>{{ site.github.stars_fallback }}</span></span></a>
+    <a class="btn btn--secondary btn--sm repo" href="{{ site.github.url }}">{% include icon.html name="github" %}{{ t.github }}<span class="repo__count">{% include icon.html name="star" %}<span data-stars>{% include stars.html %}</span></span></a>
     <button class="site-nav__menu" type="button" aria-expanded="false" aria-label="{{ t.nav.open }}" data-label-open="{{ t.nav.open }}" data-label-close="{{ t.nav.close }}">{% include icon.html name="menu" %}</button>
   </div>
   <div class="site-nav__sheet">
@@ -30,6 +30,6 @@
     <a href="{{ site.links.book | relative_url }}">{{ t.nav.docs }}</a>
     <a href="{{ pre | append: '/blog/' | relative_url }}">{{ t.nav.blog }}</a>
     <a href="{{ pre | append: '/thank-you/' | relative_url }}">{{ t.nav.thanks }}</a>
-    <a class="btn btn--primary repo" href="{{ site.github.url }}">{% include icon.html name="github" %}{{ t.star_on_github }}<span class="repo__count">{% include icon.html name="star" %}<span data-stars>{{ site.github.stars_fallback }}</span></span></a>
+    <a class="btn btn--primary repo" href="{{ site.github.url }}">{% include icon.html name="github" %}{{ t.star_on_github }}<span class="repo__count">{% include icon.html name="star" %}<span data-stars>{% include stars.html %}</span></span></a>
   </div>
 </header>
