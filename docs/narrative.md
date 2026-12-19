@@ -16,7 +16,10 @@ kernel has: the framekernel, kernelets and Graft.
 ## The landing page, top to bottom
 
 1. **Hero.** "Toward a production-grade, Linux-compatible OS kernel in Rust".
-   The lead says what Asterinas is in one sentence. Two actions: *View the
+   The lead makes the case: a memory-safe kernel that runs Linux programs
+   unmodified, aiming to be a drop-in replacement for Linux where security
+   matters most (agent sandboxing, confidential computing). How it gets
+   there (the framekernel) is left to the innovations. Two actions: *View the
    code* and *Read the docs*. A gallery of Asterinas NixOS screenshots shows
    it running real software. An announcement chip points to Kernelets.
 2. **Why Asterinas.** Four features: safety, performance, generality,

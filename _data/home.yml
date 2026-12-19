@@ -9,7 +9,7 @@ en:
     text: "Kernelets: an Asterinas kernel for every agent sandbox"
     url: "#kernelets"
   title: "Toward a production&#8209;grade, Linux&#8209;compatible OS kernel in Rust"
-  lead: Asterinas is a memory-safe kernel that runs Linux programs unmodified, built on the framekernel architecture.
+  lead: Asterinas is a memory-safe kernel that runs Linux programs unmodified. It aims to be a drop-in replacement for Linux where security matters most, such as agent sandboxing and confidential computing.
   cta_code: View the code
   cta_docs: Read the docs
   shots:
@@ -164,7 +164,7 @@ zh:
     text: "Kernelet：为每个智能体沙箱提供一个星绽内核"
     url: "#kernelets"
   title: "迈向<wbr>生产级、<wbr>兼容&nbsp;Linux&nbsp;的 Rust 操作系统<wbr>内核"
-  lead: 星绽是一个内存安全的操作系统内核，基于框内核架构，无需修改即可运行 Linux 程序。
+  lead: 星绽是一个内存安全的操作系统内核，无需修改即可运行 Linux 程序。它的目标是在安全要求最高的场景中直接替代 Linux，例如智能体沙箱和机密计算。
   cta_code: 查看代码
   cta_docs: 阅读文档
   shots:
