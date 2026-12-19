@@ -12,34 +12,25 @@
 #
 # or a placeholder (`placeholder: true`), drawn as a gray "Sponsor A" tile.
 #
-# The tiers are not decided yet, so both tiers hold placeholders. The known
-# sponsors are listed under `unassigned` with their logos ready: move each one
-# into a tier when the decision is made, then delete the placeholders.
-
 lead:
-  - placeholder: true
-  - placeholder: true
-  - placeholder: true
-
-sponsors:
-  - placeholder: true
-  - placeholder: true
-  - placeholder: true
-  - placeholder: true
-  - placeholder: true
-
-unassigned:
   - name: Ant Group
     name_zh: 蚂蚁集团
     url: https://www.antgroup.com/en
     logo: ant-group
+  - name: TLAIC
+    name_zh: 北京通明湖中心
+    url: https://tlaic.ac.cn/
+    # Monochrome exports of https://tlaic.ac.cn/assets/logo-CHgh2SeW.svg
+    logo: tlaic
+
+sponsors:
   - name: Fudan University
     name_zh: 复旦大学
     url: https://www.fudan.edu.cn/en/
     logo: fudan-university
     k: 1.1
-  - name: Intel
-    name_zh: 英特尔
+  - name: Intel Corporation
+    name_zh: 英特尔公司
     url: https://www.intel.com/
     logo: intel
     k: 0.88
@@ -53,6 +44,8 @@ unassigned:
     url: https://www.sustech.edu.cn/en/
     logo: sustech
     k: 0.94
-  - name: TLAIC
-    url: https://tlaic.ac.cn/
-    logo: tlaic
+  - name: UnionTech
+    name_zh: 统信软件
+    url: https://www.uniontech.com/
+    # Monochrome exports of https://www.uniontech.com/statics/home/images/logo-1.svg
+    logo: uniontech

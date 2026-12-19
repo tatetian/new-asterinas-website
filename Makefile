@@ -4,8 +4,8 @@
 # `make book` also needs mdbook 0.5.2 and mdbook-mermaid 0.17.0, the versions
 # the asterinas repository pins.
 
-HOST      ?= 127.0.0.1
-PORT      ?= 4000
+HOST      ?= 0.0.0.0
+PORT      ?= 3000
 BASEURL   ?=
 ASTERINAS ?= .asterinas
 SITE      := _site

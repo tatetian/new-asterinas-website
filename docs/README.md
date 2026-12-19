@@ -20,12 +20,8 @@ Tools have their own READMEs, next to their code:
 
 ## Open questions
 
-Placeholders still on the site, waiting for a decision:
+Decisions still to make:
 
-- **Sponsors:** which organizations are lead sponsors and which are
-  sponsors, and their logos (SVG preferred). Both tiers show placeholders.
-- **Board:** each member's affiliation and Chinese name. Affiliations read
-  "Affiliation", and Chinese pages show the names in English.
 - **Thank-you page:** the list of organizations and email domains that
   credit contributors to them (`tools/thank-you/config.toml`).
 - **Home:** whether this repository replaces `asterinas/asterinas.github.io`

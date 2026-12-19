@@ -6,31 +6,35 @@
 # `portrait-none`, a plain silhouette for a seat whose portrait isn't ready.
 # Portraits are never raw photos.
 #
-# Affiliations, and the names in Chinese (name_zh), are still to come; a
-# Chinese page shows the English name until name_zh is set.
+# Names and affiliations are localized with name_zh and affiliation_zh.
 
 - role: chair
   name: Tao Wei
-  affiliation: Affiliation
-  affiliation_zh: 所属单位
+  name_zh: 韦韬
+  affiliation: Ant Group
+  affiliation_zh: 蚂蚁集团
   portrait: tao-wei.webp
 - role: chair
   name: Tao Xie
-  affiliation: Affiliation
-  affiliation_zh: 所属单位
+  name_zh: 谢涛
+  affiliation: TLAIC & Peking University
+  affiliation_zh: 北京通明湖中心
   portrait: tao-xie.webp
 - role: member
-  name: Yao Guo
-  affiliation: Affiliation
-  affiliation_zh: 所属单位
+  name: Guo Yao
+  name_zh: 郭耀
+  affiliation: Peking University
+  affiliation_zh: 北京大学
   portrait: yao-guo.webp
 - role: member
   name: Yaohua Wang
-  affiliation: Affiliation
-  affiliation_zh: 所属单位
+  name_zh: 王耀华
+  affiliation: UnionTech
+  affiliation_zh: 统信软件
   portrait: yaohua-wang.webp
 - role: member
   name: Shoumeng Yan
-  affiliation: Affiliation
-  affiliation_zh: 所属单位
+  name_zh: 闫守孟
+  affiliation: Ant Group
+  affiliation_zh: 蚂蚁集团
   portrait: shoumeng-yan.webp
