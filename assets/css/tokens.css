@@ -1,0 +1,121 @@
+/* Asterinas design tokens · v1.2 · 2026-12
+   One file of CSS custom properties. Light and dark values live side by side
+   through light-dark(); the root's color-scheme picks one.
+   - Default: follow the OS (prefers-color-scheme).
+   - <html data-theme="light|dark"> forces a theme.
+   - <html lang="zh-CN"> (or any element with lang="zh…") switches the type
+     stack and sizes to the Chinese settings at the end of this file. */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── Neutrals ─────────────────────────────────────────────── */
+  --paper:      light-dark(#ffffff, #0c0d12); /* page ground */
+  --paper-2:    light-dark(#f4f5f7, #14161d); /* alternate bands, code, inputs */
+  --paper-3:    light-dark(#eceef2, #1c1f28); /* hardware boxes in figures, hover */
+  --ink:        light-dark(#0b0d1a, #f2f3f7); /* headings, body text */
+  --ink-2:      light-dark(#4b5064, #a7abba); /* secondary text, leads */
+  --ink-3:      light-dark(#666b80, #8a8fa0); /* captions, metadata */
+  --line:       light-dark(#e4e6ec, #242734); /* hairlines, dividers */
+  --line-2:     light-dark(#c9ccd6, #393d4d); /* control borders, figure outlines */
+
+  /* ── Aster blue: the brand field ──────────────────────────── */
+  --aster:       #1937ff;                      /* logo blue; fields, primary actions */
+  --aster-hover: light-dark(#0f26d6, #3a55ff);
+  --aster-tint:  light-dark(#eef1ff, #12163a); /* safe-Rust fill in figures, soft bands */
+  --aster-soft:  light-dark(#dde3ff, #1b2263); /* secondary blue fill, spokes */
+  --aster-light: #8c9cff;                      /* blue on dark grounds */
+  --aster-line:  light-dark(#1937ff, #5a72ff); /* blue strokes and bars: ≥3:1 on paper and paper-2 */
+  --on-aster:    #ffffff;                      /* text on --aster (6.9:1) */
+  --on-aster-2:  #c9d1ff;                      /* secondary text on --aster (4.6:1) */
+  --link:        light-dark(#1937ff, #8c9cff);
+
+  /* ── Ember: unsafe code, and nothing else ─────────────────── */
+  --ember:      #ff6a1a;                       /* marks and fills only, never body text */
+  --ember-ink:  light-dark(#b83d00, #ff8a4c);  /* ember as text */
+  --ember-tint: light-dark(#fff0e8, #2e1609);
+  --on-ember:   #0b0d1a;                       /* text on --ember (6.8:1) */
+
+  /* ── Night: code blocks and terminals in both themes ──────── */
+  --night:      light-dark(#0b0d1a, #05060a);
+  --on-night:   #e8eaf2;
+  --on-night-2: #9aa0b4;
+  --code-key:   #8c9cff;
+  --code-str:   #ffb38a;
+  --code-type:  #7ee7ff;
+  --code-com:   #7f869c;
+
+  /* ── Logo gradient (the mark only) ────────────────────────── */
+  --logo-blue: #1937ff;
+  --logo-cyan: #00f7ff;
+
+  --focus: light-dark(#1937ff, #8c9cff);
+
+  /* ── Type ─────────────────────────────────────────────────── */
+  /* Latin comes from the self-hosted fonts (css/fonts.css). Han characters
+     fall through to the system's Chinese UI font: PingFang SC on Apple,
+     Microsoft YaHei on Windows, Noto Sans CJK SC on Android and Linux. */
+  --font-sans:  "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+                "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+                "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
+
+  --fs-display: clamp(34px, 6vw, 80px);
+  --fs-h1:      clamp(36px, 4.4vw, 56px);
+  --fs-h2:      clamp(28px, 3vw, 40px);
+  --fs-h3:      clamp(21px, 1.9vw, 24px);
+  --fs-h4:      18px;
+  --fs-lead:    clamp(18px, 1.5vw, 21px);
+  --fs-body:    17px;
+  --fs-small:   15px;
+  --fs-caption: 13px;
+  --fs-quote:   clamp(28px, 3.2vw, 44px);
+  --fs-code:    14px;
+
+  /* ── Space (4px base) ─────────────────────────────────────── */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* ── Radius ───────────────────────────────────────────────── */
+  --r-s: 6px;      /* code chips, small boxes */
+  --r-m: 12px;     /* cards, code blocks, screenshots */
+  --r-l: 20px;     /* large panels, figure frames */
+  --r-pill: 999px; /* buttons, badges, logo chips */
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  --content: 1200px;
+  --prose: 680px;
+  --gutter: clamp(16px, 5vw, 48px);
+  --nav-h: 64px;
+
+  /* ── Elevation: screenshots only ──────────────────────────── */
+  --shadow-window: 0 1px 2px rgb(11 13 26 / .10), 0 28px 56px -20px rgb(11 13 26 / .45);
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-1: 140ms;
+  --dur-2: 260ms;
+}
+
+@media (max-width: 600px) {
+  :root { --fs-body: 16px; --nav-h: 56px; }
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* ── Chinese ──────────────────────────────────────────────────
+   Same colors, space and components. Only the type changes:
+   - "Instrument Sans ZH" leaves · — “ ” … to the Chinese font, so they
+     set full-width;
+   - Han characters are larger and denser than Latin at the same size, so
+     the display sizes step down. */
+[lang|="zh"] {
+  --font-sans:  "Instrument Sans ZH", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                "Noto Sans CJK SC", "Source Han Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --fs-display: clamp(32px, 5.2vw, 68px);
+  --fs-h1:      clamp(32px, 4vw, 50px);
+  --fs-h2:      clamp(26px, 2.7vw, 36px);
+  --fs-quote:   clamp(24px, 2.6vw, 36px);
+}

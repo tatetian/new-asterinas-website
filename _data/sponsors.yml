@@ -1,0 +1,58 @@
+# Sponsors, in two tiers. The Thank-you section of the landing page renders
+# `lead` in large tiles and `sponsors` in small ones. Within a tier, list
+# organizations alphabetically by English name: the page keeps this order.
+#
+# An entry is either a real organization:
+#
+#   - name: Peking University        # English name, used as alt text
+#     name_zh: 北京大学                # optional; alt text on Chinese pages
+#     url: https://english.pku.edu.cn/
+#     logo: peking-university        # assets/sponsors/<logo>-ink.png and -white.png
+#     k: 1.14                        # optional optical-size correction (1 = none)
+#
+# or a placeholder (`placeholder: true`), drawn as a gray "Sponsor A" tile.
+#
+# The tiers are not decided yet, so both tiers hold placeholders. The known
+# sponsors are listed under `unassigned` with their logos ready: move each one
+# into a tier when the decision is made, then delete the placeholders.
+
+lead:
+  - placeholder: true
+  - placeholder: true
+  - placeholder: true
+
+sponsors:
+  - placeholder: true
+  - placeholder: true
+  - placeholder: true
+  - placeholder: true
+  - placeholder: true
+
+unassigned:
+  - name: Ant Group
+    name_zh: 蚂蚁集团
+    url: https://www.antgroup.com/en
+    logo: ant-group
+  - name: Fudan University
+    name_zh: 复旦大学
+    url: https://www.fudan.edu.cn/en/
+    logo: fudan-university
+    k: 1.1
+  - name: Intel
+    name_zh: 英特尔
+    url: https://www.intel.com/
+    logo: intel
+    k: 0.88
+  - name: Peking University
+    name_zh: 北京大学
+    url: https://english.pku.edu.cn/
+    logo: peking-university
+    k: 1.14
+  - name: SUSTech
+    name_zh: 南方科技大学
+    url: https://www.sustech.edu.cn/en/
+    logo: sustech
+    k: 0.94
+  - name: TLAIC
+    url: https://tlaic.ac.cn/
+    logo: tlaic

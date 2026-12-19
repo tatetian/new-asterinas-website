@@ -1,0 +1,41 @@
+---
+layout: default
+nav: thanks
+---
+{%- include lang.html -%}
+{%- assign k = site.data.thanks[page.lang] -%}
+<section class="thanks-page">
+  <div class="container">
+    <div class="thanks" data-src="{{ '/assets/data/thank-you.json' | relative_url }}">
+      <header class="thanks-head">
+        <h1 class="t-h1">{{ k.title }}</h1>
+        <p class="t-lead" id="contrib-sum">{{ k.lead_fallback }}</p>
+        <div class="segmented" role="tablist" aria-label="{{ k.period_label }}" id="periods"></div>
+        <p class="data-note"><span id="data-date">{{ k.updated_nightly }}</span><span>{{ k.score_rule }}</span><a href="#method">{{ k.how }}</a></p>
+      </header>
+      <section class="thanks__part" aria-labelledby="orgs-title">
+        <div class="thanks__part-head"><h2 class="t-h3" id="orgs-title">{{ k.orgs_title }}</h2><p>{{ k.orgs_note }}</p></div>
+        <ol class="orgs" id="orgs"></ol>
+      </section>
+      <section class="thanks__part" aria-labelledby="people-title">
+        <div class="thanks__part-head"><h2 class="t-h3" id="people-title">{{ k.people_title }}</h2><span id="org-filter"></span></div>
+        <ol class="ranking" id="ranking"></ol>
+        <button class="btn btn--secondary btn--sm ranking-more" type="button" id="ranking-more" hidden></button>
+      </section>
+      <noscript><p class="thanks-empty"><a href="{{ '/assets/data/thank-you.json' | relative_url }}">thank-you.json</a></p></noscript>
+    </div>
+
+    <section class="thanks-method band" id="method" aria-labelledby="method-title">
+      <h2 class="t-h2" id="method-title">{{ k.method_title }}</h2>
+      <ul>
+        {%- for m in k.method %}
+        <li>{{ m }}</li>
+        {%- endfor %}
+      </ul>
+      <p>{{ k.method_repos }} <span id="repo-list"></span></p>
+      <p>{{ k.method_more }}</p>
+      <ul class="link-row"><li><a href="https://github.com/asterinas/asterinas.github.io/tree/main/tools/thank-you">{{ k.method_link }}{% include icon.html name="arrow-up-right" %}</a></li></ul>
+    </section>
+  </div>
+</section>
+<script type="application/json" id="thanks-i18n">{{ k.js | jsonify }}</script>

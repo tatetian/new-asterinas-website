@@ -1,0 +1,21 @@
+{%- comment -%}
+  Sets the language variables every layout and include uses:
+  t      the interface strings for this page's language (_data/i18n.yml)
+  pre    the URL prefix of this language ("" or "/zh")
+  alt    the URL of the same page in the other language
+  alt_ok true when `alt` is a real translation (used for hreflang)
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign pre = t.prefix -%}
+{%- assign alt_ok = true -%}
+{%- if page.alt_url -%}
+  {%- assign alt = page.alt_url -%}
+{%- elsif page.collection == "posts" -%}
+  {%- assign alt_ok = false -%}
+  {%- if page.lang == "zh" -%}{%- assign alt = "/blog/" -%}{%- else -%}{%- assign alt = "/zh/blog/" -%}{%- endif -%}
+{%- elsif page.lang == "zh" -%}
+  {%- assign alt = page.url | remove_first: "/zh" -%}
+{%- else -%}
+  {%- assign alt = page.url | prepend: "/zh" -%}
+{%- endif -%}
+{%- if page.no_alt -%}{%- assign alt_ok = false -%}{%- endif -%}

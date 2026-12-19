@@ -1,0 +1,20 @@
+---
+layout: default
+nav: blog
+---
+{%- include lang.html -%}
+<article class="blog-page">
+  <div class="container">
+    <header class="post-head">
+      <a class="post-back" href="{{ pre | append: '/blog/' | relative_url }}">{% include icon.html name="arrow-right" %}{{ t.blog.all_posts }}</a>
+      <h1 class="t-h1">{{ page.title }}</h1>
+      <p class="post-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include date.html d=page.date %}</time>{% if page.author %}<span>{{ t.blog.by }} {{ page.author }}</span>{% endif %}</p>
+    </header>
+    <div class="prose post-body">
+{{ content }}
+    </div>
+    <footer class="post-foot">
+      <a class="post-back" href="{{ pre | append: '/blog/' | relative_url }}">{% include icon.html name="arrow-right" %}{{ t.blog.all_posts }}</a>
+    </footer>
+  </div>
+</article>

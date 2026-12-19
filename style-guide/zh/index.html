@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星绽视觉风格指南</title>
+<meta name="description" content="新版 asterinas.github.io 的视觉语言（中英双语）：标志、色彩、字体、布局、图标、组件、图示与文风。">
+<link rel="icon" href="../../assets/logos/asterinas-mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="alternate" hreflang="zh-CN" href="./">
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('sg-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="../../assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../css/guide.css">
+</head>
+<body>
+
+<header class="sg-top">
+  <div class="container sg-top__in">
+    <img src="../../assets/logos/asterinas-wordmark.svg" alt="Asterinas">
+    <span class="sg-top__title">视觉风格指南</span>
+    <div class="segmented" role="group" aria-label="主题">
+      <button type="button" data-theme-set="auto" aria-selected="true">自动</button>
+      <button type="button" data-theme-set="light" aria-selected="false">浅色</button>
+      <button type="button" data-theme-set="dark" aria-selected="false">深色</button>
+    </div>
+    <nav class="sg-lang" aria-label="语言"><a href="../" hreflang="en" lang="en" data-keep-hash>EN</a><a href="./" aria-current="true">中文</a></nav>
+  </div>
+</header>
+
+<!-- ═════════════════ 封面 ═════════════════ -->
+<section class="sg-cover band--aster">
+  <div class="container sg-cover__grid">
+    <div class="sg-cover__text">
+      <img class="is-zh" src="../../assets/logos/asterinas-wordmark-zh-white.svg" alt="星绽 Asterinas">
+      <h1 class="t-display">小而可信的核心，<wbr>广阔而安全的世界。</h1>
+      <p class="t-lead" style="max-width:34em">这是新版 asterinas.github.io 的视觉语言。它只从内核借来一个想法：所有危险都集中在一个很小的核心里，核心之外的一切都是安全的。一种蓝色，一种警示橙，安静的字体，以及始终按同一顺序叠放的图示。</p>
+      <div class="sg-cover__meta"><span class="badge">1.2 版</span><span class="badge">2026 年 12 月</span><span class="badge">浅色与深色</span><span class="badge">中文与 <span lang="en">English</span></span></div>
+    </div>
+    <div class="sg-cover__art" aria-hidden="true">
+      <svg viewBox="0 0 480 480">
+        <circle class="ring ring--dash" cx="240" cy="240" r="230"/>
+        <circle class="ring" cx="240" cy="240" r="176"/>
+        <circle class="ring" cx="240" cy="240" r="118"/>
+        <circle class="disc-soft" cx="240" cy="240" r="84"/>
+        <circle class="disc-soft" cx="240" cy="240" r="52"/>
+        <circle class="core" cx="240" cy="240" r="26"/>
+        <g><circle class="sat" cx="80.5" cy="165.6" r="17"/><circle class="core" cx="80.5" cy="165.6" r="5.5"/></g>
+        <g><circle class="sat" cx="392.4" cy="152" r="13"/><circle class="core" cx="392.4" cy="152" r="4.5"/></g>
+        <g><circle class="sat" cx="224.7" cy="415.3" r="15"/><circle class="core" cx="224.7" cy="415.3" r="5"/></g>
+        <circle class="disc" cx="355" cy="439.2" r="5"/>
+        <circle class="disc" cx="63.8" cy="387.9" r="4"/>
+        <circle class="disc" cx="280" cy="13.5" r="4"/>
+        <circle class="disc" cx="458" cy="280" r="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<nav class="sg-toc" aria-label="章节">
+  <div class="container sg-toc__in">
+    <a href="#principles">原则</a><a href="#logo">标志</a><a href="#color">色彩</a><a href="#type">字体</a><a href="#chinese">中文排版</a><a href="#layout">布局</a><a href="#icons">图标</a><a href="#components">组件</a><a href="#figures">图示</a><a href="#voice">文风</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═════════════════ 原则 ═════════════════ -->
+<section class="sg-section" id="principles">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">让它看起来像星绽的<wbr>四条规则</h2>
+      <p class="t-lead">旧网站在黑色底上叠加霓虹青与粉色渐变。新网站安静、以白色为主，只有一块醒目的蓝色。下面每条规则都源于这个项目本身。</p>
+    </div>
+    <div class="sg-principles">
+      <div class="sg-principle">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="var(--aster)"/></svg>
+        <h3 class="t-h4">蓝色是色块，不是装饰线</h3>
+        <p>星绽蓝就是标志本身的蓝色。把它用在大面积、通栏的平面上：首屏、引语色带、主按钮。不要用它画细装饰线或渐变。</p>
+      </div>
+      <div class="sg-principle">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--aster-tint)" stroke="var(--aster)" stroke-width="1.5"/><circle cx="28" cy="28" r="8" fill="var(--ember)"/></svg>
+        <h3 class="t-h4">橙色表示 unsafe</h3>
+        <p>余烬橙标记星绽刻意限制起来的 unsafe 代码，例如 OSTD 或沙箱中的 Linux 驱动，不用于任何其他用途。它在页面上始终只占很小一块，正如可信核心在内核中始终很小。</p>
+      </div>
+      <div class="sg-principle">
+        <svg viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-width="1.5"><rect x="4" y="6" width="48" height="12" rx="3"/><rect x="4" y="22" width="48" height="16" rx="3"/><rect x="4" y="42" width="48" height="8" rx="3" fill="var(--ink)" stroke="none"/></svg>
+        <h3 class="t-h4">层次只按一种顺序叠放</h3>
+        <p>每张架构图都按同一顺序叠放：应用在最上，其下是内核，内核之下是框架，硬件在最底层。安全的内核总是位于约束其 unsafe 代码的框架之上：OSTD 或 vOSTD。</p>
+      </div>
+      <div class="sg-principle">
+        <svg viewBox="0 0 104 56" aria-hidden="true" style="width:104px"><text x="0" y="46" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="44" letter-spacing="-2" fill="var(--ink)">240+</text></svg>
+        <h3 class="t-h4">事实放大，文字放轻</h3>
+        <p>全站只用一套无衬线字体：大字号收紧，阅读字号舒展。有数字就把数字放大，并注明来源。标题和按钮平实直白，不写口号。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ 标志 ═════════════════ -->
+<section class="sg-section" id="logo">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">标志保持原样</h2>
+      <p class="t-lead">星形的 A、斜体字标和中文组合标志都保持不变。新增的只有单色版本，用于渐变放不上去的底色。所有文件均为 SVG 矢量格式。</p>
+    </div>
+    <div class="sg-logos">
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--white"><img src="../../assets/logos/asterinas-wordmark-zh.svg" alt="星绽中文组合标志"></div><p><b>中文组合标志。</b>带“星绽”的官方组合标志，来自 Asterinas 代码仓库。标志高度不低于 36px 时，在中文页面上使用：封面、幻灯片、社交分享图。</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--aster"><img src="../../assets/logos/asterinas-wordmark-zh-white.svg" alt="白色中文组合标志"></div><p><b>蓝底上的中文组合标志。</b>与英文字标一样使用白色。低于 36px 时“星绽”二字小得无法辨认，所以两种语言的导航栏和页脚都使用英文字标。</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--white"><img src="../../assets/logos/asterinas-wordmark.svg" alt="渐变英文字标"></div><p><b>主标志。</b>渐变字标，用于白色或 paper 底色。导航栏和页脚都使用它。</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--aster"><img src="../../assets/logos/asterinas-wordmark-white.svg" alt="白色英文字标"></div><p><b>蓝色色块上。</b>一律使用白色字标：渐变的起点就是同一种蓝色，放在蓝底上会消失。</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--night"><img src="../../assets/logos/asterinas-wordmark.svg" alt="深色底上的渐变字标"></div><p><b>深色底上。</b>渐变字标在深色主题的 paper 上可以直接使用。</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--white"><img src="../../assets/logos/asterinas-wordmark-ink.svg" alt="单色字标"></div><p><b>单色。</b>用于单色印刷、不允许渐变的幻灯片以及压印。</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--white sg-logo__tile--mark"><img src="../../assets/logos/asterinas-mark.svg" alt="星绽图形标志"></div><p><b>单独使用图形。</b>用于网站图标、头像和社交分享图。最小 16px，四周留出不少于图形高度一半的空白。</p></div>
+      <div class="sg-logo sg-logo--dont"><div class="sg-logo__tile sg-logo__tile--aster"><img src="../../assets/logos/asterinas-wordmark.svg" alt="错误示例：蓝底上的渐变字标"></div><p><b>不要</b>把渐变字标放在蓝底上，不要改色、描边、加阴影或拉伸，也不要用网页字体重新排出字标。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ 色彩 ═════════════════ -->
+<section class="sg-section" id="color">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">以白为主，一种深蓝，<wbr>一点橙色</h2>
+      <p class="t-lead">下面的色条显示每种颜色在典型页面上的大致占比。深色主题在夜间延续同一思路：底色变为近黑，蓝色色块和橙色核心保持不变。</p>
+    </div>
+    <div class="sg-mix" aria-label="色彩比例">
+      <div class="m-paper"><b>Paper</b><span>约 58%</span></div>
+      <div class="m-aster"><b>Aster</b><span>#1937FF · 26%</span></div>
+      <div class="m-ink"><b>Ink</b><span>12%</span></div>
+      <div class="m-ember"><b>Ember</b></div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">色彩变量</h3><p>每种颜色都是 <code>css/tokens.css</code> 中的一个 CSS 自定义属性，同时包含浅色和深色两个取值。下方色卡会跟随页面顶部的主题切换。</p></div>
+    <div id="swatches"></div>
+
+    <div class="sg-sub"><h3 class="t-h3">可用的文字配色</h3><p>下列对比度按当前主题实时测量。正文至少需要 4.5:1。切换上方主题即可检查深色取值。</p></div>
+    <div class="sg-pairs" id="pairs"></div>
+  </div>
+</section>
+
+<!-- ═════════════════ 字体 ═════════════════ -->
+<section class="sg-section" id="type">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">一套无衬线字体通用，<wbr>一套衬线字体<wbr>留给他人的话</h2>
+      <p class="t-lead">Instrument Sans 是一款现代怪诞体：大字号时坚实，阅读字号时清晰，又比斜体字标朴素，不会与标志争夺注意力。三款西文字体都是开源字体，从 <code>assets/fonts</code> 自托管。汉字使用读者系统自带的中文字体。</p>
+    </div>
+    <div class="sg-faces">
+      <div class="sg-face"><div class="sg-face__glyph" style="font-weight:600" lang="en">Aa</div><b lang="en">Instrument Sans</b><p>标题、正文、界面。字重 400、500、600。32px 及以上收紧字距。</p></div>
+      <div class="sg-face"><div class="sg-face__glyph" style="font-family:var(--font-serif);font-style:italic" lang="en">Aa</div><b lang="en">Instrument Serif Italic</b><p>只用于英文页面的大号引语：Perlis、LWN.net 等外部评价。不用于标题。中文引语保持直立。</p></div>
+      <div class="sg-face"><div class="sg-face__glyph" style="font-family:var(--font-mono);font-size:80px">{&thinsp;}</div><b lang="en">JetBrains Mono</b><p>代码、OSTD 和 vOSTD 等标识符、命令和文件路径。</p></div>
+      <div class="sg-face"><div class="sg-face__glyph" style="font-weight:600;letter-spacing:0">星绽</div><b>系统中文字体</b><p>PingFang SC、微软雅黑或 Noto Sans CJK SC，取决于读者的系统。全站所有汉字都用它。</p></div>
+    </div>
+    <p class="sg-note" style="margin:0 0 var(--s-4)">下面是英文页面的字号。中文页面的字号见<a href="#chinese">中文排版</a>。</p>
+    <div class="sg-type" lang="en">
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-display</b><span>42–80px · 1.02 · 600 · −3.5%</span></div><div class="t-display">Linux-compatible, written in Rust</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-h1</b><span>36–56px · 1.05 · 600 · −3%</span></div><div class="t-h1">Rethinking the kernel in Rust</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-h2</b><span>28–40px · 1.1 · 600 · −2.5%</span></div><div class="t-h2">2027: from research to production</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-h3</b><span>21–24px · 1.25 · 600</span></div><div class="t-h3">Kernelets</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-h4</b><span>18px · 1.35 · 600</span></div><div class="t-h4">Agent sandboxing</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-lead</b><span>18–21px · 1.5 · 400 · ink-2</span></div><p class="t-lead" style="max-width:36em">A kernelet embeds the Asterinas kernel inside Linux, safely and without any hardware-isolation tax.</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-body</b><span>17px (16 on phones) · 1.6</span></div><p class="t-body" style="max-width:38em">All unsafe Rust is confined to a small OS development framework, OSTD. The rest of the kernel is written entirely in safe Rust, so memory-safety bugs there are ruled out by the compiler.</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-small</b><span>15px · 1.5</span></div><p class="t-small" style="max-width:40em">Supports x86, ARM and RISC-V, in VMs, on laptops and on servers.</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-caption</b><span>13px · 1.45 · 500 · ink-3</span></div><p class="t-caption">Screenshots of Asterinas NixOS, our experimental distribution.</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-quote</b><span>28–44px · 1.14 · serif italic</span></div><p class="t-quote" style="max-width:20em">A language that doesn’t affect the way you think about programming is not worth knowing.</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-mono</b><span>14px · 1.6</span></div><p class="t-mono">#![deny(unsafe_code)]</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ 中文排版 ═════════════════ -->
+<section class="sg-section" id="chinese">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">中文页面：同一套设计，<wbr>为汉字调整排版</h2>
+      <p class="t-lead">网站提供英文和中文两个版本。中文页面复用所有颜色、图标、图示和组件，只调整字体设置和文字。Asterinas 的中文名是星绽，framekernel 译作框内核。本指南也有<a href="../" hreflang="en" data-keep-hash>英文版</a>。</p>
+    </div>
+
+    <div class="sg-pair-lang">
+      <div lang="en">
+        <code>lang="en"</code>
+        <h3 class="t-h1">Toward a production&#8209;grade, Linux&#8209;compatible OS kernel in Rust</h3>
+        <p class="t-lead">Asterinas is a memory-safe kernel that runs Linux programs unmodified, built on the framekernel architecture.</p>
+        <a class="btn btn--primary" href="#chinese"><svg class="i"><use href="../../assets/icons/sprite.svg#github"/></svg>View the code</a>
+      </div>
+      <div>
+        <code lang="en">lang="zh-CN"</code>
+        <h3 class="t-h1">迈向<wbr>生产级、<wbr>兼容&nbsp;Linux&nbsp;的 Rust 操作系统<wbr>内核</h3>
+        <p class="t-lead">星绽是一个内存安全的操作系统内核，基于框内核架构，无需修改即可运行 Linux 程序。</p>
+        <a class="btn btn--primary" href="#chinese"><svg class="i"><use href="../../assets/icons/sprite.svg#github"/></svg>查看代码</a>
+      </div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">字体栈</h3><p>汉字使用读者系统自带的中文字体：完整的中文网页字体，每个字重就有好几兆字节。中文里的拉丁字母和数字仍用 Instrument Sans，因此名称和数字在两种语言中看起来一致。所有西文字体都自托管，因为 Google Fonts 在中国大陆访问不稳定。</p></div>
+    <div class="sg-stack">
+      <div class="sg-stack__sample"><span class="is-han" data-note="系统中文字体">星绽</span> <span data-note="Instrument Sans">0.20</span></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>系统</th><th>汉字字体</th></tr></thead>
+          <tbody>
+            <tr><td>macOS、iOS</td><td>PingFang SC（苹方）</td></tr>
+            <tr><td>Windows</td><td>Microsoft YaHei（微软雅黑）</td></tr>
+            <tr><td>Android、Linux</td><td>Noto Sans CJK SC（思源黑体）</td></tr>
+          </tbody>
+        </table>
+        <p class="sg-note">字体栈定义在 <code>--font-sans</code> 中。中文页面以“Instrument Sans ZH”开头：它与 Instrument Sans 是同一个文件，但不含中文需要全角显示的标点（· — “ ” …）。</p>
+      </div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">中文字号</h3><p>汉字占满整个字身框，同样字号下比拉丁字母显得更大、更密。因此展示字号下调，行距加大，字距归零。中文没有斜体，所以引语保持直立并使用无衬线字体，强调用字重。</p></div>
+    <div class="sg-type">
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-display</b><span>32–68px · 1.16 · 600 · 0</span></div><div class="t-display">迈向<wbr>生产级、<wbr>兼容&nbsp;Linux&nbsp;的 Rust 操作系统<wbr>内核</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-h2</b><span>26–36px · 1.3 · 600 · 0</span></div><div class="t-h2">2027 年：从研究走向生产</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-h3</b><span>21–24px · 1.45 · 600</span></div><div class="t-h3">框内核</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-lead</b><span>18–21px · 1.75 · ink-2</span></div><p class="t-lead" style="max-width:36em">Kernelet 将星绽内核安全地嵌入 Linux，而且无需承担硬件隔离带来的性能开销。</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-body</b><span>17px（手机 16px）· 1.75</span></div><p class="t-body" style="max-width:38em">所有 unsafe Rust 代码都被限制在一个小型操作系统开发框架 OSTD 中。内核的其余部分完全用安全 Rust 编写，因此编译器能够排除这些代码中的内存安全漏洞。</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-caption</b><span>13px · 1.6 · 500 · ink-3</span></div><p class="t-caption">截图来自 Asterinas NixOS，我们的实验性 Linux 发行版。</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-quote</b><span>24–36px · 1.5 · 无衬线 500，直立</span></div><p class="t-quote" style="max-width:20em">不能影响你<wbr>编程思维方式的<wbr>语言，<wbr>不值得学习。</p></div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">中英文混排</h3><p>以下规则遵循常见的中文技术写作规范。文案漏掉中西文间的空格时，CSS 会自动补出间距；但文案本身仍应带上空格，因为并非所有浏览器都支持自动间距。</p></div>
+    <div class="sg-rules">
+      <div class="sg-rule"><h4>汉字与拉丁字母、数字之间加空格</h4>
+        <p class="sg-rule__ex">支持 240 多个 Linux 系统调用</p><p class="sg-rule__ex sg-rule__ex--no" style="text-autospace:no-autospace"><span>支持240多个Linux系统调用</span></p></div>
+      <div class="sg-rule"><h4>中文句子使用全角标点</h4>
+        <p class="sg-rule__ex">星绽用 Rust 编写，与 Linux 兼容。</p><p class="sg-rule__ex sg-rule__ex--no"><span>星绽用 Rust 编写, 与 Linux 兼容.</span></p></div>
+      <div class="sg-rule"><h4>全角标点前后不加空格</h4>
+        <p class="sg-rule__ex">基于框内核（framekernel）架构</p><p class="sg-rule__ex sg-rule__ex--no"><span>基于框内核 （framekernel） 架构</span></p></div>
+      <div class="sg-rule"><h4>名称保持原有拼写和大小写</h4>
+        <p class="sg-rule__ex">Asterinas NixOS、OSTD、Linux ABI</p><p class="sg-rule__ex sg-rule__ex--no"><span>星绽 NIXOS、Ostd、Linux abi</span></p></div>
+      <div class="sg-rule"><h4>文章和论文标题用书名号《》</h4>
+        <p class="sg-rule__ex">LWN.net 的报道《Asterinas: a new Linux-compatible kernel project》</p><p class="sg-rule__ex sg-rule__ex--no"><span>LWN.net 的报道 "Asterinas: a new Linux-compatible kernel project"</span></p></div>
+      <div class="sg-rule"><h4>日期写全，数字用阿拉伯数字</h4>
+        <p class="sg-rule__ex">2026 年 6 月 4 日，第 18 个版本</p><p class="sg-rule__ex sg-rule__ex--no"><span>2026/6/4，第十八个版本</span></p></div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">标题断行</h3><p>浏览器可以在任意两个汉字之间断行，可能把“内核”这样的词拆到两行。标题使用 <code>word-break: keep-all</code>，只在空格处、标点之后，以及放在短语之间的 <code>&lt;wbr&gt;</code> 处断行。正文保持默认断行。</p></div>
+    <div class="sg-breaks">
+      <div class="sg-break sg-break--no"><div class="sg-break__box"><div class="t-h2">星绽为每个沙箱提供独立的内核</div></div><p>默认断行：“提供”被拆到两行。</p></div>
+      <div class="sg-break"><div class="sg-break__box"><div class="t-h2">星绽为<wbr>每个沙箱<wbr>提供<wbr>独立的内核</div></div><p><code>keep-all</code> 加 <code>&lt;wbr&gt;</code>：每行都在短语边界结束。</p></div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">一个网站，两种语言</h3></div>
+    <div class="sg-voice">
+      <div class="sg-say"><h4>结构</h4><ul>
+        <li>英文版位于 <code>/</code>，中文版位于 <code>/zh/</code>，下级路径保持一致：<code>/zh/blog/</code>、<code>/zh/thanks/</code>。在中文文档完成之前，文档仍是 <code>/book/</code> 下的英文版。</li>
+        <li>导航栏和页脚中的语言切换打开同一页面的另一语言版本；没有译文时，打开该语言的首页。网站从不按浏览器语言自动跳转。</li>
+        <li>中文页面设置 <code>&lt;html lang="zh-CN"&gt;</code>，并添加 <code>hreflang</code> 备用链接。页面中出现的另一种语言的文字，要单独标注 <code>lang</code> 属性。</li>
+        <li>只有英文版的文章也会出现在中文博客中，使用英文标题，并加“英文”徽标。</li>
+      </ul></div>
+      <div class="sg-say"><h4>撰写中文文案</h4><ul>
+        <li>直接用中文写作，而不是逐句翻译英文页面。句子要短；项目以“我们”自称。</li>
+        <li>避免翻译腔，例如连用“被”字句，或“对……进行……”。</li>
+        <li>不用浮夸词：颠覆、极致、赋能、遥遥领先、全球首创。除版本发布公告外，不用感叹号。</li>
+        <li>引语的译文下方附上原文，并注明出处。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ 布局 ═════════════════ -->
+<section class="sg-section" id="layout">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">4px 网格、宽松的色带、<wbr>三种宽度</h2>
+      <p class="t-lead">色带通栏铺满，内容最宽 1200px。长篇正文每行约 70 个英文字符，或 36 个汉字。间距只从下面的刻度中取值。</p>
+    </div>
+    <div class="sg-split" style="gap:0;border:1px solid var(--line);border-radius:var(--r-l)">
+      <div>
+        <h3 class="t-h4" style="margin-bottom:var(--s-5)">间距刻度</h3>
+        <div class="sg-space" id="space"></div>
+      </div>
+      <div style="border-left:1px solid var(--line)">
+        <h3 class="t-h4" style="margin-bottom:var(--s-5)">圆角</h3>
+        <div class="sg-radii">
+          <div class="sg-radius"><i style="border-radius:var(--r-s)"></i><b>--r-s</b><span>6px · 行内代码</span></div>
+          <div class="sg-radius"><i style="border-radius:var(--r-m)"></i><b>--r-m</b><span>12px · 卡片、截图</span></div>
+          <div class="sg-radius"><i style="border-radius:var(--r-l)"></i><b>--r-l</b><span>20px · 面板</span></div>
+          <div class="sg-radius"><i style="border-radius:var(--r-pill)"></i><b>--r-pill</b><span>按钮、徽标</span></div>
+        </div>
+        <p class="sg-note">按钮和徽标是胶囊形。面板圆角柔和。只有截图带阴影，因为它们是真实的窗口。其他元素用细线或底色变化来分隔。</p>
+      </div>
+    </div>
+    <div class="sg-sub"><h3 class="t-h3">栅格与断点</h3><p>12 列，栏间距 24px，两侧边距 16–48px，随视口缩放。</p></div>
+    <div class="sg-grid" aria-hidden="true"><div class="sg-grid__cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="sg-bp">
+      <div><b>手机 · 600px 及以下</b>单列。正文 16px，首屏只显示一张截图，菜单折叠。</div>
+      <div><b>平板 · 601–960px</b>特性分两列；创新模块的文字与图示上下排列。</div>
+      <div><b>桌面 · 961px 起</b>完整栅格。内容最宽 1200px，正文最宽 680px。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ 图标 ═════════════════ -->
+<section class="sg-section" id="icons">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">为本站绘制的线性图标</h2>
+      <p class="t-lead">图标基于 24px 网格，线宽 1.5px，圆头圆角。每个图标都使用 <code>currentColor</code>，颜色跟随周围文字。它们集中在一个 sprite 文件 <code>assets/icons/sprite.svg</code> 中，也各有单独的文件。</p>
+    </div>
+    <div class="sg-icons" id="icon-grid"></div>
+    <div class="sg-sub"><h3 class="t-h3">尺寸与规则</h3><p>按钮内用 20px，特性图标底盘上用 24px，链接内用 16px。GitHub 标志是 GitHub 官方 Primer Octicons 图标，不要重画。不要使用表情符号或填充风格的图标库。</p></div>
+    <div class="sg-icon-sizes">
+      <figure><svg class="i" style="width:16px;height:16px"><use href="../../assets/icons/sprite.svg#kernelet"/></svg><figcaption>16</figcaption></figure>
+      <figure><svg class="i" style="width:20px;height:20px"><use href="../../assets/icons/sprite.svg#kernelet"/></svg><figcaption>20</figcaption></figure>
+      <figure><svg class="i" style="width:24px;height:24px"><use href="../../assets/icons/sprite.svg#kernelet"/></svg><figcaption>24</figcaption></figure>
+      <figure><svg class="i" style="width:32px;height:32px"><use href="../../assets/icons/sprite.svg#kernelet"/></svg><figcaption>32</figcaption></figure>
+      <figure><span class="feature__icon" style="margin:0"><svg class="i"><use href="../../assets/icons/sprite.svg#kernelet"/></svg></span><figcaption>底盘上</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ 组件 ═════════════════ -->
+<section class="sg-section" id="components">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">三个页面和博客<wbr>所需的组件</h2>
+      <p class="t-lead">下面每个组件都是用 <code>css/components.css</code> 构建的实时 HTML，Jekyll 网站将直接复用这份样式表。这里是中文页面的效果，文案为拟定的中文稿。标为“示例”的内容是占位数据。</p>
+    </div>
+
+    <!-- 导航 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>网站导航</b><code>.site-nav · .lang-switch</code></div>
+      <div class="sg-demo__stage sg-demo__stage--flush">
+        <header class="site-nav">
+          <div class="container site-nav__in">
+            <a class="site-nav__logo" href="#components"><img src="../../assets/logos/asterinas-wordmark.svg" alt="星绽 Asterinas"></a>
+            <nav class="site-nav__links" aria-label="主导航"><a href="#components" aria-current="page">首页</a><a href="#components">文档</a><a href="#components">博客</a><a href="#components">致谢</a></nav>
+            <a class="lang-switch" href="../" hreflang="en" lang="en"><svg class="i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#globe"/></svg>English</a>
+            <a class="btn btn--secondary btn--sm repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../../assets/icons/sprite.svg#github"/></svg>GitHub<span class="repo__count"><svg class="i"><use href="../../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a>
+            <button class="site-nav__menu" type="button" aria-expanded="false" aria-label="打开菜单"><svg class="i"><use href="../../assets/icons/sprite.svg#menu"/></svg></button>
+          </div>
+          <div class="site-nav__sheet"><a href="#components">首页</a><a href="#components">文档</a><a href="#components">博客</a><a href="#components">致谢</a><a class="btn btn--primary repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../../assets/icons/sprite.svg#github"/></svg>GitHub<span class="repo__count"><svg class="i"><use href="../../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a></div>
+        </header>
+        <div style="padding:var(--s-6) var(--gutter);background:var(--paper-2);border-top:1px solid var(--line)">
+          <p class="t-caption" style="margin-bottom:var(--s-3)">760px 及以下时，链接收进菜单。这份副本固定为手机宽度，并处于展开状态。</p>
+          <div style="max-width:390px;border:1px solid var(--line-2);border-radius:var(--r-m);overflow:hidden;background:var(--paper);--gutter:16px">
+            <header class="site-nav is-open">
+              <div class="container site-nav__in">
+                <a class="site-nav__logo" href="#components"><img src="../../assets/logos/asterinas-wordmark.svg" alt="星绽 Asterinas"></a>
+                <nav class="site-nav__links" aria-label="主导航（手机）"><a href="#components">文档</a></nav>
+                <a class="lang-switch" href="../" hreflang="en" lang="en"><svg class="i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#globe"/></svg>English</a>
+                <button class="site-nav__menu" type="button" aria-expanded="true" aria-label="关闭菜单"><svg class="i"><use href="../../assets/icons/sprite.svg#close"/></svg></button>
+              </div>
+              <div class="site-nav__sheet"><a href="#components">首页</a><a href="#components">文档</a><a href="#components">博客</a><a href="#components">致谢</a><a class="btn btn--primary repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../../assets/icons/sprite.svg#github"/></svg>在 GitHub 上加星<span class="repo__count"><svg class="i"><use href="../../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a></div>
+            </header>
+          </div>
+        </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>导航栏吸顶，高 64px（手机上 56px），下方只有一条细线。它从不放在蓝色色块上。</li><li>GitHub 按钮始终可见，并显示实时星标数，因为网站的首要任务是把人带到代码。</li><li>语言切换用目标语言本身书写：英文页面上写“中文”，中文页面上写“English”。在手机上它也留在导航栏中。</li></ul></div>
+    </div>
+
+    <!-- 首屏 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>首屏</b><code>.hero.band--aster · .gallery[data-gallery]</code></div>
+      <div class="sg-demo__stage sg-demo__stage--flush">
+        <section class="hero band--aster">
+          <div class="container">
+            <div class="hero__text">
+              <a class="announce" href="#"><span class="badge">即将发布</span>Kernelet：为每个智能体沙箱提供一个星绽内核<svg class="i"><use href="../../assets/icons/sprite.svg#arrow-right"/></svg></a>
+              <h1 class="t-display hero__title">迈向<wbr>生产级、<wbr>兼容&nbsp;Linux&nbsp;的 Rust 操作系统<wbr>内核</h1>
+              <p class="t-lead" style="max-width:36em">星绽是一个内存安全的操作系统内核，基于框内核架构，无需修改即可运行 Linux 程序。</p>
+              <div class="hero__actions">
+                <a class="btn btn--primary repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../../assets/icons/sprite.svg#github"/></svg>查看代码<span class="repo__count"><svg class="i"><use href="../../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a>
+                <a class="btn btn--secondary" href="#"><svg class="i"><use href="../../assets/icons/sprite.svg#docs"/></svg>阅读文档</a>
+              </div>
+            </div>
+            <div class="gallery" data-gallery aria-roledescription="carousel" aria-label="Asterinas NixOS：截图">
+              <div class="gallery__stage">
+                <figure class="gallery__slide" data-pos="0" id="sg-shot-0" role="group" aria-roledescription="slide" aria-label="Firefox"><img src="../../assets/screenshots/nixos-firefox.webp" alt="Asterinas NixOS：Firefox 打开 rust-lang.org" width="1280" height="800" loading="lazy" draggable="false"></figure>
+                <figure class="gallery__slide" data-pos="1" id="sg-shot-1" role="group" aria-roledescription="slide" aria-label="终端" aria-hidden="true"><img src="../../assets/screenshots/nixos-terminal.webp" alt="Asterinas NixOS：终端显示 uname 输出和星绽内核镜像" width="1280" height="800" loading="lazy" draggable="false"></figure>
+                <figure class="gallery__slide" data-pos="x" id="sg-shot-2" role="group" aria-roledescription="slide" aria-label="SuperTuxKart" aria-hidden="true"><img src="../../assets/screenshots/nixos-supertuxkart.webp" alt="Asterinas NixOS：3D 游戏 SuperTuxKart" width="1280" height="800" loading="lazy" draggable="false"></figure>
+                <figure class="gallery__slide" data-pos="-1" id="sg-shot-3" role="group" aria-roledescription="slide" aria-label="应用查找器" aria-hidden="true"><img src="../../assets/screenshots/nixos-app-finder.webp" alt="Asterinas NixOS：Xfce 应用查找器" width="1280" height="800" loading="lazy" draggable="false"></figure>
+              </div>
+              <div class="gallery__bar">
+                <div class="gallery__caption">
+                  <p class="gallery__title"><strong>Asterinas NixOS</strong><span class="badge">实验性</span></p>
+                  <p class="gallery__desc">我们基于 NixOS 打造的实验性发行版，运行在星绽内核之上。以下均为真实截图。</p>
+                </div>
+                <div class="gallery__nav">
+                  <button type="button" class="gallery__arrow" data-step="-1" aria-label="上一张截图"><svg class="i"><use href="../../assets/icons/sprite.svg#arrow-right"/></svg></button>
+                  <div class="gallery__thumbs" role="tablist" aria-label="截图">
+                    <button type="button" class="gallery__thumb" role="tab" aria-controls="sg-shot-0" aria-selected="true"><img src="../../assets/screenshots/thumbs/nixos-firefox.webp" alt="" width="240" height="150" loading="lazy"><span>Firefox</span></button>
+                    <button type="button" class="gallery__thumb" role="tab" aria-controls="sg-shot-1" aria-selected="false"><img src="../../assets/screenshots/thumbs/nixos-terminal.webp" alt="" width="240" height="150" loading="lazy"><span>终端</span></button>
+                    <button type="button" class="gallery__thumb" role="tab" aria-controls="sg-shot-2" aria-selected="false"><img src="../../assets/screenshots/thumbs/nixos-supertuxkart.webp" alt="" width="240" height="150" loading="lazy"><span>SuperTuxKart</span></button>
+                    <button type="button" class="gallery__thumb" role="tab" aria-controls="sg-shot-3" aria-selected="false"><img src="../../assets/screenshots/thumbs/nixos-app-finder.webp" alt="" width="240" height="150" loading="lazy"><span>应用查找器</span></button>
+                  </div>
+                  <button type="button" class="gallery__arrow" data-step="1" aria-label="下一张截图"><svg class="i"><use href="../../assets/icons/sprite.svg#arrow-right"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="sg-demo__guide"><ul><li>截图以画廊呈现：一张居前，相邻两张半露于两侧。缩略图、箭头按钮、方向键、点击两侧截图或滑动，都可切换到其他截图（<code>assets/js/gallery.js</code>）。宽度小于 760px 时只显示居前的一张。</li><li>说明栏紧贴截图下方，点明截图内容：我们的实验性发行版 Asterinas NixOS。</li><li>“查看代码”是主操作，“阅读文档”是次操作。不设下载按钮：星绽尚未达到生产就绪。</li></ul></div>
+    </div>
+
+    <!-- 按钮 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>按钮</b><code>.btn--primary · .btn--secondary · .btn--quiet · .repo</code></div>
+      <div class="sg-demo__stage">
+        <div class="sg-row">
+          <a class="btn btn--primary repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../../assets/icons/sprite.svg#github"/></svg>查看代码<span class="repo__count"><svg class="i"><use href="../../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a>
+          <a class="btn btn--primary" href="#components"><svg class="i"><use href="../../assets/icons/sprite.svg#docs"/></svg>阅读文档</a>
+          <a class="btn btn--secondary" href="#components"><svg class="i"><use href="../../assets/icons/sprite.svg#download"/></svg>下载 ISO</a>
+          <a class="btn btn--quiet" href="#components">所有博客文章<svg class="i"><use href="../../assets/icons/sprite.svg#arrow-right"/></svg></a>
+        </div>
+        <div class="sg-row">
+          <a class="btn btn--primary btn--sm" href="#components">小号主按钮</a>
+          <a class="btn btn--secondary btn--sm" href="#components">小号次按钮</a>
+        </div>
+      </div>
+      <div class="band--aster" style="padding:clamp(20px,4vw,48px)">
+        <div class="sg-row">
+          <a class="btn btn--primary repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../../assets/icons/sprite.svg#github"/></svg>查看代码<span class="repo__count"><svg class="i"><use href="../../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a>
+          <a class="btn btn--secondary" href="#components"><svg class="i"><use href="../../assets/icons/sprite.svg#download"/></svg>下载 ISO</a>
+          <a class="btn btn--quiet" href="#components">了解 Kernelet 原理<svg class="i"><use href="../../assets/icons/sprite.svg#arrow-right"/></svg></a>
+        </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>每屏最多一个主按钮。按钮文字以动词开头，简短直接。</li><li>在蓝色色块上主按钮变为白色。48px 高度提供舒适的触控区域。</li></ul></div>
+    </div>
+
+    <!-- 徽标 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>徽标与公告</b><code>.badge · .badge--aster · .badge--line · .announce</code></div>
+      <div class="sg-demo__stage">
+        <div class="sg-row">
+          <span class="badge badge--aster">0.20 新增</span>
+          <span class="badge badge--line badge--dot">实验性</span>
+          <span class="badge badge--dot">开发中</span>
+          <span class="badge">研究</span>
+          <span class="badge badge--ember">unsafe Rust</span>
+        </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>徽标如实说明成熟度：Asterinas NixOS 是“实验性”，Kernelet 是“开发中”。</li><li>橙色徽标只用于标注 unsafe 代码，绝不用于表示状态。</li></ul></div>
+    </div>
+
+    <!-- 特性 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>特性网格</b><code>.features · .feature</code></div>
+      <div class="sg-demo__stage">
+        <div class="features">
+          <article class="feature"><span class="feature__icon"><svg class="i"><use href="../../assets/icons/sprite.svg#safety"/></svg></span><h3 class="t-h4">安全</h3><p>Rust、框内核架构与形式化验证相结合，从根本上消除内核中的内存安全漏洞。</p></article>
+          <article class="feature"><span class="feature__icon"><svg class="i"><use href="../../assets/icons/sprite.svg#performance"/></svg></span><h3 class="t-h4">快速</h3><p>安全无需依赖代价高昂的硬件隔离或保护机制，内核因此保持宏内核的速度。</p></article>
+          <article class="feature"><span class="feature__icon"><svg class="i"><use href="../../assets/icons/sprite.svg#generality"/></svg></span><h3 class="t-h4">通用</h3><p>支持 x86、ARM 和 RISC-V，可运行在虚拟机、笔记本电脑和服务器上。</p></article>
+          <article class="feature"><span class="feature__icon"><svg class="i"><use href="../../assets/icons/sprite.svg#compatibility"/></svg></span><h3 class="t-h4">兼容</h3><p>支持 240 多个 Linux 系统调用，并提供实验性的 Linux 发行版 Asterinas NixOS。</p></article>
+        </div>
+      </div>
+    </div>
+
+    <!-- 数字 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>数字</b><code>.stats · .stat</code></div>
+      <div class="sg-demo__stage">
+        <div class="stats">
+          <div class="stat"><span class="stat__num">240+</span><span class="stat__label">已支持的 Linux 系统调用</span></div>
+          <div class="stat"><span class="stat__num" data-stars>5.2k</span><span class="stat__label">GitHub 星标数，实时统计</span></div>
+        </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>最多展示三到四个数字。每个数字都必须可以核实，并在正式页面上链接到来源。</li><li>中文大数用“万”，例如“200 万+”，不写“2M+”。</li></ul></div>
+    </div>
+
+    <!-- 创新模块 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>关键创新</b><code>.inno · .inno__tabs · .inno__panel · .inno__fig</code></div>
+      <div class="sg-demo__stage">
+        <div class="inno" data-innovations>
+      <div class="inno__tabs" role="tablist" aria-label="关键创新">
+        <button class="inno__tab" type="button" role="tab" id="inno-framekernel-tab-sg" data-key="framekernel" aria-controls="framekernel-sg" aria-selected="true"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#framekernel"/></svg>
+<span>框内核</span></button>
+        <button class="inno__tab" type="button" role="tab" id="inno-kernelets-tab-sg" data-key="kernelets" aria-controls="kernelets-sg" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#kernelet"/></svg>
+<span>Kernelet</span></button>
+        <button class="inno__tab" type="button" role="tab" id="inno-graft-tab-sg" data-key="graft" aria-controls="graft-sg" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#graft"/></svg>
+<span>Graft</span></button>
+      </div>
+      <div class="inno__panels">
+        <div class="inno__panel is-on" id="framekernel-sg" data-for="framekernel" role="tabpanel" aria-labelledby="inno-framekernel-tab-sg">
+          <div class="inno__text">
+            <p class="inno__name"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#framekernel"/></svg>
+框内核</p>
+            <h3 class="inno__tagline"><span>宏内核的速度，</span> <span>微内核的安全。</span></h3>
+            <p>所有 unsafe Rust 代码都被限制在一个小型操作系统开发框架 OSTD 中。内核的其余部分完全用安全 Rust 编写，与 OSTD 运行在同一地址空间，通过普通的函数调用使用它。内存安全所依赖的代码因此保持在很小的范围内。</p>
+            <ul class="inno__notes">
+              <li><a href="/book/kernel/the-framekernel-architecture.html">框内核架构详解<svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>
+</a></li>
+              <li><a href="https://www.usenix.org/conference/atc25/presentation/peng-yuke">论文（USENIX ATC ’25）<svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-up-right"/></svg>
+</a></li>
+            </ul>
+          </div>
+          <figure class="inno__fig fig"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="-24 0 600 440" role="img" aria-label="框内核：Linux 应用通过 Linux ABI 调用星绽内核。内核包含各项操作系统服务，只使用安全 Rust，并调用 OSTD 的安全 API。OSTD 是唯一可以使用 unsafe Rust 的部分，位于内核与硬件之间。">
+    <defs><marker id="ah-f-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker></defs>
+    <text class="f-t-row" x="0" y="57">用户态</text>
+    <text class="f-t-row" x="0" y="250">内核态</text>
+    <text class="f-t-row" x="0" y="403">硬件</text>
+    <rect class="f-plain" x="64" y="28" width="488" height="48" rx="12"/><text x="308" y="57" text-anchor="middle">Linux 应用</text>
+    <line class="f-bound" x1="64" y1="102" x2="552" y2="102"/>
+    <text class="f-t-muted" x="552" y="94" text-anchor="end">Linux ABI · 240 多个系统调用</text>
+    <line class="f-flow" x1="184" y1="78" x2="184" y2="125" marker-end="url(#ah-f-sg)"/>
+    <rect class="f-safe" x="64" y="128" width="488" height="124" rx="16"/>
+    <text class="f-t-safe" x="80" y="153">星绽内核</text>
+    <text class="f-t-mono f-t-safe" x="536" y="153" text-anchor="end" style="font-size:13px">#![deny(unsafe_code)]</text>
+    <rect class="f-safe-2" x="76" y="166" width="110" height="32" rx="8"/><text x="131" y="187" text-anchor="middle">系统调用</text>
+    <rect class="f-safe-2" x="194" y="166" width="110" height="32" rx="8"/><text x="249" y="187" text-anchor="middle">进程</text>
+    <rect class="f-safe-2" x="312" y="166" width="110" height="32" rx="8"/><text x="367" y="187" text-anchor="middle">调度</text>
+    <rect class="f-safe-2" x="430" y="166" width="110" height="32" rx="8"/><text x="485" y="187" text-anchor="middle">虚拟内存</text>
+    <rect class="f-safe-2" x="76" y="206" width="110" height="32" rx="8"/><text x="131" y="227" text-anchor="middle">文件系统</text>
+    <rect class="f-safe-2" x="194" y="206" width="110" height="32" rx="8"/><text x="249" y="227" text-anchor="middle">网络</text>
+    <rect class="f-safe-2" x="312" y="206" width="110" height="32" rx="8"/><text x="367" y="227" text-anchor="middle">进程间通信</text>
+    <rect class="f-safe-2" x="430" y="206" width="110" height="32" rx="8"/><text x="485" y="227" text-anchor="middle">设备驱动</text>
+    <g class="f-flow" marker-end="url(#ah-f-sg)"><line x1="184" y1="254" x2="184" y2="281"/><line x1="432" y1="254" x2="432" y2="281"/></g>
+    <text class="f-t-muted" x="308" y="272" text-anchor="middle">安全 API 调用</text>
+    <rect class="f-unsafe" x="64" y="284" width="488" height="80" rx="16"/>
+    <text class="f-t-mono f-t-unsafe f-t-strong" x="80" y="309">OSTD</text>
+    <text class="f-t-unsafe" x="536" y="309" text-anchor="end" style="font-size:13px">允许 unsafe Rust，封装为安全 API</text>
+    <rect class="f-unsafe-2" x="76" y="320" width="110" height="32" rx="8"/><text x="131" y="341" text-anchor="middle">内存</text>
+    <rect class="f-unsafe-2" x="194" y="320" width="110" height="32" rx="8"/><text x="249" y="341" text-anchor="middle">任务</text>
+    <rect class="f-unsafe-2" x="312" y="320" width="110" height="32" rx="8"/><text x="367" y="341" text-anchor="middle">中断</text>
+    <rect class="f-unsafe-2" x="430" y="320" width="110" height="32" rx="8"/><text x="485" y="341" text-anchor="middle">DMA · MMIO</text>
+    <g class="f-flow"><line x1="184" y1="364" x2="184" y2="380"/><line x1="308" y1="364" x2="308" y2="380"/><line x1="432" y1="364" x2="432" y2="380"/></g>
+    <rect class="f-hw" x="64" y="380" width="488" height="36" rx="8"/><text class="f-t-muted" x="308" y="403" text-anchor="middle">CPU · 内存 · 设备</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>仅限安全 Rust</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>安全 + unsafe Rust</li>
+  <li><span class="sw sw--bound" aria-hidden="true"></span>Linux ABI</li>
+</ul>
+
+
+          </figure>
+        </div>
+        <div class="inno__panel" id="kernelets-sg" data-for="kernelets" role="tabpanel" aria-labelledby="inno-kernelets-tab-sg">
+          <div class="inno__text">
+            <p class="inno__name"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#kernelet"/></svg>
+Kernelet</p>
+            <h3 class="inno__tagline"><span>容器的速度，</span> <span>微虚拟机的安全。</span></h3>
+            <p>Kernelet 将星绽内核安全地嵌入 Linux 内核，无需承担硬件隔离的开销。多个 Kernelet 可以同时运行，彼此之间、与宿主 Linux 之间互不干扰，各自承载对宿主而言风险过高的工作负载。这让 Kernelet 成为智能体沙箱的绝佳选择。</p>
+            <ul class="inno__notes"><li>Kernelet 即将发布。</li>
+            </ul>
+          </div>
+          <figure class="inno__fig fig"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="-24 0 600 440" role="img" aria-label="Kernelet：两个各自运行在 vOSTD 上的星绽内核，嵌入 Linux 宿主内核中；沙箱通过 Linux 系统调用使用它们">
+    <defs><marker id="ah-k-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker></defs>
+    <text class="f-t-row" x="0" y="64">用户态</text>
+    <text class="f-t-row" x="0" y="246">内核态</text>
+    <text class="f-t-row" x="0" y="399">硬件</text>
+    <rect class="f-plain" x="80" y="28" width="112" height="64" rx="12"/><text x="136" y="65" text-anchor="middle">Linux 应用</text>
+    <rect class="f-sandbox" x="204" y="28" width="160" height="64" rx="12"/><text x="284" y="65" text-anchor="middle">沙箱 A</text>
+    <rect class="f-sandbox" x="376" y="28" width="160" height="64" rx="12"/><text x="456" y="65" text-anchor="middle">沙箱 B</text>
+    <line class="f-rule" x1="64" y1="108" x2="552" y2="108"/>
+    <rect class="f-host" x="64" y="124" width="488" height="240" rx="16"/>
+    <text class="f-t-muted f-t-strong" x="80" y="150">Linux 内核（宿主）</text>
+    <rect class="f-plain" x="80" y="164" width="112" height="184" rx="12"/>
+    <text x="136" y="252" text-anchor="middle">Linux</text><text x="136" y="272" text-anchor="middle">子系统</text>
+    <rect class="f-safe-2" x="204" y="164" width="160" height="140" rx="12"/>
+    <text class="f-t-safe" x="218" y="188">Kernelet A</text>
+    <rect class="f-safe" x="214" y="200" width="140" height="52" rx="8"/><text x="284" y="231" text-anchor="middle">星绽内核</text>
+    <rect class="f-unsafe" x="214" y="260" width="140" height="32" rx="8"/><text class="f-t-mono f-t-unsafe" x="284" y="281" text-anchor="middle">vOSTD</text>
+    <rect class="f-safe-2" x="376" y="164" width="160" height="140" rx="12"/>
+    <text class="f-t-safe" x="390" y="188">Kernelet B</text>
+    <rect class="f-safe" x="386" y="200" width="140" height="52" rx="8"/><text x="456" y="231" text-anchor="middle">星绽内核</text>
+    <rect class="f-unsafe" x="386" y="260" width="140" height="32" rx="8"/><text class="f-t-mono f-t-unsafe" x="456" y="281" text-anchor="middle">vOSTD</text>
+    <rect class="f-plain" x="204" y="316" width="332" height="32" rx="8"/><text class="f-t-muted" x="370" y="337" text-anchor="middle">Kernelet 宿主模块 · 少量 Linux 补丁</text>
+    <g class="f-flow" marker-end="url(#ah-k-sg)"><line x1="284" y1="94" x2="284" y2="161"/><line x1="456" y1="94" x2="456" y2="161"/><line x1="284" y1="293" x2="284" y2="313"/><line x1="456" y1="293" x2="456" y2="313"/></g>
+    <text class="f-t-muted" x="292" y="138">系统调用</text>
+    <rect class="f-hw" x="64" y="376" width="488" height="36" rx="8"/><text class="f-t-muted" x="308" y="399" text-anchor="middle">CPU · 内存 · 设备</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>每个沙箱一个内核</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>vOSTD：虚拟化的 OSTD</li>
+  <li><span class="sw sw--host" aria-hidden="true"></span>Linux 仍是宿主</li>
+</ul>
+
+
+          </figure>
+        </div>
+        <div class="inno__panel" id="graft-sg" data-for="graft" role="tabpanel" aria-labelledby="inno-graft-tab-sg">
+          <div class="inno__text">
+            <p class="inno__name"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#graft"/></svg>
+Graft</p>
+            <h3 class="inno__tagline"><span>Linux 庞大的驱动生态，</span> <span>安全、高效地复用。</span></h3>
+            <p>Graft 是首个面向 Rust 操作系统内核的 Linux 驱动复用框架。当星绽作为宿主操作系统运行时，Graft 在星绽旁运行一个沙箱化的 Linux 实例，并把由 Linux 启用和管理的设备交给星绽使用。新内核因此从第一天起就拥有广泛的硬件支持。</p>
+            <ul class="inno__notes"><li>Graft 即将发布。</li>
+            </ul>
+          </div>
+          <figure class="inno__fig fig"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="0 0 600 440" role="img" aria-label="Graft：内核空间中并列着星绽内核和一个运行 Linux 内核库的内核内沙箱。星绽保留自己的系统调用处理、文件系统、网络协议栈和设备驱动，把部分系统调用、部分文件 I/O 和部分网络 I/O 交给 Linux；Linux 用未经修改的驱动支持存储、网络、GPU、Wi-Fi、摄像头和输入设备。两个内核各自管理自己的外设。">
+    <defs>
+      <marker id="ah-r-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker>
+      <marker id="ah-rf-sg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="f-arrow-fast" d="M0 0L10 5L0 10z"/></marker>
+    </defs>
+    <rect class="f-plain" x="100" y="4" width="140" height="36" rx="10"/><text x="170" y="27" text-anchor="middle">应用程序</text>
+
+    <rect class="f-region" x="2" y="54" width="596" height="302" rx="18"/>
+    <text class="f-t-row" x="16" y="76">内核空间</text>
+    <text class="f-t-muted" x="178" y="76">系统调用</text>
+
+    <rect class="f-safe" x="12" y="88" width="300" height="254" rx="14"/>
+    <text class="f-t-safe" x="26" y="114" style="font-size:15px">星绽内核</text>
+    <line class="f-flow" x1="170" y1="40" x2="170" y2="140" marker-end="url(#ah-r-sg)"/>
+    <rect class="f-safe-2" x="24" y="143" width="170" height="34" rx="10"/><text class="f-t-strong" x="109" y="165" text-anchor="middle">系统调用处理</text>
+    <path class="f-tree" d="M38 177V311M38 203H52M38 239H52M38 275H52M38 311H52"/>
+    <rect class="f-safe-2" x="52" y="189" width="142" height="28" rx="8"/><text x="123" y="208" text-anchor="middle" style="font-size:13px">文件系统</text>
+    <rect class="f-safe-2" x="52" y="225" width="142" height="28" rx="8"/><text x="123" y="244" text-anchor="middle" style="font-size:13px">网络协议栈</text>
+    <rect class="f-safe-2" x="52" y="261" width="142" height="28" rx="8"/><text x="123" y="280" text-anchor="middle" style="font-size:13px">进程 · 内存</text>
+    <rect class="f-safe-2" x="52" y="297" width="142" height="28" rx="8"/><text x="123" y="316" text-anchor="middle" style="font-size:13px">设备驱动</text>
+
+    <rect class="f-sandbox" x="324" y="88" width="264" height="254" rx="14"/>
+    <text class="f-t-muted f-t-strong" x="338" y="108">内核内沙箱</text>
+    <rect class="f-host" x="336" y="118" width="240" height="212" rx="12"/>
+    <text class="f-t-strong" x="348" y="137" style="font-size:13px">Linux 内核库（LKL）</text>
+    <rect class="f-plain" x="348" y="146" width="216" height="28" rx="8"/><text x="456" y="165" text-anchor="middle" style="font-size:13px">Linux 系统调用接口</text>
+    <rect class="f-unsafe" x="348" y="189" width="216" height="28" rx="8"/><text class="f-t-unsafe" x="456" y="208" text-anchor="middle" style="font-size:13px">存储</text>
+    <rect class="f-unsafe" x="348" y="225" width="216" height="28" rx="8"/><text class="f-t-unsafe" x="456" y="244" text-anchor="middle" style="font-size:13px">网络</text>
+    <rect class="f-unsafe" x="348" y="261" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="400.5" y="280" text-anchor="middle" style="font-size:13px">GPU</text>
+    <rect class="f-unsafe" x="459" y="261" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="511.5" y="280" text-anchor="middle" style="font-size:13px">Wi-Fi</text>
+    <rect class="f-unsafe" x="348" y="295" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="400.5" y="314" text-anchor="middle" style="font-size:13px">摄像头</text>
+    <rect class="f-unsafe" x="459" y="295" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="511.5" y="314" text-anchor="middle" style="font-size:13px">输入设备</text>
+
+    <line class="f-flow" x1="194" y1="160" x2="345" y2="160" marker-end="url(#ah-r-sg)"/>
+    <text class="f-t-muted" x="254" y="152" text-anchor="middle" style="font-size:12px">部分系统调用</text>
+    <line class="f-fast" x1="194" y1="203" x2="342" y2="203" marker-end="url(#ah-rf-sg)"/>
+    <text class="f-t-safe" x="254" y="194" text-anchor="middle" style="font-size:12px">部分文件 I/O</text>
+    <line class="f-fast" x1="194" y1="239" x2="342" y2="239" marker-end="url(#ah-rf-sg)"/>
+    <text class="f-t-safe" x="254" y="230" text-anchor="middle" style="font-size:12px">部分网络 I/O</text>
+
+    <g class="f-flow"><line x1="112" y1="342" x2="112" y2="388"/><line x1="162" y1="342" x2="162" y2="388"/><line x1="212" y1="342" x2="212" y2="388"/><line x1="406" y1="330" x2="406" y2="388"/><line x1="456" y1="330" x2="456" y2="388"/><line x1="506" y1="330" x2="506" y2="388"/></g>
+    <rect class="f-hw" x="12" y="388" width="300" height="36" rx="8"/><text class="f-t-muted" x="162" y="411" text-anchor="middle">星绽管理的外设</text>
+    <rect class="f-hw" x="324" y="388" width="264" height="36" rx="8"/><text class="f-t-muted" x="456" y="411" text-anchor="middle">Linux 管理的外设</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>星绽</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>未经修改的 Linux 驱动</li>
+  <li><span class="sw sw--fast" aria-hidden="true"></span>快速 I/O 通路</li>
+</ul>
+
+
+          </figure>
+        </div>
+      </div>
+    </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>关键创新以标签页呈现。标签页下方是选中创新的面板：标语（先说保留了什么，再用蓝色说增加了什么）、说明和图示（<code>assets/js/innovations.js</code>）。方向键、Home 和 End 可在标签之间切换；指向面板 id 的链接（如 <code>#graft</code>）也会选中它。</li><li>每个面板的顶边都在同一位置，标语始终与图示顶端对齐。宽度大于 1160px 时，文字在左，字号放大以填满这一栏，图示在右；切换时区域高度不变。1160px 及以下，文字在图示上方。600px 及以下，三个标签平分一行，图标在名称上方。</li><li>所有图示共用 600×440 的画框。链接指向证据：论文、文档、基准测试。它们以蓝点列表（<code>.inno__notes</code>）放在文字末尾，宽屏时与图示底边对齐；尚未发布的创新则用一条列表项说明即将发布。</li></ul></div>
+    </div>
+
+    <!-- 引号 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>引号</b><code>.qmark--open · .qmark--close · .t-quote · .quote__orig</code></div>
+      <div class="sg-demo__stage">
+        <figure class="qmark qmark--open">
+      <span class="qmark__mark" aria-hidden="true">“</span>
+      <div class="qmark__q">
+        <blockquote class="t-quote">不能影响你<wbr><mark>编程思维方式</mark>的语言，<wbr>不值得学习。</blockquote><p class="quote__orig">原文：<span lang="en">“A language that doesn’t affect the way you think about programming is not worth knowing.”</span></p>
+        <figcaption><strong>艾伦·佩利（Alan J. Perlis）</strong><span>《编程警句》，1982 年</span></figcaption>
+      </div>
+    </figure>
+        <p class="sg-between" style="margin:clamp(32px,5vw,56px) 0;padding:28px;border:1px dashed var(--line-2);border-radius:var(--r-m);color:var(--ink-3);text-align:center;font-size:var(--fs-small)">两段引语之间的章节内容</p>
+        <figure class="qmark qmark--close" style="margin-top:0">
+      <div class="qmark__q">
+        <blockquote class="t-quote">星绽无疑是对<wbr>操作系统开发原则的<wbr>一次<mark>令人耳目一新的<wbr>创新探索</mark>。</blockquote><p class="quote__orig">原文：<span lang="en">“Asterinas is certainly a refreshingly innovative take on principles for operating-system development.”</span></p>
+        <figcaption><strong>LWN.net</strong><a href="https://lwn.net/Articles/1022920/">《Asterinas: a new Linux-compatible kernel project》，2025 年</a></figcaption>
+        <ul class="link-row"><li><a href="/book/index.html#publications">更多论文<svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>
+</a></li></ul>
+      </div>
+      <span class="qmark__mark" aria-hidden="true">”</span>
+    </figure>
+      </div>
+      <div class="sg-demo__guide"><ul><li>中文引语保持直立，使用无衬线字体：中文没有斜体。大号蓝色引号仍来自衬线字体。</li><li>译文下方附上原文，并注明出处。称赞来自他人，而不是我们自己。</li><li>两段引语可以为一个章节开篇和收尾：开篇的引语在左，配一个巨大的蓝色“；收尾的引语在右，配一个巨大的”。两者之间的内容读起来就像一段完整的引语。标出的短语同为蓝色。</li></ul></div>
+    </div>
+
+    <!-- 路线图 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>路线图</b><code>.roadmap · .roadmap__step.is-now · .chips</code></div>
+      <div class="sg-demo__stage">
+        <ol class="roadmap">
+          <li class="roadmap__step is-now">
+            <span class="roadmap__when">2027</span>
+            <div class="roadmap__body">
+              <h3 class="t-h3">在 x86-64 上达到生产可用</h3>
+              <div class="roadmap__items">
+                <div class="roadmap__item"><svg class="i"><use href="../../assets/icons/sprite.svg#sandbox"/></svg><h4 class="t-h4">智能体沙箱</h4><p>AI 智能体会运行代码、调用工具、操作浏览器，每个智能体都需要一个隔离的内核。Kernelet 为每个沙箱提供独立的星绽内核，速度接近容器，且无需嵌套虚拟化。</p></div>
+                <div class="roadmap__item"><svg class="i"><use href="../../assets/icons/sprite.svg#confidential"/></svg><h4 class="t-h4">机密虚拟机</h4><p>在机密虚拟机中，客户机内核也是必须信任的部分。内存安全、unsafe 核心极小的内核，让这一信任基础更小、更可靠。</p></div>
+              </div>
+            </div>
+          </li>
+          <li class="roadmap__step">
+            <span class="roadmap__when">远期</span>
+            <div class="roadmap__body">
+              <h3 class="t-h3">面向关键任务系统的加固</h3>
+              <ul class="chips"><li>裸金属服务器</li><li>自动驾驶</li><li>具身智能</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="sg-demo__guide"><ul><li>实心节点表示当前重点。描述优先级，而不是带日期的承诺。</li></ul></div>
+    </div>
+
+    <!-- 赞助单位 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>赞助单位</b><code>.sponsors · .sponsors__tier--lead · .sponsor</code></div>
+      <div class="sg-demo__stage">
+        <div class="sg-row" style="margin-bottom:var(--s-6)"><div class="segmented" role="tablist" aria-label="主要赞助单位与赞助单位的数量" id="sponsor-counts"></div><span class="t-caption">主要赞助单位 + 赞助单位</span></div>
+        <div class="sponsors" id="sponsors-demo"></div>
+        <ul class="link-row sponsors__more"><li><a href="#components">致谢每一位贡献者<svg class="i"><use href="../../assets/icons/sprite.svg#arrow-right"/></svg></a></li></ul>
+      </div>
+      <div class="sg-demo__stage sg-demo__stage--sub">
+        <p class="t-caption" style="margin-bottom:var(--s-4)">标志适配检查：现有标志放在赞助单位卡片中的效果。不代表赞助级别。</p>
+        <ul class="sponsors__grid sg-fit"><li><span class="sponsor"><img class="logo--light" src="../../assets/sponsors/ant-group-ink.png" alt="蚂蚁集团"><img class="logo--dark" src="../../assets/sponsors/ant-group-white.png" alt="蚂蚁集团"></span></li><li><span class="sponsor" style="--k:1.1"><img class="logo--light" src="../../assets/sponsors/fudan-university-ink.png" alt="复旦大学"><img class="logo--dark" src="../../assets/sponsors/fudan-university-white.png" alt="复旦大学"></span></li><li><span class="sponsor" style="--k:0.88"><img class="logo--light" src="../../assets/sponsors/intel-ink.png" alt="英特尔"><img class="logo--dark" src="../../assets/sponsors/intel-white.png" alt="英特尔"></span></li><li><span class="sponsor" style="--k:1.14"><img class="logo--light" src="../../assets/sponsors/peking-university-ink.png" alt="北京大学"><img class="logo--dark" src="../../assets/sponsors/peking-university-white.png" alt="北京大学"></span></li><li><span class="sponsor" style="--k:0.94"><img class="logo--light" src="../../assets/sponsors/sustech-ink.png" alt="南方科技大学"><img class="logo--dark" src="../../assets/sponsors/sustech-white.png" alt="南方科技大学"></span></li><li><span class="sponsor"><img class="logo--light" src="../../assets/sponsors/tlaic-ink.png" alt="TLAIC"><img class="logo--dark" src="../../assets/sponsors/tlaic-white.png" alt="TLAIC"></span></li></ul>
+      </div>
+      <div class="sg-demo__guide"><ul><li>两级赞助，从上到下阅读。主要赞助单位共用第一行，大卡片自动拉伸填满整行，两个、三个或四个都显得整齐。赞助单位使用固定大小的小卡片，每行五个，新加入的从左到右依次排列。切换上方的数量，可以看到两级如何扩展。</li><li>同一级别内按英文名称的字母顺序排列，所有卡片大小相同，同级之间不分高下。</li><li>标志使用单色：浅色底上为深色，深色底上为白色。用卡片上的 <code>--k</code> 调整标志的视觉大小。请赞助单位提供 SVG 标志：现有 PNG 太小，放在大卡片中不够清晰。中文页面优先使用赞助单位的中文标志。</li><li>赞助级别尚未确定，示例使用占位卡片。正式网站中，级别和顺序都来自同一个数据文件。</li><li>两级赞助下方放一个链接，通往致谢页。</li></ul></div>
+    </div>
+
+    <!-- 理事会 -->
+    <div class="sg-demo" id="board">
+      <div class="sg-demo__bar"><b>理事会</b><code>.board · .person · .person--chair</code></div>
+      <div class="sg-demo__stage">
+        <div class="section-head">
+          <h2 class="t-h2">理事会</h2>
+          <p class="t-lead">理事会为星绽掌舵：项目的重大决策由理事会作出，维护者据此推进。</p>
+        </div>
+        <ul class="board">
+          <li class="person person--chair">
+            <span class="person__avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="../../assets/portraits/placeholders.svg#portrait-a"/></svg></span>
+            <span class="person__text"><span class="person__role">联合主席</span><span class="person__name">联合主席姓名</span><span class="person__aff">所属单位</span></span>
+          </li>
+          <li class="person person--chair">
+            <span class="person__avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="../../assets/portraits/placeholders.svg#portrait-b"/></svg></span>
+            <span class="person__text"><span class="person__role">联合主席</span><span class="person__name">联合主席姓名</span><span class="person__aff">一个较长的所属单位名称，用于测试换行</span></span>
+          </li>
+          <li class="person">
+            <span class="person__avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="../../assets/portraits/placeholders.svg#portrait-c"/></svg></span>
+            <span class="person__text"><span class="person__role">理事</span><span class="person__name">理事姓名</span><span class="person__aff">所属单位</span></span>
+          </li>
+          <li class="person">
+            <span class="person__avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="../../assets/portraits/placeholders.svg#portrait-d"/></svg></span>
+            <span class="person__text"><span class="person__role">理事</span><span class="person__name">理事姓名</span><span class="person__aff">所属单位</span></span>
+          </li>
+          <li class="person">
+            <span class="person__avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="../../assets/portraits/placeholders.svg#portrait-e"/></svg></span>
+            <span class="person__text"><span class="person__role">理事</span><span class="person__name">理事姓名</span><span class="person__aff">所属单位</span></span>
+          </li>
+        </ul>
+      </div>
+      <div class="sg-demo__guide"><ul><li>两位联合主席在前，更大，放在蓝色底上。三位理事随后，放在灰色底上，按姓氏字母顺序排列。</li><li>每人写明职务、姓名和所属单位。不加头衔和敬称，所属单位只写单位名称。</li><li>头像使用手绘线稿，不用照片：单色线条，头部和肩部，根据本人认可的照片绘制。线条跟随文字颜色，同一张画在蓝底、灰底和深色主题下都能用。这里的五张都是占位图。</li><li>平板上每行两人，手机上每行一人。</li></ul></div>
+    </div>
+
+    <!-- 致谢页 -->
+    <div class="sg-demo" id="thanks">
+      <div class="sg-demo__bar"><b>致谢页</b><code>.thanks · .orgs · .bar · .ranking</code></div>
+      <div class="sg-demo__stage">
+        <div class="thanks">
+          <header class="thanks-head">
+            <h2 class="t-h1">致谢</h2>
+            <p class="t-lead" id="contrib-sum"></p>
+            <div class="segmented" role="tablist" aria-label="时间范围" id="periods"></div>
+            <p class="data-note"><span>每晚更新</span><span>每次提交、每 100 行改动各计 1 分</span><a href="#thanks">计分方式</a></p>
+          </header>
+          <section class="thanks__part" aria-labelledby="orgs-title">
+            <div class="thanks__part-head"><h3 class="t-h3" id="orgs-title">单位</h3><p>某人某一年的贡献，若当年用某单位的邮箱提交过代码，就计入该单位。</p></div>
+            <ol class="orgs" id="orgs"></ol>
+          </section>
+          <section class="thanks__part" aria-labelledby="people-title">
+            <div class="thanks__part-head"><h3 class="t-h3" id="people-title">贡献者</h3><span id="org-filter"></span></div>
+            <ol class="ranking" id="ranking"></ol>
+          </section>
+          <p class="t-caption">示例姓名、单位与分数。正式页面读取一个数据文件，由每晚运行的任务根据 Git 历史重新生成。</p>
+        </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>文字先说人，页面先列单位：单位图一眼回答“谁在建设星绽”，下方名单列出每一位贡献者。</li><li>单位用同一颜色的横向条形，从大到小排列，分数写在条形末端。“个人或未知”用灰色，始终排在最后。悬停可查看占比；选择某个单位，下方名单只显示该单位的贡献者。</li><li>每位贡献者显示 GitHub 头像和名字、登录名，以及在所选时间范围内最近一年归属的单位。</li><li>数据说明写明更新时间和计分方式，并链接到完整的统计方法。</li></ul></div>
+    </div>
+
+    <!-- 博客列表 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>博客文章列表</b><code>.posts · .post</code></div>
+      <div class="sg-demo__stage">
+        <ol class="posts">
+          <li><a class="post" href="#components"><time datetime="2026-06-04">2026 年 6 月 4 日</time><h3 class="t-h3">星绽 0.18.0 发布</h3><svg class="i"><use href="../../assets/icons/sprite.svg#arrow-right"/></svg><p>星绽社区很高兴地宣布新版本 0.18.0 正式发布。</p></a></li>
+          <li><a class="post" href="#components"><time datetime="2025-12-19">2025 年 12 月 19 日</time><h3 class="t-h3">星绽 0.17.0 发布</h3><svg class="i"><use href="../../assets/icons/sprite.svg#arrow-right"/></svg><p>星绽社区很高兴地宣布新版本 0.17.0 正式发布。</p></a></li>
+          <li><a class="post" href="#components" hreflang="en"><time datetime="2025-06-04">2025 年 6 月 4 日</time><h3 class="t-h3"><span lang="en">Kernel memory safety: mission accomplished</span> <span class="badge badge--line">英文</span></h3><svg class="i"><use href="../../assets/icons/sprite.svg#arrow-right"/></svg><p lang="en">Two years before the CrowdStrike outage, around mid-2022, we began asking: could Rust finally solve the problem of kernel memory safety?</p></a></li>
+        </ol>
+      </div>
+      <div class="sg-demo__guide"><ul><li>中文日期写全：“2026 年 6 月 4 日”。</li><li>只有英文版的文章以英文标题和摘要列出，并加“英文”徽标。示例：假设前两篇已有中文版。</li></ul></div>
+    </div>
+
+    <!-- 正文与代码 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>文章正文与代码</b><code>.prose · .code</code></div>
+      <div class="sg-demo__stage">
+        <article class="prose">
+          <p>不到一年前的 2024 年 7 月 19 日，全球数以百万计的 Windows 桌面、服务器和设备突然崩溃，出现了臭名昭著的“蓝屏死机”。这起如今被称为 <a href="https://zh.wikipedia.org/wiki/2024年CrowdStrike大規模IT故障">CrowdStrike 事件</a>的全球性故障，起因是一个 Windows 驱动中的内存安全漏洞：越界访问。</p>
+          <h2>不是部分，而是全部。</h2>
+          <p><code>ostd</code> 之上的每个 crate 都在源码开头禁用 unsafe Rust：</p>
+          <figure class="code">
+            <div class="code__bar"><span>kernel/src/lib.rs · 示例</span><button class="code__copy" type="button">复制</button></div>
+<pre><code><span class="c">// 在 OSTD 之上，编译器会拒绝任何 unsafe 代码块。</span>
+<span class="k">#![no_std]</span>
+<span class="k">#![deny(unsafe_code)]</span>
+
+<span class="k">pub fn</span> sys_getpid(ctx: &amp;<span class="t">Context</span>) -&gt; <span class="t">Result</span>&lt;<span class="t">SyscallReturn</span>&gt; {
+    <span class="k">let</span> pid = ctx.process.pid();
+    <span class="t">Ok</span>(<span class="t">SyscallReturn</span>::Return(pid <span class="k">as</span> _))
+}</code></pre>
+          </figure>
+          <blockquote>文章内的引用只是顺带引述来源，仍使用正文字体，不做特殊处理。</blockquote>
+        </article>
+      </div>
+      <div class="sg-demo__guide"><ul><li>中文正文 18px，行高 1.9，最宽 680px（约 37 个汉字）。上面的段落和标题译自 2025 年的文章《Kernel Memory Safety: Mission Accomplished》，代码为示例。</li><li>代码块在两种主题下都使用深色 night 底色，并带复制按钮。代码注释中的汉字使用系统中文字体。</li></ul></div>
+    </div>
+
+    <!-- 截图 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>截图</b><code>.shot</code></div>
+      <div class="sg-demo__stage sg-demo__stage--tint">
+        <figure class="shot" style="max-width:760px;margin-inline:auto">
+          <img src="../../assets/screenshots/nixos-supertuxkart.png" alt="在 Asterinas NixOS 上运行的 SuperTuxKart" loading="lazy">
+          <figcaption>在 Asterinas NixOS 上运行的 SuperTuxKart。</figcaption>
+        </figure>
+      </div>
+      <div class="sg-demo__guide"><ul><li>以 16:10 原始比例展示真实截图。不使用样机、设备外框或倾斜的 3D 效果。窗口阴影是整套系统中唯一的阴影。</li></ul></div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>页脚</b><code>.site-footer · .site-footer__lang</code></div>
+      <div class="sg-demo__stage sg-demo__stage--flush">
+        <footer class="site-footer">
+          <div class="container">
+            <div class="site-footer__grid">
+              <div class="site-footer__brand"><img src="../../assets/logos/asterinas-wordmark.svg" alt="星绽 Asterinas"><p>使用 Rust 编写、与 Linux 兼容的操作系统内核，基于框内核架构。以 Mozilla 公共许可证 2.0 发布。</p></div>
+              <div><h4>项目</h4><ul><li><a href="#components">文档</a></li><li><a href="#components">博客</a></li><li><a href="#components">致谢</a></li><li><a href="https://github.com/asterinas/asterinas/releases">版本发布</a></li></ul></div>
+              <div><h4>社区</h4><ul><li><a href="https://github.com/asterinas/asterinas">GitHub</a></li></ul></div>
+              <div><h4>创新</h4><ul><li><a href="#components">框内核</a></li><li><a href="#components">Kernelet</a></li><li><a href="#components">Graft</a></li></ul></div>
+            </div>
+            <div class="site-footer__base"><span>© 2026 星绽项目作者 · 托管于 GitHub Pages</span><nav class="site-footer__lang" aria-label="语言"><a href="../" hreflang="en" lang="en">English</a><a href="#components" aria-current="true">中文</a></nav></div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ 图示 ═════════════════ -->
+<section class="sg-section" id="figures">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">所有架构图<wbr>共用一套图形语法</h2>
+      <p class="t-lead">每张图都由同样的六种元素构成，并以内联 SVG 嵌入，因此会跟随主题切换。读者在一张图里学会了颜色，就能读懂其余所有图。图中文字随页面语言翻译。</p>
+    </div>
+    <ul class="fig__legend" style="margin-top:0;margin-bottom:var(--s-8)">
+      <li><span class="sw sw--safe"></span><span><b>安全 Rust。</b>星绽代码，例如内核服务或 Kernelet 中的客户机内核。</span></li>
+      <li><span class="sw sw--unsafe"></span><span><b>受限的 unsafe 代码。</b>OSTD、vOSTD 或复用的 C 驱动。谨慎使用。</span></li>
+      <li><span class="sw sw--host"></span><span><b>既有世界。</b>Linux、它的子系统和库。</span></li>
+      <li><span class="sw sw--hw"></span><span><b>硬件。</b>CPU、内存和设备。纯色填充，无轮廓。</span></li>
+      <li><span class="sw sw--bound"></span><span><b>隔离边界。</b>沙箱或 ABI 的边缘。</span></li>
+      <li><span class="sw sw--flow"></span><span><b>流向。</b>调用与控制。<span style="display:inline-block;width:22px;border-top:4px solid var(--aster-line);vertical-align:middle;margin-inline:4px;border-radius:2px"></span>粗蓝线表示快速数据通路。</span></li>
+    </ul>
+
+    <!-- 框内核 -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>框内核</b><code>星绽内核叠放在 OSTD 之上</code></div>
+      <div class="sg-demo__stage">
+        <figure class="fig" style="max-width:640px;margin-inline:auto"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="-24 0 600 440" role="img" aria-label="框内核：Linux 应用通过 Linux ABI 调用星绽内核。内核包含各项操作系统服务，只使用安全 Rust，并调用 OSTD 的安全 API。OSTD 是唯一可以使用 unsafe Rust 的部分，位于内核与硬件之间。">
+    <defs><marker id="ah-f-sgb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker></defs>
+    <text class="f-t-row" x="0" y="57">用户态</text>
+    <text class="f-t-row" x="0" y="250">内核态</text>
+    <text class="f-t-row" x="0" y="403">硬件</text>
+    <rect class="f-plain" x="64" y="28" width="488" height="48" rx="12"/><text x="308" y="57" text-anchor="middle">Linux 应用</text>
+    <line class="f-bound" x1="64" y1="102" x2="552" y2="102"/>
+    <text class="f-t-muted" x="552" y="94" text-anchor="end">Linux ABI · 240 多个系统调用</text>
+    <line class="f-flow" x1="184" y1="78" x2="184" y2="125" marker-end="url(#ah-f-sgb)"/>
+    <rect class="f-safe" x="64" y="128" width="488" height="124" rx="16"/>
+    <text class="f-t-safe" x="80" y="153">星绽内核</text>
+    <text class="f-t-mono f-t-safe" x="536" y="153" text-anchor="end" style="font-size:13px">#![deny(unsafe_code)]</text>
+    <rect class="f-safe-2" x="76" y="166" width="110" height="32" rx="8"/><text x="131" y="187" text-anchor="middle">系统调用</text>
+    <rect class="f-safe-2" x="194" y="166" width="110" height="32" rx="8"/><text x="249" y="187" text-anchor="middle">进程</text>
+    <rect class="f-safe-2" x="312" y="166" width="110" height="32" rx="8"/><text x="367" y="187" text-anchor="middle">调度</text>
+    <rect class="f-safe-2" x="430" y="166" width="110" height="32" rx="8"/><text x="485" y="187" text-anchor="middle">虚拟内存</text>
+    <rect class="f-safe-2" x="76" y="206" width="110" height="32" rx="8"/><text x="131" y="227" text-anchor="middle">文件系统</text>
+    <rect class="f-safe-2" x="194" y="206" width="110" height="32" rx="8"/><text x="249" y="227" text-anchor="middle">网络</text>
+    <rect class="f-safe-2" x="312" y="206" width="110" height="32" rx="8"/><text x="367" y="227" text-anchor="middle">进程间通信</text>
+    <rect class="f-safe-2" x="430" y="206" width="110" height="32" rx="8"/><text x="485" y="227" text-anchor="middle">设备驱动</text>
+    <g class="f-flow" marker-end="url(#ah-f-sgb)"><line x1="184" y1="254" x2="184" y2="281"/><line x1="432" y1="254" x2="432" y2="281"/></g>
+    <text class="f-t-muted" x="308" y="272" text-anchor="middle">安全 API 调用</text>
+    <rect class="f-unsafe" x="64" y="284" width="488" height="80" rx="16"/>
+    <text class="f-t-mono f-t-unsafe f-t-strong" x="80" y="309">OSTD</text>
+    <text class="f-t-unsafe" x="536" y="309" text-anchor="end" style="font-size:13px">允许 unsafe Rust，封装为安全 API</text>
+    <rect class="f-unsafe-2" x="76" y="320" width="110" height="32" rx="8"/><text x="131" y="341" text-anchor="middle">内存</text>
+    <rect class="f-unsafe-2" x="194" y="320" width="110" height="32" rx="8"/><text x="249" y="341" text-anchor="middle">任务</text>
+    <rect class="f-unsafe-2" x="312" y="320" width="110" height="32" rx="8"/><text x="367" y="341" text-anchor="middle">中断</text>
+    <rect class="f-unsafe-2" x="430" y="320" width="110" height="32" rx="8"/><text x="485" y="341" text-anchor="middle">DMA · MMIO</text>
+    <g class="f-flow"><line x1="184" y1="364" x2="184" y2="380"/><line x1="308" y1="364" x2="308" y2="380"/><line x1="432" y1="364" x2="432" y2="380"/></g>
+    <rect class="f-hw" x="64" y="380" width="488" height="36" rx="8"/><text class="f-t-muted" x="308" y="403" text-anchor="middle">CPU · 内存 · 设备</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>仅限安全 Rust</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>安全 + unsafe Rust</li>
+  <li><span class="sw sw--bound" aria-hidden="true"></span>Linux ABI</li>
+</ul>
+
+
+          </figure>
+      </div>
+    </div>
+
+    <!-- Kernelet -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Kernelet</b><code>分层图 · 520px 以下横向滚动</code></div>
+      <div class="sg-demo__stage">
+        <figure class="fig" style="max-width:640px;margin-inline:auto"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="-24 0 600 440" role="img" aria-label="Kernelet：两个各自运行在 vOSTD 上的星绽内核，嵌入 Linux 宿主内核中；沙箱通过 Linux 系统调用使用它们">
+    <defs><marker id="ah-k-sgk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker></defs>
+    <text class="f-t-row" x="0" y="64">用户态</text>
+    <text class="f-t-row" x="0" y="246">内核态</text>
+    <text class="f-t-row" x="0" y="399">硬件</text>
+    <rect class="f-plain" x="80" y="28" width="112" height="64" rx="12"/><text x="136" y="65" text-anchor="middle">Linux 应用</text>
+    <rect class="f-sandbox" x="204" y="28" width="160" height="64" rx="12"/><text x="284" y="65" text-anchor="middle">沙箱 A</text>
+    <rect class="f-sandbox" x="376" y="28" width="160" height="64" rx="12"/><text x="456" y="65" text-anchor="middle">沙箱 B</text>
+    <line class="f-rule" x1="64" y1="108" x2="552" y2="108"/>
+    <rect class="f-host" x="64" y="124" width="488" height="240" rx="16"/>
+    <text class="f-t-muted f-t-strong" x="80" y="150">Linux 内核（宿主）</text>
+    <rect class="f-plain" x="80" y="164" width="112" height="184" rx="12"/>
+    <text x="136" y="252" text-anchor="middle">Linux</text><text x="136" y="272" text-anchor="middle">子系统</text>
+    <rect class="f-safe-2" x="204" y="164" width="160" height="140" rx="12"/>
+    <text class="f-t-safe" x="218" y="188">Kernelet A</text>
+    <rect class="f-safe" x="214" y="200" width="140" height="52" rx="8"/><text x="284" y="231" text-anchor="middle">星绽内核</text>
+    <rect class="f-unsafe" x="214" y="260" width="140" height="32" rx="8"/><text class="f-t-mono f-t-unsafe" x="284" y="281" text-anchor="middle">vOSTD</text>
+    <rect class="f-safe-2" x="376" y="164" width="160" height="140" rx="12"/>
+    <text class="f-t-safe" x="390" y="188">Kernelet B</text>
+    <rect class="f-safe" x="386" y="200" width="140" height="52" rx="8"/><text x="456" y="231" text-anchor="middle">星绽内核</text>
+    <rect class="f-unsafe" x="386" y="260" width="140" height="32" rx="8"/><text class="f-t-mono f-t-unsafe" x="456" y="281" text-anchor="middle">vOSTD</text>
+    <rect class="f-plain" x="204" y="316" width="332" height="32" rx="8"/><text class="f-t-muted" x="370" y="337" text-anchor="middle">Kernelet 宿主模块 · 少量 Linux 补丁</text>
+    <g class="f-flow" marker-end="url(#ah-k-sgk)"><line x1="284" y1="94" x2="284" y2="161"/><line x1="456" y1="94" x2="456" y2="161"/><line x1="284" y1="293" x2="284" y2="313"/><line x1="456" y1="293" x2="456" y2="313"/></g>
+    <text class="f-t-muted" x="292" y="138">系统调用</text>
+    <rect class="f-hw" x="64" y="376" width="488" height="36" rx="8"/><text class="f-t-muted" x="308" y="399" text-anchor="middle">CPU · 内存 · 设备</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>每个沙箱一个内核</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>vOSTD：虚拟化的 OSTD</li>
+  <li><span class="sw sw--host" aria-hidden="true"></span>Linux 仍是宿主</li>
+</ul>
+
+
+          </figure>
+      </div>
+    </div>
+
+    <!-- Graft -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Graft</b><code>一个内核、其中的沙箱，以及两者间的通路</code></div>
+      <div class="sg-demo__stage">
+        <figure class="fig" style="max-width:640px;margin-inline:auto"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="0 0 600 440" role="img" aria-label="Graft：内核空间中并列着星绽内核和一个运行 Linux 内核库的内核内沙箱。星绽保留自己的系统调用处理、文件系统、网络协议栈和设备驱动，把部分系统调用、部分文件 I/O 和部分网络 I/O 交给 Linux；Linux 用未经修改的驱动支持存储、网络、GPU、Wi-Fi、摄像头和输入设备。两个内核各自管理自己的外设。">
+    <defs>
+      <marker id="ah-r-sgr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker>
+      <marker id="ah-rf-sgr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="f-arrow-fast" d="M0 0L10 5L0 10z"/></marker>
+    </defs>
+    <rect class="f-plain" x="100" y="4" width="140" height="36" rx="10"/><text x="170" y="27" text-anchor="middle">应用程序</text>
+
+    <rect class="f-region" x="2" y="54" width="596" height="302" rx="18"/>
+    <text class="f-t-row" x="16" y="76">内核空间</text>
+    <text class="f-t-muted" x="178" y="76">系统调用</text>
+
+    <rect class="f-safe" x="12" y="88" width="300" height="254" rx="14"/>
+    <text class="f-t-safe" x="26" y="114" style="font-size:15px">星绽内核</text>
+    <line class="f-flow" x1="170" y1="40" x2="170" y2="140" marker-end="url(#ah-r-sgr)"/>
+    <rect class="f-safe-2" x="24" y="143" width="170" height="34" rx="10"/><text class="f-t-strong" x="109" y="165" text-anchor="middle">系统调用处理</text>
+    <path class="f-tree" d="M38 177V311M38 203H52M38 239H52M38 275H52M38 311H52"/>
+    <rect class="f-safe-2" x="52" y="189" width="142" height="28" rx="8"/><text x="123" y="208" text-anchor="middle" style="font-size:13px">文件系统</text>
+    <rect class="f-safe-2" x="52" y="225" width="142" height="28" rx="8"/><text x="123" y="244" text-anchor="middle" style="font-size:13px">网络协议栈</text>
+    <rect class="f-safe-2" x="52" y="261" width="142" height="28" rx="8"/><text x="123" y="280" text-anchor="middle" style="font-size:13px">进程 · 内存</text>
+    <rect class="f-safe-2" x="52" y="297" width="142" height="28" rx="8"/><text x="123" y="316" text-anchor="middle" style="font-size:13px">设备驱动</text>
+
+    <rect class="f-sandbox" x="324" y="88" width="264" height="254" rx="14"/>
+    <text class="f-t-muted f-t-strong" x="338" y="108">内核内沙箱</text>
+    <rect class="f-host" x="336" y="118" width="240" height="212" rx="12"/>
+    <text class="f-t-strong" x="348" y="137" style="font-size:13px">Linux 内核库（LKL）</text>
+    <rect class="f-plain" x="348" y="146" width="216" height="28" rx="8"/><text x="456" y="165" text-anchor="middle" style="font-size:13px">Linux 系统调用接口</text>
+    <rect class="f-unsafe" x="348" y="189" width="216" height="28" rx="8"/><text class="f-t-unsafe" x="456" y="208" text-anchor="middle" style="font-size:13px">存储</text>
+    <rect class="f-unsafe" x="348" y="225" width="216" height="28" rx="8"/><text class="f-t-unsafe" x="456" y="244" text-anchor="middle" style="font-size:13px">网络</text>
+    <rect class="f-unsafe" x="348" y="261" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="400.5" y="280" text-anchor="middle" style="font-size:13px">GPU</text>
+    <rect class="f-unsafe" x="459" y="261" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="511.5" y="280" text-anchor="middle" style="font-size:13px">Wi-Fi</text>
+    <rect class="f-unsafe" x="348" y="295" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="400.5" y="314" text-anchor="middle" style="font-size:13px">摄像头</text>
+    <rect class="f-unsafe" x="459" y="295" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="511.5" y="314" text-anchor="middle" style="font-size:13px">输入设备</text>
+
+    <line class="f-flow" x1="194" y1="160" x2="345" y2="160" marker-end="url(#ah-r-sgr)"/>
+    <text class="f-t-muted" x="254" y="152" text-anchor="middle" style="font-size:12px">部分系统调用</text>
+    <line class="f-fast" x1="194" y1="203" x2="342" y2="203" marker-end="url(#ah-rf-sgr)"/>
+    <text class="f-t-safe" x="254" y="194" text-anchor="middle" style="font-size:12px">部分文件 I/O</text>
+    <line class="f-fast" x1="194" y1="239" x2="342" y2="239" marker-end="url(#ah-rf-sgr)"/>
+    <text class="f-t-safe" x="254" y="230" text-anchor="middle" style="font-size:12px">部分网络 I/O</text>
+
+    <g class="f-flow"><line x1="112" y1="342" x2="112" y2="388"/><line x1="162" y1="342" x2="162" y2="388"/><line x1="212" y1="342" x2="212" y2="388"/><line x1="406" y1="330" x2="406" y2="388"/><line x1="456" y1="330" x2="456" y2="388"/><line x1="506" y1="330" x2="506" y2="388"/></g>
+    <rect class="f-hw" x="12" y="388" width="300" height="36" rx="8"/><text class="f-t-muted" x="162" y="411" text-anchor="middle">星绽管理的外设</text>
+    <rect class="f-hw" x="324" y="388" width="264" height="36" rx="8"/><text class="f-t-muted" x="456" y="411" text-anchor="middle">Linux 管理的外设</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>星绽</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>未经修改的 Linux 驱动</li>
+  <li><span class="sw sw--fast" aria-hidden="true"></span>快速 I/O 通路</li>
+</ul>
+
+
+          </figure>
+      </div>
+    </div>
+    <div class="sg-sub"><h3 class="t-h3">绘图规则</h3></div>
+    <div class="sg-voice">
+      <div class="sg-say"><h4>要</h4><ul><li>内联 SVG 并使用 <code>.f-*</code> 类，让图示随页面切换主题。</li><li>标签用 14px，水平书写，放在图形内部或旁边。13px 只用于注释，不能更小。中文标签同样适用。</li><li>每张图只讲一个要点。在图下用一行图例（<code>.fig__key</code>）说明颜色；解释写在图旁的正文里。</li><li>宽图放进 <code>.fig__scroll</code>（最小 680px），手机上横向滚动，而不是缩小文字。与文字并排的图共用 600×440 的画框（<code>.fig__scroll--half</code>，最小 520px），因此并排时高度一致。</li></ul></div>
+      <div class="sg-say sg-say--no"><h4>不要</h4><ul><li>不要粘贴 PNG 格式的图，也不要用导出成图片的幻灯片。</li><li>不要用橙色表示“重要”或“新”。它只表示受限的 unsafe 代码。</li><li>不要加投影、3D 方块、渐变或框内图标。</li><li>不要旋转文字。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ 文风 ═════════════════ -->
+<section class="sg-section" id="voice">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">平实的陈述，附上证据</h2>
+      <p class="t-lead">网站的口吻就像编写内核的人：准确，坦诚说明成熟度，并且随时指向论文或基准测试。</p>
+    </div>
+
+    <div class="sg-sub" style="margin-top:0"><h3 class="t-h3">建议的叙事</h3><p>旧的口号是“Forge the future of Rust OSes”。新的叙事更短：Rust 让安全的内核成为可能，星绽让它走向实用。落地页分五步讲述这个故事：</p></div>
+    <ol class="roadmap roadmap--tight" style="margin-bottom:var(--s-8)">
+      <li class="roadmap__step is-now"><span class="roadmap__when">是什么</span><div class="roadmap__body"><p class="t-h4">迈向生产级、兼容 Linux 的 Rust 操作系统内核。</p><p style="color:var(--ink-2)">首屏、Asterinas NixOS 真实截图、代码链接。</p></div></li>
+      <li class="roadmap__step"><span class="roadmap__when">为何可信</span><div class="roadmap__body"><p class="t-h4">安全、快速、通用、兼容，并有数字为证。</p><p style="color:var(--ink-2)">四项特性和三个数字。</p></div></li>
+      <li class="roadmap__step"><span class="roadmap__when">有何新意</span><div class="roadmap__body"><p class="t-h4">三项创新：安全的核心、Linux 中的内核、复用 Linux 驱动。</p><p style="color:var(--ink-2)">以 Perlis 的话开场，依次介绍框内核、Kernelet 和 Graft，以 LWN 的评价收尾。</p></div></li>
+      <li class="roadmap__step"><span class="roadmap__when">下一步</span><div class="roadmap__body"><p class="t-h4">2027 年：智能体沙箱与机密虚拟机，之后是关键任务系统。</p><p style="color:var(--ink-2)">路线图。</p></div></li>
+      <li class="roadmap__step"><span class="roadmap__when">谁在参与</span><div class="roadmap__body"><p class="t-h4">共同建设。</p><p style="color:var(--ink-2)">两级赞助单位、为项目掌舵的理事会，以及通往每一位贡献者的链接。</p></div></li>
+    </ol>
+
+    <div class="sg-voice">
+      <div class="sg-say"><h4>要</h4><ul>
+        <li>先用一句平实的话说明思想，再给它命名：<q>所有 unsafe Rust 都在一个小框架 OSTD 中。</q></li>
+        <li>用数字和链接支撑论断：<q>支持 240 多个 Linux 系统调用。</q></li>
+        <li>坦诚说明成熟度：“实验性”“开发中”“2027 年的重点”。</li>
+        <li>英文页面的标题、按钮和标签一律句首大写（sentence case）。</li>
+        <li>让他人来称赞项目，原文引用并注明出处。</li>
+      </ul></div>
+      <div class="sg-say sg-say--no"><h4>不要</h4><ul>
+        <li>不用浮夸词：颠覆、极致、遥遥领先、全球领先；英文的 revolutionary、blazing fast 同理。</li>
+        <li>不用感叹号，版本发布公告除外。</li>
+        <li>不展示没有测试方法和完整结果链接的基准数据。</li>
+        <li>不承诺项目无法掌控的日期。</li>
+        <li>不用表情符号、全大写或口号来代替事实。</li>
+      </ul></div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">名称与术语</h3></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>中文写法</th><th>英文写法</th><th>不要写</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>星绽</td><td>Asterinas</td><td>ASTERINAS</td><td>中文行文一律写“星绽”；页面首次出现时可加“（Asterinas）”。</td></tr>
+          <tr><td>框内核</td><td>framekernel</td><td>框架内核</td><td>英文行文中小写，句首和标题中首字母大写。</td></tr>
+          <tr><td>OSTD、vOSTD</td><td>OSTD, vOSTD</td><td>Ostd、VOSTD</td><td>不翻译。指代 crate 时用等宽字体（<code>ostd</code>）。</td></tr>
+          <tr><td>Kernelet</td><td>Kernelets, a kernelet</td><td>KernelLets</td><td>建议暂不起中文名。中文没有复数，一律写 Kernelet。</td></tr>
+          <tr><td>Graft</td><td>Graft</td><td>GRAFT</td><td>是名称，不是缩写：只有首字母大写。</td></tr>
+          <tr><td>Asterinas NixOS</td><td>Asterinas NixOS</td><td>星绽 NixOS、AsterNixOS</td><td>产品名，沿用原中文 README 的写法，保留英文。落地页上始终注明“实验性”。</td></tr>
+          <tr><td>Linux ABI</td><td>Linux ABI</td><td>Linux API</td><td>指二进制兼容时使用。</td></tr>
+          <tr><td>安全 Rust、unsafe Rust</td><td>safe Rust, unsafe Rust</td><td>不安全 Rust</td><td><code>unsafe</code> 是 Rust 关键字，保留英文。</td></tr>
+          <tr><td>可信计算基（TCB）</td><td>trusted computing base</td><td>可信计算基础</td><td>标准译名。</td></tr>
+          <tr><td>主要赞助单位、赞助单位</td><td>Lead sponsors, Sponsors</td><td>领衔赞助商</td><td>“单位”同时涵盖企业和高校。</td></tr>
+          <tr><td>理事会</td><td>Board of governance</td><td>治理委员会、董事会</td><td>建议译法，待确认。</td></tr>
+          <tr><td>联合主席、理事</td><td>co-chair, member</td><td>共同主席、成员</td><td>已确认。英文用 co-chair（主席），不用 co-president（会长、总裁，指负责日常运营的高管）。</td></tr>
+          <tr><td>致谢</td><td>Thank you</td><td>感谢页</td><td>致谢页的标题和导航名称。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="sg-foot"><div class="container">星绽视觉风格指南 · 1.2 版 · 2026 年 12 月。源文件位于 <code>style-guide/</code>；变量在 <code>assets/css/tokens.css</code>，组件在 <code>assets/css/components.css</code>，与网站共用。</div></footer>
+
+<script src="../js/guide.js"></script>
+<script src="../../assets/js/gallery.js"></script>
+<script src="../../assets/js/innovations.js"></script>
+</body>
+</html>

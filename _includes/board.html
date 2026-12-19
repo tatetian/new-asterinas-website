@@ -1,0 +1,16 @@
+{%- comment -%} Board of governance from _data/board.yml. Needs `h` (landing copy). {%- endcomment -%}
+<ul class="board">
+  {%- for p in site.data.board %}
+  {%- if page.lang == "zh" %}{% assign nm = p.name_zh | default: p.name %}{% assign af = p.affiliation_zh | default: p.affiliation %}{% else %}{% assign nm = p.name %}{% assign af = p.affiliation %}{% endif %}
+  <li class="person{% if p.role == 'chair' %} person--chair{% endif %}{% if p.portrait == 'portrait-none' %} person--tbd{% endif %}">
+    <span class="person__avatar" aria-hidden="true">
+      {%- if p.portrait contains "." -%}
+      <img src="{{ '/assets/portraits/' | append: p.portrait | relative_url }}" alt="" width="512" height="512" loading="lazy" decoding="async">
+      {%- else -%}
+      <svg viewBox="0 0 120 120"><use href="{{ '/assets/portraits/placeholders.svg' | relative_url }}#{{ p.portrait }}"/></svg>
+      {%- endif -%}
+    </span>
+    <span class="person__text"><span class="person__role">{% if p.role == "chair" %}{{ h.role_chair }}{% else %}{{ h.role_member }}{% endif %}</span><span class="person__name">{{ nm }}</span><span class="person__aff">{{ af }}</span></span>
+  </li>
+  {%- endfor %}
+</ul>

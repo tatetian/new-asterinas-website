@@ -1,0 +1,125 @@
+# Configuration of the Thank-you analyzer. See README.md for what each
+# setting does. After editing, run `python3 tools/thank-you/thank_you.py build`
+# to refresh the dataset; no rescan is needed.
+
+[source]
+# The repositories to count, as owner/name. This is the same list the old
+# thank-you-dataset counted. Many other repositories in the organization are
+# imported copies of outside projects (grub, gvisor, kata-containers...) or
+# generated content (api-docs, benchmark, book), so they are not counted.
+include = [
+  "asterinas/asterinas",
+  "asterinas/inherit-methods-macro",
+  "asterinas/pod",
+  "asterinas/xarray",
+]
+# Optionally, also count every public, non-fork, non-archived repository of
+# an organization (minus `exclude`). Off: set it only if every such
+# repository holds original Asterinas work.
+# org = "asterinas"
+exclude = []
+
+[score]
+# A person earns one point for every commit and one for every 50 lines
+# changed (added plus deleted), in any counted repository.
+points_per_commit = 1
+lines_per_point = 50
+
+[exclude]
+# Accounts whose commits are not counted. Logins ending in "[bot]" never are.
+authors = ["dependabot", "github-actions", "renovate"]
+# Changed lines in files matching these patterns don't earn points (the
+# commit itself still does). Patterns match the path from the repository root.
+paths = ["*.lock", "*/Cargo.lock", "Cargo.lock", "*.svg", "*.min.js"]
+
+# Organizations. An email belongs to an organization when its domain is one
+# of `domains` or a subdomain of one. A person's work in a year is credited
+# to the organizations whose email they committed with that year (split
+# evenly if there are several). `name_zh` is shown on Chinese pages.
+# Run `thank_you.py domains` to see which domains are not listed yet.
+
+[[org]]
+id = "ant"
+name = "Ant Group"
+name_zh = "蚂蚁集团"
+url = "https://www.antgroup.com/en"
+domains = ["antgroup.com", "antfin.com", "alipay.com"]
+
+[[org]]
+id = "pku"
+name = "Peking University"
+name_zh = "北京大学"
+url = "https://english.pku.edu.cn/"
+domains = ["pku.edu.cn"]
+
+[[org]]
+id = "intel"
+name = "Intel"
+name_zh = "英特尔"
+url = "https://www.intel.com/"
+domains = ["intel.com"]
+
+[[org]]
+id = "fudan"
+name = "Fudan University"
+name_zh = "复旦大学"
+url = "https://www.fudan.edu.cn/en/"
+domains = ["fudan.edu.cn"]
+
+[[org]]
+id = "sustech"
+name = "SUSTech"
+name_zh = "南方科技大学"
+url = "https://www.sustech.edu.cn/en/"
+domains = ["sustech.edu.cn"]
+
+[[org]]
+id = "tlaic"
+name = "TLAIC"
+url = "https://tlaic.ac.cn/"
+domains = ["tlaic.ac.cn"]
+
+[[org]]
+id = "hust"
+name = "Huazhong University of Science and Technology"
+name_zh = "华中科技大学"
+domains = ["hust.edu.cn"]
+
+[[org]]
+id = "ruc"
+name = "Renmin University of China"
+name_zh = "中国人民大学"
+domains = ["ruc.edu.cn"]
+
+[[org]]
+id = "buaa"
+name = "Beihang University"
+name_zh = "北京航空航天大学"
+domains = ["buaa.edu.cn"]
+
+[[org]]
+id = "zgclab"
+name = "Zhongguancun Laboratory"
+name_zh = "中关村实验室"
+domains = ["zgclab.edu.cn"]
+
+[[org]]
+id = "uniontech"
+name = "UnionTech"
+name_zh = "统信软件"
+domains = ["uniontech.com"]
+
+[[org]]
+id = "mipt"
+name = "Moscow Institute of Physics and Technology"
+name_zh = "莫斯科物理技术学院"
+domains = ["phystech.edu"]
+
+[[org]]
+id = "certik"
+name = "CertiK"
+domains = ["certik.com"]
+
+# Emails with no GitHub account can be tied to one by hand: the key is the
+# email's hash as stored in state/identities.json, the value a GitHub login.
+[aliases]

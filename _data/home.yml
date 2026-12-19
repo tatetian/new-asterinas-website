@@ -1,0 +1,314 @@
+# Landing-page copy, one block per language, rendered by _layouts/home.html.
+# Strings may contain inline HTML. In Chinese headings, <wbr> marks the
+# phrase boundaries where a line may break, and &nbsp; binds Latin words to
+# their neighbors (see the style guide, "Chinese pages").
+
+en:
+  announce:
+    badge: Soon
+    text: "Kernelets: an Asterinas kernel for every agent sandbox"
+    url: "#kernelets"
+  title: "Toward a production&#8209;grade, Linux&#8209;compatible OS kernel in Rust"
+  lead: Asterinas is a memory-safe kernel that runs Linux programs unmodified, built on the framekernel architecture.
+  cta_code: View the code
+  cta_docs: Read the docs
+  shots:
+    title: Asterinas NixOS
+    badge: Experimental
+    desc: Our experimental distribution, based on NixOS, running on the Asterinas kernel. Real screenshots.
+    label: Screenshots
+    prev: Previous screenshot
+    next: Next screenshot
+    items:
+      - { img: nixos-firefox, label: Firefox, alt: "Asterinas NixOS: Firefox showing rust-lang.org" }
+      - { img: nixos-terminal, label: Terminal, alt: "Asterinas NixOS: a terminal showing uname output and the Asterinas kernel image" }
+      - { img: nixos-supertuxkart, label: SuperTuxKart, alt: "Asterinas NixOS: the 3D game SuperTuxKart" }
+      - { img: nixos-app-finder, label: App finder, alt: "Asterinas NixOS: the Xfce application finder" }
+
+  features_title: Why Asterinas
+  features:
+    - icon: safety
+      title: Safety
+      text: Rust, the framekernel design and formal verification work together to eliminate memory-safety bugs from the kernel, once and for all.
+    - icon: performance
+      title: Performance
+      text: Safety and security come without costly hardware isolation or protection mechanisms, so the kernel keeps the speed of a monolithic design.
+    - icon: generality
+      title: Generality
+      text: Runs on x86, ARM and RISC-V, in virtual machines, on laptops and on servers.
+    - icon: compatibility
+      title: Compatibility
+      text: Over 240 Linux system calls, and an experimental Linux distribution, Asterinas NixOS.
+
+  perlis:   # opens the innovation lead, linked to its source
+    text: “A language that doesn’t affect the way you think about programming is not worth knowing.”
+    cite: Alan J. Perlis, “Epigrams on Programming”, ACM SIGPLAN Notices, 1982
+    url: https://doi.org/10.1145/947955.1083808
+  innovation_title: <mark>Rethinking</mark> the OS kernel in Rust
+  innovation_lead: Rust doesn’t only make kernel code safer. It changes how a kernel can be built. Asterinas has turned that philosophy into <mark>three key innovations</mark>.
+  innovations_label: Key innovations
+  tech:
+    framekernel:
+      name: Framekernel
+      tagline: ["The speed of a monolithic kernel,", "the security of a microkernel."]
+      text: All unsafe Rust is confined to a small OS development framework, OSTD. The rest of the kernel is written entirely in safe Rust and runs in the same address space, calling OSTD through plain function calls. The code that memory safety depends on stays small.
+      links:
+        - { text: The framekernel architecture, url: /book/kernel/the-framekernel-architecture.html }
+        - { text: "Paper (USENIX ATC ’25)", url: "https://www.usenix.org/conference/atc25/presentation/peng-yuke", external: true }
+    kernelets:
+      name: Kernelets
+      tagline: ["The speed of a container,", "the security of a microVM."]
+      text: A kernelet embeds an Asterinas kernel inside the Linux kernel, safely and without the cost of hardware isolation. Many kernelets run side by side without interfering with one another or with the host, each serving a workload too risky for the host to run itself. That makes kernelets a perfect fit for agent sandboxing.
+      soon: Kernelets will launch soon.
+    graft:
+      name: Graft
+      tagline: ["Linux’s vast driver ecosystem,", "reused safely and efficiently."]
+      soon: Graft will launch soon.
+      text: Graft is the first framework for reusing Linux drivers in a Rust OS kernel. When Asterinas runs as the host OS, Graft runs a sandboxed Linux instance alongside it and hands the devices that Linux manages over to Asterinas. A new kernel gets broad hardware support from day one.
+
+  roadmap_title: Roadmap
+  roadmap_lead: In 2027, our priority is to bring Asterinas to production readiness on x86-64, with two uses first in line.
+  roadmap:
+    now:
+      when: "2027"
+      title: Production readiness on x86-64
+      items:
+        - icon: sandbox
+          title: Agent sandboxing
+          text: AI agents run code, call tools and drive browsers, and each one needs an isolated kernel. Kernelets give every sandbox its own Asterinas kernel, with near-container speed and no nested virtualization.
+        - icon: confidential
+          title: Confidential VMs
+          text: A confidential VM shields its guest from the host, yet the guest kernel must still handle untrusted input from that host, where a memory-safety bug becomes an attack. In Asterinas, memory safety rests on a small framework, not on the drivers that handle that input.
+          link: { text: Why Asterinas for Intel TDX, url: "/book/kernel/intel-tdx.html#why-choose-asterinas-for-intel-tdx" }
+    next:
+      when: Beyond
+      title: Hardened for mission-critical systems
+      text: Looking ahead, we will keep expanding functionality and hardening the system for mission-critical deployments.
+      chips: [Bare-metal servers, Autonomous vehicles, Embodied AI]
+
+  thanks_title: Thank you
+  thanks_lead: Asterinas is built in the open by contributors around the world, with support from these organizations.
+  tier_lead: Lead sponsors
+  tier_sponsors: Sponsors
+  sponsor_placeholder: Sponsor
+  thanks_more: Everyone who contributes
+
+  board_title: Board of governance
+  board_lead: The board steers Asterinas. It makes the project’s big decisions, and the maintainers follow its lead.
+  role_chair: Co-chair
+  role_member: Member
+
+  fig:
+    framekernel:
+      aria: "Framekernel: Linux applications call the Asterinas kernel through the Linux ABI. The kernel holds the OS services and is written in safe Rust only. It calls the safe APIs of OSTD, the only part that may use unsafe Rust, which sits between the kernel and the hardware."
+      user: User
+      kernel: Kernel
+      hardware: Hardware
+      apps: Linux applications
+      abi: Linux ABI · 240+ system calls
+      aster: Asterinas kernel
+      services: [System calls, Processes, Scheduling, Virtual memory, File systems, Networking, IPC, Device drivers]
+      calls: Safe API calls
+      ostd_rule: Unsafe Rust allowed, wrapped in safe APIs
+      ostd: [Memory, Tasks, Interrupts, DMA · MMIO]
+      hw: CPU · memory · devices
+      key:
+        - { sw: safe, t: Safe Rust only }
+        - { sw: unsafe, t: Safe + unsafe Rust }
+        - { sw: bound, t: Linux ABI }
+    kernelet:
+      aria: "Kernelets: two Asterinas kernels, each on vOSTD, embedded inside the Linux host kernel; sandboxes call them with Linux syscalls"
+      user: User
+      kernel: Kernel
+      hardware: Hardware
+      apps: Linux apps
+      sandbox: Sandbox
+      host: Linux kernel (host)
+      subsystems: [Linux, subsystems]
+      kernelet: Kernelet
+      aster: Asterinas kernel
+      module: Kernelet host module · small Linux patch
+      syscalls: syscalls
+      hw: CPU · memory · devices
+      key:
+        - { sw: safe, t: One kernel per sandbox }
+        - { sw: unsafe, t: "vOSTD, the virtualized OSTD" }
+        - { sw: host, t: "Linux, the host" }
+    graft:
+      aria: "Graft: kernel space holds the Asterinas kernel and, beside it, an in-kernel sandbox running the Linux Kernel Library. Asterinas keeps its syscall handler, file systems, network stack and drivers, and hands some syscalls, some file I/O and some network I/O to Linux, whose unmodified drivers support storage, networking, GPUs, Wi-Fi, cameras and input. Each kernel manages its own peripherals."
+      apps: Applications
+      syscalls: syscalls
+      space: Kernel space
+      kernel: Asterinas kernel
+      handler: Syscall handler
+      fs: File systems
+      net: Network stack
+      core: "Processes · memory"
+      drivers: Device drivers
+      to_linux: [some syscalls, some file I/O, some network I/O]
+      sandbox: In-kernel sandbox
+      lkl: Linux Kernel Library (LKL)
+      sysif: Linux syscall interface
+      storage: Storage
+      network: Network
+      classes: [GPU, Wi-Fi, Camera, Input]
+      hw: [Asterinas-managed peripherals, Linux-managed peripherals]
+      key:
+        - { sw: safe, t: Asterinas }
+        - { sw: unsafe, t: Unmodified Linux drivers }
+        - { sw: fast, t: Fast I/O paths }
+
+zh:
+  announce:
+    badge: 即将发布
+    text: "Kernelet：为每个智能体沙箱提供一个星绽内核"
+    url: "#kernelets"
+  title: "迈向<wbr>生产级、<wbr>兼容&nbsp;Linux&nbsp;的 Rust 操作系统<wbr>内核"
+  lead: 星绽是一个内存安全的操作系统内核，基于框内核架构，无需修改即可运行 Linux 程序。
+  cta_code: 查看代码
+  cta_docs: 阅读文档
+  shots:
+    title: Asterinas NixOS
+    badge: 实验性
+    desc: 我们基于 NixOS 打造的实验性发行版，运行在星绽内核之上。以下均为真实截图。
+    label: 截图
+    prev: 上一张截图
+    next: 下一张截图
+    items:
+      - { img: nixos-firefox, label: Firefox, alt: "Asterinas NixOS：Firefox 打开 rust-lang.org" }
+      - { img: nixos-terminal, label: 终端, alt: "Asterinas NixOS：终端显示 uname 输出和星绽内核镜像" }
+      - { img: nixos-supertuxkart, label: SuperTuxKart, alt: "Asterinas NixOS：3D 游戏 SuperTuxKart" }
+      - { img: nixos-app-finder, label: 应用查找器, alt: "Asterinas NixOS：Xfce 应用查找器" }
+
+  features_title: 为什么选择星绽
+  features:
+    - icon: safety
+      title: 安全
+      text: Rust、框内核架构与形式化验证相结合，从根本上消除内核中的内存安全漏洞。
+    - icon: performance
+      title: 快速
+      text: 安全无需依赖代价高昂的硬件隔离或保护机制，内核因此保持宏内核的速度。
+    - icon: generality
+      title: 通用
+      text: 支持 x86、ARM 和 RISC-V，可运行在虚拟机、笔记本电脑和服务器上。
+    - icon: compatibility
+      title: 兼容
+      text: 支持 240 多个 Linux 系统调用，并提供实验性的 Linux 发行版 Asterinas NixOS。
+
+  perlis:
+    text: “不能影响你编程思维方式的语言，不值得学习。”
+    cite: 艾伦·佩利（Alan J. Perlis），《编程警句》（Epigrams on Programming），ACM SIGPLAN Notices，1982 年。原文：“A language that doesn’t affect the way you think about programming is not worth knowing.”
+    url: https://doi.org/10.1145/947955.1083808
+  innovation_title: 用 Rust <wbr><mark>重新思考</mark><wbr>操作系统内核
+  innovation_lead: Rust 不只让内核代码更安全，也改变了构建内核的方式。星绽把这一理念化为<mark>三项关键创新</mark>。
+  innovations_label: 关键创新
+  tech:
+    framekernel:
+      name: 框内核
+      tagline: ["宏内核的速度，", "微内核的安全。"]
+      text: 所有 unsafe Rust 代码都被限制在一个小型操作系统开发框架 OSTD 中。内核的其余部分完全用安全 Rust 编写，与 OSTD 运行在同一地址空间，通过普通的函数调用使用它。内存安全所依赖的代码因此保持在很小的范围内。
+      links:
+        - { text: 框内核架构详解, url: /book/kernel/the-framekernel-architecture.html }
+        - { text: "论文（USENIX ATC ’25）", url: "https://www.usenix.org/conference/atc25/presentation/peng-yuke", external: true }
+    kernelets:
+      name: Kernelet
+      tagline: ["容器的速度，", "微虚拟机的安全。"]
+      text: Kernelet 将星绽内核安全地嵌入 Linux 内核，无需承担硬件隔离的开销。多个 Kernelet 可以同时运行，彼此之间、与宿主 Linux 之间互不干扰，各自承载对宿主而言风险过高的工作负载。这让 Kernelet 成为智能体沙箱的绝佳选择。
+      soon: Kernelet 即将发布。
+    graft:
+      name: Graft
+      tagline: ["Linux 庞大的<wbr>驱动生态，", "安全、<wbr>高效地复用。"]   # Chinese taglines break only at spaces and <wbr>
+      soon: Graft 即将发布。
+      text: Graft 是首个面向 Rust 操作系统内核的 Linux 驱动复用框架。当星绽作为宿主操作系统运行时，Graft 在星绽旁运行一个沙箱化的 Linux 实例，并把由 Linux 启用和管理的设备交给星绽使用。新内核因此从第一天起就拥有广泛的硬件支持。
+
+  roadmap_title: 路线图
+  roadmap_lead: 2027 年，我们的首要目标是让星绽在 x86-64 上达到生产可用，率先面向以下两个场景。
+  roadmap:
+    now:
+      when: "2027"
+      title: 在 x86-64 上达到生产可用
+      items:
+        - icon: sandbox
+          title: 智能体沙箱
+          text: AI 智能体会运行代码、调用工具、操作浏览器，每个智能体都需要一个隔离的内核。Kernelet 为每个沙箱提供独立的星绽内核，速度接近容器，且无需嵌套虚拟化。
+        - icon: confidential
+          title: 机密虚拟机
+          text: 机密虚拟机让客户机免受宿主侵扰，但客户机内核仍要处理来自宿主的不可信输入，其中的内存安全漏洞就会成为攻击入口。在星绽中，内存安全只依赖一个小型框架，而不依赖处理这些输入的驱动程序。
+          link: { text: 为什么在 Intel TDX 中选择星绽, url: "/book/kernel/intel-tdx.html#why-choose-asterinas-for-intel-tdx" }
+    next:
+      when: 远期
+      title: 面向关键任务系统的加固
+      text: 展望未来，我们将持续扩展功能、加固系统，面向关键任务场景部署。
+      chips: [裸金属服务器, 自动驾驶, 具身智能]
+
+  thanks_title: 致谢
+  thanks_lead: 星绽由世界各地的贡献者开放共建，并得到以下单位的支持。
+  tier_lead: 主要赞助单位
+  tier_sponsors: 赞助单位
+  sponsor_placeholder: 赞助单位
+  thanks_more: 致谢每一位贡献者
+
+  board_title: 理事会
+  board_lead: "理事会为星绽掌舵：项目的重大决策由理事会作出，维护者据此推进。"
+  role_chair: 联合主席
+  role_member: 理事
+
+  fig:
+    framekernel:
+      aria: "框内核：Linux 应用通过 Linux ABI 调用星绽内核。内核包含各项操作系统服务，只使用安全 Rust，并调用 OSTD 的安全 API。OSTD 是唯一可以使用 unsafe Rust 的部分，位于内核与硬件之间。"
+      user: 用户态
+      kernel: 内核态
+      hardware: 硬件
+      apps: Linux 应用
+      abi: Linux ABI · 240 多个系统调用
+      aster: 星绽内核
+      services: [系统调用, 进程, 调度, 虚拟内存, 文件系统, 网络, 进程间通信, 设备驱动]
+      calls: 安全 API 调用
+      ostd_rule: 允许 unsafe Rust，封装为安全 API
+      ostd: [内存, 任务, 中断, DMA · MMIO]
+      hw: CPU · 内存 · 设备
+      key:
+        - { sw: safe, t: 仅限安全 Rust }
+        - { sw: unsafe, t: 安全 + unsafe Rust }
+        - { sw: bound, t: Linux ABI }
+    kernelet:
+      aria: "Kernelet：两个各自运行在 vOSTD 上的星绽内核，嵌入 Linux 宿主内核中；沙箱通过 Linux 系统调用使用它们"
+      user: 用户态
+      kernel: 内核态
+      hardware: 硬件
+      apps: Linux 应用
+      sandbox: 沙箱
+      host: Linux 内核（宿主）
+      subsystems: [Linux, 子系统]
+      kernelet: Kernelet
+      aster: 星绽内核
+      module: Kernelet 宿主模块 · 少量 Linux 补丁
+      syscalls: 系统调用
+      hw: CPU · 内存 · 设备
+      key:
+        - { sw: safe, t: 每个沙箱一个内核 }
+        - { sw: unsafe, t: vOSTD：虚拟化的 OSTD }
+        - { sw: host, t: Linux 仍是宿主 }
+    graft:
+      aria: "Graft：内核空间中并列着星绽内核和一个运行 Linux 内核库的内核内沙箱。星绽保留自己的系统调用处理、文件系统、网络协议栈和设备驱动，把部分系统调用、部分文件 I/O 和部分网络 I/O 交给 Linux；Linux 用未经修改的驱动支持存储、网络、GPU、Wi-Fi、摄像头和输入设备。两个内核各自管理自己的外设。"
+      apps: 应用程序
+      syscalls: 系统调用
+      space: 内核空间
+      kernel: 星绽内核
+      handler: 系统调用处理
+      fs: 文件系统
+      net: 网络协议栈
+      core: "进程 · 内存"
+      drivers: 设备驱动
+      to_linux: [部分系统调用, 部分文件 I/O, 部分网络 I/O]
+      sandbox: 内核内沙箱
+      lkl: Linux 内核库（LKL）
+      sysif: Linux 系统调用接口
+      storage: 存储
+      network: 网络
+      classes: [GPU, Wi-Fi, 摄像头, 输入设备]
+      hw: [星绽管理的外设, Linux 管理的外设]
+      key:
+        - { sw: safe, t: 星绽 }
+        - { sw: unsafe, t: 未经修改的 Linux 驱动 }
+        - { sw: fast, t: 快速 I/O 通路 }

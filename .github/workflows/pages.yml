@@ -1,0 +1,91 @@
+# Builds the website and the Asterinas Book and publishes them with GitHub
+# Pages, on every push to main. See docs/deployment.md.
+#
+# Repository settings: Pages > Build and deployment > Source: GitHub Actions.
+#
+# The book comes from the latest asterinas/asterinas main, built with this
+# repository's theme (book-theme/), into /book/ where the "Docs" links point.
+name: Deploy the website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Republish after the nightly Thank-you data commit, which a push made
+  # with the workflow token cannot trigger by itself.
+  workflow_run:
+    workflows: ["Thank-you data"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # The versions the asterinas repository pins (osdk/tools/docker/Dockerfile).
+  MDBOOK_VERSION: 0.5.2
+  MDBOOK_MERMAID_VERSION: 0.17.0
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      # The site's base path: "" on a user site such as asterinas.github.io,
+      # "/<repository>" on a project site.
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the website
+        run: make build BASEURL="${{ steps.pages.outputs.base_path }}"
+
+      - name: Check out the Asterinas Book
+        uses: actions/checkout@v4
+        with:
+          repository: asterinas/asterinas
+          path: .asterinas
+          sparse-checkout: |
+            book
+            osdk
+
+      - name: Install mdBook
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "$HOME/.local/bin"
+          curl -fsSL "https://github.com/badboy/mdbook-mermaid/releases/download/v${MDBOOK_MERMAID_VERSION}/mdbook-mermaid-v${MDBOOK_MERMAID_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Build the Asterinas Book
+        run: make book BASEURL="${{ steps.pages.outputs.base_path }}"
+
+      - name: Check the links
+        run: python3 tools/check-links.py _site --baseurl "${{ steps.pages.outputs.base_path }}"
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

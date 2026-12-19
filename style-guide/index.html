@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asterinas visual style guide</title>
+<meta name="description" content="The visual language of the new asterinas.github.io, in English and Chinese: logo, color, type, layout, icons, components, figures and voice.">
+<link rel="icon" href="../assets/logos/asterinas-mark.svg" type="image/svg+xml">
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('sg-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="zh-CN" href="zh/">
+<link rel="preload" href="../assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="css/guide.css">
+</head>
+<body>
+
+<header class="sg-top">
+  <div class="container sg-top__in">
+    <img src="../assets/logos/asterinas-wordmark.svg" alt="Asterinas">
+    <span class="sg-top__title">Visual style guide</span>
+    <div class="segmented" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="auto" aria-selected="true">Auto</button>
+      <button type="button" data-theme-set="light" aria-selected="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-selected="false">Dark</button>
+    </div>
+    <nav class="sg-lang" aria-label="Language"><a href="./" aria-current="true" lang="en">EN</a><a href="zh/" hreflang="zh-CN" lang="zh-CN" data-keep-hash>中文</a></nav>
+  </div>
+</header>
+
+<!-- ═════════════════ Cover ═════════════════ -->
+<section class="sg-cover band--aster">
+  <div class="container sg-cover__grid">
+    <div class="sg-cover__text">
+      <img src="../assets/logos/asterinas-wordmark-white.svg" alt="Asterinas">
+      <h1 class="t-display">A small trusted core. A wide, safe world.</h1>
+      <p class="t-lead" style="max-width:34em">The visual language of the new asterinas.github.io. It borrows its one idea from the kernel: a tiny core holds all the danger, and everything around it is safe. One blue, one warning orange, quiet type, and figures that always stack the same way.</p>
+      <div class="sg-cover__meta"><span class="badge">Version 1.2</span><span class="badge">December 2026</span><span class="badge">Light and dark</span><span class="badge">English and <span lang="zh-CN">中文</span></span></div>
+    </div>
+    <div class="sg-cover__art" aria-hidden="true">
+      <svg viewBox="0 0 480 480">
+        <circle class="ring ring--dash" cx="240" cy="240" r="230"/>
+        <circle class="ring" cx="240" cy="240" r="176"/>
+        <circle class="ring" cx="240" cy="240" r="118"/>
+        <circle class="disc-soft" cx="240" cy="240" r="84"/>
+        <circle class="disc-soft" cx="240" cy="240" r="52"/>
+        <circle class="core" cx="240" cy="240" r="26"/>
+        <g><circle class="sat" cx="80.5" cy="165.6" r="17"/><circle class="core" cx="80.5" cy="165.6" r="5.5"/></g>
+        <g><circle class="sat" cx="392.4" cy="152" r="13"/><circle class="core" cx="392.4" cy="152" r="4.5"/></g>
+        <g><circle class="sat" cx="224.7" cy="415.3" r="15"/><circle class="core" cx="224.7" cy="415.3" r="5"/></g>
+        <circle class="disc" cx="355" cy="439.2" r="5"/>
+        <circle class="disc" cx="63.8" cy="387.9" r="4"/>
+        <circle class="disc" cx="280" cy="13.5" r="4"/>
+        <circle class="disc" cx="458" cy="280" r="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<nav class="sg-toc" aria-label="Sections">
+  <div class="container sg-toc__in">
+    <a href="#principles">Principles</a><a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#chinese">Chinese</a><a href="#layout">Layout</a><a href="#icons">Icons</a><a href="#components">Components</a><a href="#figures">Figures</a><a href="#voice">Voice</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═════════════════ Principles ═════════════════ -->
+<section class="sg-section" id="principles">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">Four rules that make it look like Asterinas</h2>
+      <p class="t-lead">The old site layered neon cyan and pink gradients on a black ground. The new one is calm and white, with one strong blue field. Each rule below comes from what the project actually is.</p>
+    </div>
+    <div class="sg-principles">
+      <div class="sg-principle">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="var(--aster)"/></svg>
+        <h3 class="t-h4">Blue is a field, not a trim</h3>
+        <p>Aster blue is the logo's own blue. Use it in big, flat areas that run edge to edge: the hero, a quote band, the primary button. Don't use it for thin decorative lines or gradients.</p>
+      </div>
+      <div class="sg-principle">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--aster-tint)" stroke="var(--aster)" stroke-width="1.5"/><circle cx="28" cy="28" r="8" fill="var(--ember)"/></svg>
+        <h3 class="t-h4">Orange means unsafe</h3>
+        <p>Ember marks unsafe code that Asterinas deliberately confines, such as OSTD or a sandboxed Linux driver. Use it for nothing else. It always stays small on the page, just as the trusted core stays small in the kernel.</p>
+      </div>
+      <div class="sg-principle">
+        <svg viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-width="1.5"><rect x="4" y="6" width="48" height="12" rx="3"/><rect x="4" y="22" width="48" height="16" rx="3"/><rect x="4" y="42" width="48" height="8" rx="3" fill="var(--ink)" stroke="none"/></svg>
+        <h3 class="t-h4">Layers stack in one order</h3>
+        <p>Every architecture figure stacks the same way: applications on top, the kernel under them, the framework under the kernel, hardware at the bottom. A safe kernel always sits on the framework that confines its unsafe code, OSTD or vOSTD.</p>
+      </div>
+      <div class="sg-principle">
+        <svg viewBox="0 0 104 56" aria-hidden="true" style="width:104px"><text x="0" y="46" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="44" letter-spacing="-2" fill="var(--ink)">240+</text></svg>
+        <h3 class="t-h4">Set facts large, keep words quiet</h3>
+        <p>One sans-serif family, set tight at large sizes and calm at reading size. When there's a number to show, show it big and say where it came from. Use sentence case throughout, with no slogans.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ Logo ═════════════════ -->
+<section class="sg-section" id="logo">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">The logo stays exactly as it is</h2>
+      <p class="t-lead">The star-shaped A, the italic wordmark and the Chinese lockup are kept unchanged. The only additions are single-color versions for grounds the gradient can't sit on. All files are vector SVG.</p>
+    </div>
+    <div class="sg-logos">
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--white"><img src="../assets/logos/asterinas-wordmark.svg" alt="Asterinas gradient wordmark"></div><p><b>Primary.</b> The gradient wordmark, on white or paper. Use it in the nav bar and the footer.</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--aster"><img src="../assets/logos/asterinas-wordmark-white.svg" alt="Asterinas white wordmark"></div><p><b>On the blue field.</b> Always use the white wordmark: the gradient starts in the same blue and would disappear.</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--night"><img src="../assets/logos/asterinas-wordmark.svg" alt="Asterinas gradient wordmark on dark"></div><p><b>On dark grounds.</b> The gradient wordmark works unchanged on the dark theme's paper.</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--white"><img src="../assets/logos/asterinas-wordmark-ink.svg" alt="Asterinas single-ink wordmark"></div><p><b>Single ink.</b> Use it for one-color print, slides that ban gradients, and embossing.</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--white sg-logo__tile--mark"><img src="../assets/logos/asterinas-mark.svg" alt="Asterinas mark"></div><p><b>The mark alone.</b> Use it for the favicon, avatars and social cards. Minimum size is 16px. Leave clear space of half the mark's height on every side.</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--white"><img src="../assets/logos/asterinas-wordmark-zh.svg" alt="Asterinas Chinese lockup with 星绽"></div><p><b>Chinese lockup.</b> The official lockup with <span lang="zh-CN">星绽</span>, from the Asterinas repo. Use it on Chinese pages when the logo is at least 36px tall: covers, slides, social cards.</p></div>
+      <div class="sg-logo"><div class="sg-logo__tile sg-logo__tile--aster"><img src="../assets/logos/asterinas-wordmark-zh-white.svg" alt="Asterinas Chinese lockup in white"></div><p><b>Chinese lockup on blue.</b> White, as with the Latin wordmark. Below 36px <span lang="zh-CN">星绽</span> becomes too small to read, so the nav and footer use the Latin wordmark in both languages.</p></div>
+      <div class="sg-logo sg-logo--dont"><div class="sg-logo__tile sg-logo__tile--aster"><img src="../assets/logos/asterinas-wordmark.svg" alt="Incorrect: gradient wordmark on blue"></div><p><b>Don't</b> put the gradient on blue, recolor it, outline it, add a shadow or stretch it. Don't redraw it in a web font either.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ Color ═════════════════ -->
+<section class="sg-section" id="color">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">Mostly white, one deep blue, a spark of orange</h2>
+      <p class="t-lead">The bar below shows the rough share of each color on a typical page. The dark theme keeps the same idea at night: the paper turns near-black, while the blue field and the orange core don't change.</p>
+    </div>
+    <div class="sg-mix" aria-label="Color proportions">
+      <div class="m-paper"><b>Paper</b><span>about 58%</span></div>
+      <div class="m-aster"><b>Aster</b><span>#1937FF · 26%</span></div>
+      <div class="m-ink"><b>Ink</b><span>12%</span></div>
+      <div class="m-ember"><b>Ember</b></div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">Tokens</h3><p>Every color is a CSS custom property in <code>css/tokens.css</code>. Each holds both a light and a dark value, and the chips below follow the theme switch at the top of the page.</p></div>
+    <div id="swatches"></div>
+
+    <div class="sg-sub"><h3 class="t-h3">Approved text pairs</h3><p>These ratios are measured live in the current theme. Body text needs at least 4.5:1. Change the theme above to check the dark values.</p></div>
+    <div class="sg-pairs" id="pairs"></div>
+  </div>
+</section>
+
+<!-- ═════════════════ Type ═════════════════ -->
+<section class="sg-section" id="type">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">One sans-serif for everything, one serif for other people's words</h2>
+      <p class="t-lead">Instrument Sans is a modern grotesque: firm at display sizes, clear at reading size, and plainer than the italic wordmark, so it never competes with the logo. The three Latin faces are open source and self-hosted from <code>assets/fonts</code>. Chinese characters come from the reader's own system font.</p>
+    </div>
+    <div class="sg-faces">
+      <div class="sg-face"><div class="sg-face__glyph" style="font-weight:600">Aa</div><b>Instrument Sans</b><p>Headings, body, UI. Weights 400, 500, 600. Tight tracking at 32px and up.</p></div>
+      <div class="sg-face"><div class="sg-face__glyph" style="font-family:var(--font-serif);font-style:italic">Aa</div><b>Instrument Serif Italic</b><p>Pull quotes only: Perlis, LWN.net and other outside voices. Never for headings.</p></div>
+      <div class="sg-face"><div class="sg-face__glyph" style="font-family:var(--font-mono);font-size:80px">{&thinsp;}</div><b>JetBrains Mono</b><p>Code, identifiers such as OSTD and vOSTD, commands and file paths.</p></div>
+      <div class="sg-face" lang="zh-CN"><div class="sg-face__glyph" style="font-weight:600;letter-spacing:0">星绽</div><b lang="en">System Chinese font</b><p lang="en">PingFang SC, Microsoft YaHei or Noto Sans CJK SC, whichever the reader's system has. Every Han character on the site.</p></div>
+    </div>
+    <div class="sg-type">
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-display</b><span>42–80px · 1.02 · 600 · −3.5%</span></div><div class="t-display">Linux-compatible, written in Rust</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-h1</b><span>36–56px · 1.05 · 600 · −3%</span></div><div class="t-h1">Rethinking the kernel in Rust</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-h2</b><span>28–40px · 1.1 · 600 · −2.5%</span></div><div class="t-h2">2027: from research to production</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-h3</b><span>21–24px · 1.25 · 600</span></div><div class="t-h3">Kernelets</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-h4</b><span>18px · 1.35 · 600</span></div><div class="t-h4">Agent sandboxing</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-lead</b><span>18–21px · 1.5 · 400 · ink-2</span></div><p class="t-lead" style="max-width:36em">A kernelet embeds the Asterinas kernel inside Linux, safely and without any hardware-isolation tax.</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-body</b><span>17px (16 on phones) · 1.6</span></div><p class="t-body" style="max-width:38em">All unsafe Rust is confined to a small OS development framework, OSTD. The rest of the kernel is written entirely in safe Rust, so memory-safety bugs there are ruled out by the compiler.</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-small</b><span>15px · 1.5</span></div><p class="t-small" style="max-width:40em">Supports x86, ARM and RISC-V, in VMs, on laptops and on servers.</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-caption</b><span>13px · 1.45 · 500 · ink-3</span></div><p class="t-caption">Screenshots of Asterinas NixOS, our experimental distribution.</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-quote</b><span>28–44px · 1.14 · serif italic</span></div><p class="t-quote" style="max-width:20em">A language that doesn’t affect the way you think about programming is not worth knowing.</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta"><b>.t-mono</b><span>14px · 1.6</span></div><p class="t-mono">#![deny(unsafe_code)]</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ Chinese ═════════════════ -->
+<section class="sg-section" id="chinese">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">Chinese pages: the same design, set for Han characters</h2>
+      <p class="t-lead">The site ships in English and Chinese. Chinese pages reuse every color, icon, figure and component; only the type settings and the words change. In Chinese, Asterinas is <span lang="zh-CN">星绽</span> and framekernel is <span lang="zh-CN">框内核</span>. This whole guide is also <a href="zh/" hreflang="zh-CN" data-keep-hash>available in Chinese</a>.</p>
+    </div>
+
+    <div class="sg-pair-lang">
+      <div>
+        <code>lang="en"</code>
+        <h3 class="t-h1">Toward a production&#8209;grade, Linux&#8209;compatible OS kernel in Rust</h3>
+        <p class="t-lead">Asterinas is a memory-safe kernel that runs Linux programs unmodified, built on the framekernel architecture.</p>
+        <a class="btn btn--primary" href="#chinese"><svg class="i"><use href="../assets/icons/sprite.svg#github"/></svg>View the code</a>
+      </div>
+      <div lang="zh-CN">
+        <code lang="en">lang="zh-CN"</code>
+        <h3 class="t-h1">迈向<wbr>生产级、<wbr>兼容&nbsp;Linux&nbsp;的 Rust 操作系统<wbr>内核</h3>
+        <p class="t-lead">星绽是一个内存安全的操作系统内核，基于框内核架构，无需修改即可运行 Linux 程序。</p>
+        <a class="btn btn--primary" href="#chinese"><svg class="i"><use href="../assets/icons/sprite.svg#github"/></svg>查看代码</a>
+      </div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">Font stack</h3><p>Han characters come from the reader's own Chinese system font: a full Chinese web font weighs several megabytes per weight. Latin letters and digits inside Chinese text stay in Instrument Sans, so names and numbers look the same in both languages. All Latin fonts are self-hosted, because Google Fonts is unreliable in mainland China.</p></div>
+    <div class="sg-stack">
+      <div class="sg-stack__sample" lang="zh-CN"><span class="is-han" data-note="system Chinese font">星绽</span> <span data-note="Instrument Sans">0.20</span></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>System</th><th>Han characters set in</th></tr></thead>
+          <tbody>
+            <tr><td>macOS, iOS</td><td>PingFang SC</td></tr>
+            <tr><td>Windows</td><td>Microsoft YaHei</td></tr>
+            <tr><td>Android, Linux</td><td>Noto Sans CJK SC (Source Han Sans)</td></tr>
+          </tbody>
+        </table>
+        <p class="sg-note">The stack lives in <code>--font-sans</code>. On Chinese pages it starts with “Instrument Sans ZH”, the same file minus the punctuation that Chinese sets full-width (· — “ ” …).</p>
+      </div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">Type scale in Chinese</h3><p>Han characters fill the whole em square, so they read larger and denser than Latin at the same size. Display sizes step down, leading opens up, and tracking goes to zero. Chinese has no italics, so quotes stay upright in the sans and emphasis uses weight.</p></div>
+    <div class="sg-type" lang="zh-CN">
+      <div class="sg-type__row"><div class="sg-type__meta" lang="en"><b>.t-display</b><span>32–68px · 1.16 · 600 · 0</span></div><div class="t-display">迈向<wbr>生产级、<wbr>兼容&nbsp;Linux&nbsp;的 Rust 操作系统<wbr>内核</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta" lang="en"><b>.t-h2</b><span>26–36px · 1.3 · 600 · 0</span></div><div class="t-h2">2027 年：从研究走向生产</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta" lang="en"><b>.t-h3</b><span>21–24px · 1.45 · 600</span></div><div class="t-h3">框内核</div></div>
+      <div class="sg-type__row"><div class="sg-type__meta" lang="en"><b>.t-lead</b><span>18–21px · 1.75 · ink-2</span></div><p class="t-lead" style="max-width:36em">Kernelet 将星绽内核安全地嵌入 Linux，而且无需承担硬件隔离带来的性能开销。</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta" lang="en"><b>.t-body</b><span>17px (16 on phones) · 1.75</span></div><p class="t-body" style="max-width:38em">所有 unsafe Rust 代码都被限制在一个小型操作系统开发框架 OSTD 中。内核的其余部分完全用安全 Rust 编写，因此编译器能够排除这些代码中的内存安全漏洞。</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta" lang="en"><b>.t-caption</b><span>13px · 1.6 · 500 · ink-3</span></div><p class="t-caption">截图来自 Asterinas NixOS，我们的实验性 Linux 发行版。</p></div>
+      <div class="sg-type__row"><div class="sg-type__meta" lang="en"><b>.t-quote</b><span>24–36px · 1.5 · sans 500, upright</span></div><p class="t-quote" style="max-width:20em">不能影响你<wbr>编程思维方式的<wbr>语言，<wbr>不值得学习。</p></div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">Mixing Chinese and Latin</h3><p>These rules follow common Chinese technical-writing practice. The CSS adds a Han–Latin gap where the copy forgets one, but the copy should still carry the space, because not every browser adds it.</p></div>
+    <div class="sg-rules" lang="zh-CN">
+      <div class="sg-rule"><h4 lang="en">A space between Han and Latin letters or digits</h4>
+        <p class="sg-rule__ex">支持 240 多个 Linux 系统调用</p><p class="sg-rule__ex sg-rule__ex--no" style="text-autospace:no-autospace"><span>支持240多个Linux系统调用</span></p></div>
+      <div class="sg-rule"><h4 lang="en">Full-width punctuation in Chinese sentences</h4>
+        <p class="sg-rule__ex">星绽用 Rust 编写，与 Linux 兼容。</p><p class="sg-rule__ex sg-rule__ex--no"><span>星绽用 Rust 编写, 与 Linux 兼容.</span></p></div>
+      <div class="sg-rule"><h4 lang="en">No space beside full-width punctuation</h4>
+        <p class="sg-rule__ex">基于框内核（framekernel）架构</p><p class="sg-rule__ex sg-rule__ex--no"><span>基于框内核 （framekernel） 架构</span></p></div>
+      <div class="sg-rule"><h4 lang="en">Names keep their Latin spelling and case</h4>
+        <p class="sg-rule__ex">Asterinas NixOS、OSTD、Linux ABI</p><p class="sg-rule__ex sg-rule__ex--no"><span>星绽 NIXOS、Ostd、Linux abi</span></p></div>
+      <div class="sg-rule"><h4 lang="en">Titles of articles and papers in 《》</h4>
+        <p class="sg-rule__ex">LWN.net 的报道《Asterinas: a new Linux-compatible kernel project》</p><p class="sg-rule__ex sg-rule__ex--no"><span>LWN.net 的报道 "Asterinas: a new Linux-compatible kernel project"</span></p></div>
+      <div class="sg-rule"><h4 lang="en">Dates written out, numbers in Arabic digits</h4>
+        <p class="sg-rule__ex">2026 年 6 月 4 日，第 18 个版本</p><p class="sg-rule__ex sg-rule__ex--no"><span>2026/6/4，第十八个版本</span></p></div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">Line breaks in headings</h3><p>Browsers break Chinese between any two characters, which can split a word such as <span lang="zh-CN">内核</span> across lines. Headings use <code>word-break: keep-all</code>, so they break only at spaces, after punctuation and at a <code>&lt;wbr&gt;</code> placed between phrases. Body text keeps the default.</p></div>
+    <div class="sg-breaks" lang="zh-CN">
+      <div class="sg-break sg-break--no"><div class="sg-break__box"><div class="t-h2">星绽为每个沙箱提供独立的内核</div></div><p lang="en">Default breaking: “<span lang="zh-CN">提供</span>” is split across two lines.</p></div>
+      <div class="sg-break"><div class="sg-break__box"><div class="t-h2">星绽为<wbr>每个沙箱<wbr>提供<wbr>独立的内核</div></div><p lang="en"><code>keep-all</code> with <code>&lt;wbr&gt;</code>: each line ends at a phrase boundary.</p></div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">Two languages, one site</h3></div>
+    <div class="sg-voice">
+      <div class="sg-say"><h4>Structure</h4><ul>
+        <li>English lives at <code>/</code> and Chinese at <code>/zh/</code>, with the same paths below: <code>/zh/blog/</code>, <code>/zh/thanks/</code>. The docs stay at <code>/book/</code> in English until a Chinese book exists.</li>
+        <li>The language switch in the nav and the footer opens the same page in the other language, or that language's home page when there's no translation. The site never redirects by browser language.</li>
+        <li>Set <code>&lt;html lang="zh-CN"&gt;</code> on Chinese pages and add <code>hreflang</code> alternates. Inside a page, give text in the other language its own <code>lang</code> attribute.</li>
+        <li>A post that exists only in English appears in the Chinese blog under its English title, with an <span lang="zh-CN">英文</span> badge.</li>
+      </ul></div>
+      <div class="sg-say"><h4>Writing Chinese copy</h4><ul>
+        <li>Write the Chinese page in Chinese rather than translating sentence by sentence. Short sentences; the project speaks as <span lang="zh-CN">我们</span>.</li>
+        <li>Avoid translationese, such as chains of <span lang="zh-CN">被</span> or <span lang="zh-CN">对……进行……</span>.</li>
+        <li>No hype words: <span lang="zh-CN">颠覆、极致、赋能、遥遥领先、全球首创</span>. No exclamation marks outside release announcements.</li>
+        <li>A translated quote shows the original underneath, with the source.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ Layout ═════════════════ -->
+<section class="sg-section" id="layout">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">A 4px grid, generous bands, three widths</h2>
+      <p class="t-lead">Bands of color run full width, and content stops at 1200px. Long reading text stays near 70 characters a line. Spacing comes only from the scale below.</p>
+    </div>
+    <div class="sg-split" style="gap:0;border:1px solid var(--line);border-radius:var(--r-l)">
+      <div>
+        <h3 class="t-h4" style="margin-bottom:var(--s-5)">Spacing scale</h3>
+        <div class="sg-space" id="space"></div>
+      </div>
+      <div style="border-left:1px solid var(--line)">
+        <h3 class="t-h4" style="margin-bottom:var(--s-5)">Radius</h3>
+        <div class="sg-radii">
+          <div class="sg-radius"><i style="border-radius:var(--r-s)"></i><b>--r-s</b><span>6px · code chips</span></div>
+          <div class="sg-radius"><i style="border-radius:var(--r-m)"></i><b>--r-m</b><span>12px · cards, shots</span></div>
+          <div class="sg-radius"><i style="border-radius:var(--r-l)"></i><b>--r-l</b><span>20px · panels</span></div>
+          <div class="sg-radius"><i style="border-radius:var(--r-pill)"></i><b>--r-pill</b><span>buttons, badges</span></div>
+        </div>
+        <p class="sg-note">Buttons and badges are pills. Panels have gentle corners. Shadows appear only on screenshots, which are real windows. Everything else is separated by hairlines or a change of ground.</p>
+      </div>
+    </div>
+    <div class="sg-sub"><h3 class="t-h3">Grid and breakpoints</h3><p>12 columns with 24px gutters, inside a side margin of 16–48px that scales with the viewport.</p></div>
+    <div class="sg-grid" aria-hidden="true"><div class="sg-grid__cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="sg-bp">
+      <div><b>Phone · up to 600px</b>One column. Body text 16px, hero shows a single screenshot, menu collapses.</div>
+      <div><b>Tablet · 601–960px</b>Features in two columns; innovation blocks stack text over figure.</div>
+      <div><b>Desktop · from 961px</b>Full grid. Content max 1200px; prose max 680px.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ Icons ═════════════════ -->
+<section class="sg-section" id="icons">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">Line icons drawn for this site</h2>
+      <p class="t-lead">The icons sit on a 24px grid with 1.5px strokes and round caps and joins. Each uses <code>currentColor</code>, so it takes its color from the surrounding text. They live in one sprite, <code>assets/icons/sprite.svg</code>; each icon is also a separate file.</p>
+    </div>
+    <div class="sg-icons" id="icon-grid"></div>
+    <div class="sg-sub"><h3 class="t-h3">Sizes and rules</h3><p>Use 20px inside buttons, 24px on feature discs, and 16px inside links. The GitHub mark is GitHub's own icon from Primer Octicons, so don't redraw it. Don't use emoji or filled icon sets.</p></div>
+    <div class="sg-icon-sizes">
+      <figure><svg class="i" style="width:16px;height:16px"><use href="../assets/icons/sprite.svg#kernelet"/></svg><figcaption>16</figcaption></figure>
+      <figure><svg class="i" style="width:20px;height:20px"><use href="../assets/icons/sprite.svg#kernelet"/></svg><figcaption>20</figcaption></figure>
+      <figure><svg class="i" style="width:24px;height:24px"><use href="../assets/icons/sprite.svg#kernelet"/></svg><figcaption>24</figcaption></figure>
+      <figure><svg class="i" style="width:32px;height:32px"><use href="../assets/icons/sprite.svg#kernelet"/></svg><figcaption>32</figcaption></figure>
+      <figure><span class="feature__icon" style="margin:0"><svg class="i"><use href="../assets/icons/sprite.svg#kernelet"/></svg></span><figcaption>on a disc</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ Components ═════════════════ -->
+<section class="sg-section" id="components">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">Components for the three pages and the blog</h2>
+      <p class="t-lead">Each component below is live HTML built from <code>css/components.css</code>, the stylesheet the Jekyll site will reuse. The copy is the real landing-page copy where it already exists. Anything marked “sample” is placeholder data.</p>
+    </div>
+
+    <!-- Nav -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Site navigation</b><code>.site-nav</code></div>
+      <div class="sg-demo__stage sg-demo__stage--flush">
+        <header class="site-nav">
+          <div class="container site-nav__in">
+            <a class="site-nav__logo" href="#components"><img src="../assets/logos/asterinas-wordmark.svg" alt="Asterinas"></a>
+            <nav class="site-nav__links" aria-label="Main"><a href="#components" aria-current="page">Home</a><a href="#components">Docs</a><a href="#components">Blog</a><a href="#components">Thank you</a></nav>
+            <a class="lang-switch" href="zh/" hreflang="zh-CN" lang="zh-CN"><svg class="i" aria-hidden="true"><use href="../assets/icons/sprite.svg#globe"/></svg>中文</a>
+            <a class="btn btn--secondary btn--sm repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../assets/icons/sprite.svg#github"/></svg>GitHub<span class="repo__count"><svg class="i"><use href="../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a>
+            <button class="site-nav__menu" type="button" aria-expanded="false" aria-label="Open menu"><svg class="i"><use href="../assets/icons/sprite.svg#menu"/></svg></button>
+          </div>
+          <div class="site-nav__sheet"><a href="#components">Home</a><a href="#components">Docs</a><a href="#components">Blog</a><a href="#components">Thank you</a><a class="btn btn--primary repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../assets/icons/sprite.svg#github"/></svg>GitHub<span class="repo__count"><svg class="i"><use href="../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a></div>
+        </header>
+        <div style="padding:var(--s-6) var(--gutter);background:var(--paper-2);border-top:1px solid var(--line)">
+          <p class="t-caption" style="margin-bottom:var(--s-3)">At 760px and below the links fold into a menu. This copy is fixed at phone width and starts open.</p>
+          <div style="max-width:390px;border:1px solid var(--line-2);border-radius:var(--r-m);overflow:hidden;background:var(--paper);--gutter:16px">
+            <header class="site-nav is-open">
+              <div class="container site-nav__in">
+                <a class="site-nav__logo" href="#components"><img src="../assets/logos/asterinas-wordmark.svg" alt="Asterinas"></a>
+                <nav class="site-nav__links" aria-label="Main (phone)"><a href="#components">Docs</a></nav>
+                <a class="lang-switch" href="zh/" hreflang="zh-CN" lang="zh-CN"><svg class="i" aria-hidden="true"><use href="../assets/icons/sprite.svg#globe"/></svg>中文</a>
+                <button class="site-nav__menu" type="button" aria-expanded="true" aria-label="Close menu"><svg class="i"><use href="../assets/icons/sprite.svg#close"/></svg></button>
+              </div>
+              <div class="site-nav__sheet"><a href="#components">Home</a><a href="#components">Docs</a><a href="#components">Blog</a><a href="#components">Thank you</a><a class="btn btn--primary repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../assets/icons/sprite.svg#github"/></svg>Star on GitHub<span class="repo__count"><svg class="i"><use href="../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a></div>
+            </header>
+          </div>
+        </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>The bar is sticky and 64px tall (56px on phones), with a single hairline below it. It never sits on the blue field.</li><li>The GitHub button is always visible with its live star count, because the site's main job is to send people to the code.</li><li>The language switch names the other language in that language, <span lang="zh-CN">中文</span> here and English on Chinese pages. It stays in the bar on phones.</li></ul></div>
+    </div>
+
+    <!-- Hero -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Hero</b><code>.hero.band--aster · .gallery[data-gallery]</code></div>
+      <div class="sg-demo__stage sg-demo__stage--flush">
+        <section class="hero band--aster">
+          <div class="container">
+            <div class="hero__text">
+              <a class="announce" href="#"><span class="badge">Soon</span>Kernelets: an Asterinas kernel for every agent sandbox<svg class="i"><use href="../assets/icons/sprite.svg#arrow-right"/></svg></a>
+              <h1 class="t-display hero__title">Toward a production&#8209;grade, Linux&#8209;compatible OS kernel in Rust</h1>
+              <p class="t-lead" style="max-width:36em">Asterinas is a memory-safe kernel that runs Linux programs unmodified, built on the framekernel architecture.</p>
+              <div class="hero__actions">
+                <a class="btn btn--primary repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../assets/icons/sprite.svg#github"/></svg>View the code<span class="repo__count"><svg class="i"><use href="../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a>
+                <a class="btn btn--secondary" href="#"><svg class="i"><use href="../assets/icons/sprite.svg#docs"/></svg>Read the docs</a>
+              </div>
+            </div>
+            <div class="gallery" data-gallery aria-roledescription="carousel" aria-label="Asterinas NixOS: Screenshots">
+              <div class="gallery__stage">
+                <figure class="gallery__slide" data-pos="0" id="sg-shot-0" role="group" aria-roledescription="slide" aria-label="Firefox"><img src="../assets/screenshots/nixos-firefox.webp" alt="Asterinas NixOS: Firefox showing rust-lang.org" width="1280" height="800" loading="lazy" draggable="false"></figure>
+                <figure class="gallery__slide" data-pos="1" id="sg-shot-1" role="group" aria-roledescription="slide" aria-label="Terminal" aria-hidden="true"><img src="../assets/screenshots/nixos-terminal.webp" alt="Asterinas NixOS: a terminal showing uname output and the Asterinas kernel image" width="1280" height="800" loading="lazy" draggable="false"></figure>
+                <figure class="gallery__slide" data-pos="x" id="sg-shot-2" role="group" aria-roledescription="slide" aria-label="SuperTuxKart" aria-hidden="true"><img src="../assets/screenshots/nixos-supertuxkart.webp" alt="Asterinas NixOS: the 3D game SuperTuxKart" width="1280" height="800" loading="lazy" draggable="false"></figure>
+                <figure class="gallery__slide" data-pos="-1" id="sg-shot-3" role="group" aria-roledescription="slide" aria-label="App finder" aria-hidden="true"><img src="../assets/screenshots/nixos-app-finder.webp" alt="Asterinas NixOS: the Xfce application finder" width="1280" height="800" loading="lazy" draggable="false"></figure>
+              </div>
+              <div class="gallery__bar">
+                <div class="gallery__caption">
+                  <p class="gallery__title"><strong>Asterinas NixOS</strong><span class="badge">Experimental</span></p>
+                  <p class="gallery__desc">Our experimental distribution, based on NixOS, running on the Asterinas kernel. Real screenshots.</p>
+                </div>
+                <div class="gallery__nav">
+                  <button type="button" class="gallery__arrow" data-step="-1" aria-label="Previous screenshot"><svg class="i"><use href="../assets/icons/sprite.svg#arrow-right"/></svg></button>
+                  <div class="gallery__thumbs" role="tablist" aria-label="Screenshots">
+                    <button type="button" class="gallery__thumb" role="tab" aria-controls="sg-shot-0" aria-selected="true"><img src="../assets/screenshots/thumbs/nixos-firefox.webp" alt="" width="240" height="150" loading="lazy"><span>Firefox</span></button>
+                    <button type="button" class="gallery__thumb" role="tab" aria-controls="sg-shot-1" aria-selected="false"><img src="../assets/screenshots/thumbs/nixos-terminal.webp" alt="" width="240" height="150" loading="lazy"><span>Terminal</span></button>
+                    <button type="button" class="gallery__thumb" role="tab" aria-controls="sg-shot-2" aria-selected="false"><img src="../assets/screenshots/thumbs/nixos-supertuxkart.webp" alt="" width="240" height="150" loading="lazy"><span>SuperTuxKart</span></button>
+                    <button type="button" class="gallery__thumb" role="tab" aria-controls="sg-shot-3" aria-selected="false"><img src="../assets/screenshots/thumbs/nixos-app-finder.webp" alt="" width="240" height="150" loading="lazy"><span>App finder</span></button>
+                  </div>
+                  <button type="button" class="gallery__arrow" data-step="1" aria-label="Next screenshot"><svg class="i"><use href="../assets/icons/sprite.svg#arrow-right"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="sg-demo__guide"><ul><li>The screenshots are a gallery: one in front, its neighbors half-hidden beside it. Thumbnails, the arrows, the arrow keys, a click on a neighbor or a swipe bring another to the front (<code>assets/js/gallery.js</code>). Under 760px only the front screenshot shows.</li><li>The caption bar sits right under the screenshots and says what they show: Asterinas NixOS, our experimental distribution.</li><li>The code link is the primary action and the docs the secondary one. There is no download button: Asterinas is not production-ready yet.</li></ul></div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Buttons</b><code>.btn--primary · .btn--secondary · .btn--quiet · .repo</code></div>
+      <div class="sg-demo__stage">
+        <div class="sg-row">
+          <a class="btn btn--primary repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../assets/icons/sprite.svg#github"/></svg>View the code<span class="repo__count"><svg class="i"><use href="../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a>
+          <a class="btn btn--primary" href="#components"><svg class="i"><use href="../assets/icons/sprite.svg#docs"/></svg>Read the docs</a>
+          <a class="btn btn--secondary" href="#components"><svg class="i"><use href="../assets/icons/sprite.svg#download"/></svg>Download ISO</a>
+          <a class="btn btn--quiet" href="#components">All blog posts<svg class="i"><use href="../assets/icons/sprite.svg#arrow-right"/></svg></a>
+        </div>
+        <div class="sg-row">
+          <a class="btn btn--primary btn--sm" href="#components">Small primary</a>
+          <a class="btn btn--secondary btn--sm" href="#components">Small secondary</a>
+        </div>
+      </div>
+      <div class="band--aster" style="padding:clamp(20px,4vw,48px)">
+        <div class="sg-row">
+          <a class="btn btn--primary repo" href="https://github.com/asterinas/asterinas"><svg class="i"><use href="../assets/icons/sprite.svg#github"/></svg>View the code<span class="repo__count"><svg class="i"><use href="../assets/icons/sprite.svg#star"/></svg><span data-stars>5.2k</span></span></a>
+          <a class="btn btn--secondary" href="#components"><svg class="i"><use href="../assets/icons/sprite.svg#download"/></svg>Download ISO</a>
+          <a class="btn btn--quiet" href="#components">How kernelets work<svg class="i"><use href="../assets/icons/sprite.svg#arrow-right"/></svg></a>
+        </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>Use at most one primary button per view. Labels start with a verb and use sentence case.</li><li>On the blue field the primary turns white. The 48px height leaves a comfortable touch target.</li></ul></div>
+    </div>
+
+    <!-- Badges -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Badges and announcement</b><code>.badge · .badge--aster · .badge--line · .announce</code></div>
+      <div class="sg-demo__stage">
+        <div class="sg-row">
+          <span class="badge badge--aster">New in 0.20</span>
+          <span class="badge badge--line badge--dot">Experimental</span>
+          <span class="badge badge--dot">Work in progress</span>
+          <span class="badge">Research</span>
+          <span class="badge badge--ember">unsafe Rust</span>
+        </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>Badges state maturity honestly: Asterinas NixOS is “Experimental” and Kernelets are “Work in progress”.</li><li>The ember badge only ever labels unsafe code. Never use it for a status.</li></ul></div>
+    </div>
+
+    <!-- Features -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Feature grid</b><code>.features · .feature</code></div>
+      <div class="sg-demo__stage">
+        <div class="features">
+          <article class="feature"><span class="feature__icon"><svg class="i"><use href="../assets/icons/sprite.svg#safety"/></svg></span><h3 class="t-h4">Safety</h3><p>Rust, the framekernel design and formal verification work together to eliminate memory-safety bugs from the kernel, once and for all.</p></article>
+          <article class="feature"><span class="feature__icon"><svg class="i"><use href="../assets/icons/sprite.svg#performance"/></svg></span><h3 class="t-h4">Performance</h3><p>Safety and security come without costly hardware isolation or protection mechanisms, so the kernel keeps the speed of a monolithic design.</p></article>
+          <article class="feature"><span class="feature__icon"><svg class="i"><use href="../assets/icons/sprite.svg#generality"/></svg></span><h3 class="t-h4">Generality</h3><p>Runs on x86, ARM and RISC-V, in virtual machines, on laptops and on servers.</p></article>
+          <article class="feature"><span class="feature__icon"><svg class="i"><use href="../assets/icons/sprite.svg#compatibility"/></svg></span><h3 class="t-h4">Compatibility</h3><p>Over 240 Linux system calls, and an experimental Linux distribution, Asterinas NixOS.</p></article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Stats</b><code>.stats · .stat</code></div>
+      <div class="sg-demo__stage">
+        <div class="stats">
+          <div class="stat"><span class="stat__num">240+</span><span class="stat__label">Linux system calls supported</span></div>
+          <div class="stat"><span class="stat__num" data-stars>5.2k</span><span class="stat__label">stars on GitHub, counted live</span></div>
+        </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>Show three or four numbers at most. Each must be checkable and linked to its source on the real page.</li></ul></div>
+    </div>
+
+    <!-- Innovation -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Key innovations</b><code>.inno · .inno__tabs · .inno__panel · .inno__fig</code></div>
+      <div class="sg-demo__stage">
+        <div class="inno" data-innovations>
+      <div class="inno__tabs" role="tablist" aria-label="Key innovations">
+        <button class="inno__tab" type="button" role="tab" id="inno-framekernel-tab-sg" data-key="framekernel" aria-controls="framekernel-sg" aria-selected="true"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#framekernel"/></svg>
+<span>Framekernel</span></button>
+        <button class="inno__tab" type="button" role="tab" id="inno-kernelets-tab-sg" data-key="kernelets" aria-controls="kernelets-sg" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#kernelet"/></svg>
+<span>Kernelets</span></button>
+        <button class="inno__tab" type="button" role="tab" id="inno-graft-tab-sg" data-key="graft" aria-controls="graft-sg" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#graft"/></svg>
+<span>Graft</span></button>
+      </div>
+      <div class="inno__panels">
+        <div class="inno__panel is-on" id="framekernel-sg" data-for="framekernel" role="tabpanel" aria-labelledby="inno-framekernel-tab-sg">
+          <div class="inno__text">
+            <p class="inno__name"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#framekernel"/></svg>
+Framekernel</p>
+            <h3 class="inno__tagline"><span>The speed of a monolithic kernel,</span> <span>the security of a microkernel.</span></h3>
+            <p>All unsafe Rust is confined to a small OS development framework, OSTD. The rest of the kernel is written entirely in safe Rust and runs in the same address space, calling OSTD through plain function calls. The code that memory safety depends on stays small.</p>
+            <ul class="inno__notes">
+              <li><a href="/book/kernel/the-framekernel-architecture.html">The framekernel architecture<svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>
+</a></li>
+              <li><a href="https://www.usenix.org/conference/atc25/presentation/peng-yuke">Paper (USENIX ATC ’25)<svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-up-right"/></svg>
+</a></li>
+            </ul>
+          </div>
+          <figure class="inno__fig fig"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="-24 0 600 440" role="img" aria-label="Framekernel: Linux applications call the Asterinas kernel through the Linux ABI. The kernel holds the OS services and is written in safe Rust only. It calls the safe APIs of OSTD, the only part that may use unsafe Rust, which sits between the kernel and the hardware.">
+    <defs><marker id="ah-f-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker></defs>
+    <text class="f-t-row" x="0" y="57">User</text>
+    <text class="f-t-row" x="0" y="250">Kernel</text>
+    <text class="f-t-row" x="0" y="403">Hardware</text>
+    <rect class="f-plain" x="64" y="28" width="488" height="48" rx="12"/><text x="308" y="57" text-anchor="middle">Linux applications</text>
+    <line class="f-bound" x1="64" y1="102" x2="552" y2="102"/>
+    <text class="f-t-muted" x="552" y="94" text-anchor="end">Linux ABI · 240+ system calls</text>
+    <line class="f-flow" x1="184" y1="78" x2="184" y2="125" marker-end="url(#ah-f-sg)"/>
+    <rect class="f-safe" x="64" y="128" width="488" height="124" rx="16"/>
+    <text class="f-t-safe" x="80" y="153">Asterinas kernel</text>
+    <text class="f-t-mono f-t-safe" x="536" y="153" text-anchor="end" style="font-size:13px">#![deny(unsafe_code)]</text>
+    <rect class="f-safe-2" x="76" y="166" width="110" height="32" rx="8"/><text x="131" y="187" text-anchor="middle">System calls</text>
+    <rect class="f-safe-2" x="194" y="166" width="110" height="32" rx="8"/><text x="249" y="187" text-anchor="middle">Processes</text>
+    <rect class="f-safe-2" x="312" y="166" width="110" height="32" rx="8"/><text x="367" y="187" text-anchor="middle">Scheduling</text>
+    <rect class="f-safe-2" x="430" y="166" width="110" height="32" rx="8"/><text x="485" y="187" text-anchor="middle">Virtual memory</text>
+    <rect class="f-safe-2" x="76" y="206" width="110" height="32" rx="8"/><text x="131" y="227" text-anchor="middle">File systems</text>
+    <rect class="f-safe-2" x="194" y="206" width="110" height="32" rx="8"/><text x="249" y="227" text-anchor="middle">Networking</text>
+    <rect class="f-safe-2" x="312" y="206" width="110" height="32" rx="8"/><text x="367" y="227" text-anchor="middle">IPC</text>
+    <rect class="f-safe-2" x="430" y="206" width="110" height="32" rx="8"/><text x="485" y="227" text-anchor="middle">Device drivers</text>
+    <g class="f-flow" marker-end="url(#ah-f-sg)"><line x1="184" y1="254" x2="184" y2="281"/><line x1="432" y1="254" x2="432" y2="281"/></g>
+    <text class="f-t-muted" x="308" y="272" text-anchor="middle">Safe API calls</text>
+    <rect class="f-unsafe" x="64" y="284" width="488" height="80" rx="16"/>
+    <text class="f-t-mono f-t-unsafe f-t-strong" x="80" y="309">OSTD</text>
+    <text class="f-t-unsafe" x="536" y="309" text-anchor="end" style="font-size:13px">Unsafe Rust allowed, wrapped in safe APIs</text>
+    <rect class="f-unsafe-2" x="76" y="320" width="110" height="32" rx="8"/><text x="131" y="341" text-anchor="middle">Memory</text>
+    <rect class="f-unsafe-2" x="194" y="320" width="110" height="32" rx="8"/><text x="249" y="341" text-anchor="middle">Tasks</text>
+    <rect class="f-unsafe-2" x="312" y="320" width="110" height="32" rx="8"/><text x="367" y="341" text-anchor="middle">Interrupts</text>
+    <rect class="f-unsafe-2" x="430" y="320" width="110" height="32" rx="8"/><text x="485" y="341" text-anchor="middle">DMA · MMIO</text>
+    <g class="f-flow"><line x1="184" y1="364" x2="184" y2="380"/><line x1="308" y1="364" x2="308" y2="380"/><line x1="432" y1="364" x2="432" y2="380"/></g>
+    <rect class="f-hw" x="64" y="380" width="488" height="36" rx="8"/><text class="f-t-muted" x="308" y="403" text-anchor="middle">CPU · memory · devices</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>Safe Rust only</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>Safe + unsafe Rust</li>
+  <li><span class="sw sw--bound" aria-hidden="true"></span>Linux ABI</li>
+</ul>
+
+
+          </figure>
+        </div>
+        <div class="inno__panel" id="kernelets-sg" data-for="kernelets" role="tabpanel" aria-labelledby="inno-kernelets-tab-sg">
+          <div class="inno__text">
+            <p class="inno__name"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#kernelet"/></svg>
+Kernelets</p>
+            <h3 class="inno__tagline"><span>The speed of a container,</span> <span>the security of a microVM.</span></h3>
+            <p>A kernelet embeds an Asterinas kernel inside the Linux kernel, safely and without the cost of hardware isolation. Many kernelets run side by side without interfering with one another or with the host, each serving a workload too risky for the host to run itself. That makes kernelets a perfect fit for agent sandboxing.</p>
+            <ul class="inno__notes"><li>Kernelets will launch soon.</li>
+            </ul>
+          </div>
+          <figure class="inno__fig fig"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="-24 0 600 440" role="img" aria-label="Kernelets: two Asterinas kernels, each on vOSTD, embedded inside the Linux host kernel; sandboxes call them with Linux syscalls">
+    <defs><marker id="ah-k-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker></defs>
+    <text class="f-t-row" x="0" y="64">User</text>
+    <text class="f-t-row" x="0" y="246">Kernel</text>
+    <text class="f-t-row" x="0" y="399">Hardware</text>
+    <rect class="f-plain" x="80" y="28" width="112" height="64" rx="12"/><text x="136" y="65" text-anchor="middle">Linux apps</text>
+    <rect class="f-sandbox" x="204" y="28" width="160" height="64" rx="12"/><text x="284" y="65" text-anchor="middle">Sandbox A</text>
+    <rect class="f-sandbox" x="376" y="28" width="160" height="64" rx="12"/><text x="456" y="65" text-anchor="middle">Sandbox B</text>
+    <line class="f-rule" x1="64" y1="108" x2="552" y2="108"/>
+    <rect class="f-host" x="64" y="124" width="488" height="240" rx="16"/>
+    <text class="f-t-muted f-t-strong" x="80" y="150">Linux kernel (host)</text>
+    <rect class="f-plain" x="80" y="164" width="112" height="184" rx="12"/>
+    <text x="136" y="252" text-anchor="middle">Linux</text><text x="136" y="272" text-anchor="middle">subsystems</text>
+    <rect class="f-safe-2" x="204" y="164" width="160" height="140" rx="12"/>
+    <text class="f-t-safe" x="218" y="188">Kernelet A</text>
+    <rect class="f-safe" x="214" y="200" width="140" height="52" rx="8"/><text x="284" y="231" text-anchor="middle">Asterinas kernel</text>
+    <rect class="f-unsafe" x="214" y="260" width="140" height="32" rx="8"/><text class="f-t-mono f-t-unsafe" x="284" y="281" text-anchor="middle">vOSTD</text>
+    <rect class="f-safe-2" x="376" y="164" width="160" height="140" rx="12"/>
+    <text class="f-t-safe" x="390" y="188">Kernelet B</text>
+    <rect class="f-safe" x="386" y="200" width="140" height="52" rx="8"/><text x="456" y="231" text-anchor="middle">Asterinas kernel</text>
+    <rect class="f-unsafe" x="386" y="260" width="140" height="32" rx="8"/><text class="f-t-mono f-t-unsafe" x="456" y="281" text-anchor="middle">vOSTD</text>
+    <rect class="f-plain" x="204" y="316" width="332" height="32" rx="8"/><text class="f-t-muted" x="370" y="337" text-anchor="middle">Kernelet host module · small Linux patch</text>
+    <g class="f-flow" marker-end="url(#ah-k-sg)"><line x1="284" y1="94" x2="284" y2="161"/><line x1="456" y1="94" x2="456" y2="161"/><line x1="284" y1="293" x2="284" y2="313"/><line x1="456" y1="293" x2="456" y2="313"/></g>
+    <text class="f-t-muted" x="292" y="138">syscalls</text>
+    <rect class="f-hw" x="64" y="376" width="488" height="36" rx="8"/><text class="f-t-muted" x="308" y="399" text-anchor="middle">CPU · memory · devices</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>One kernel per sandbox</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>vOSTD, the virtualized OSTD</li>
+  <li><span class="sw sw--host" aria-hidden="true"></span>Linux, the host</li>
+</ul>
+
+
+          </figure>
+        </div>
+        <div class="inno__panel" id="graft-sg" data-for="graft" role="tabpanel" aria-labelledby="inno-graft-tab-sg">
+          <div class="inno__text">
+            <p class="inno__name"><svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#graft"/></svg>
+Graft</p>
+            <h3 class="inno__tagline"><span>Linux’s vast driver ecosystem,</span> <span>reused safely and efficiently.</span></h3>
+            <p>Graft is the first framework for reusing Linux drivers in a Rust OS kernel. When Asterinas runs as the host OS, Graft runs a sandboxed Linux instance alongside it and hands the devices that Linux manages over to Asterinas. A new kernel gets broad hardware support from day one.</p>
+            <ul class="inno__notes"><li>Graft will launch soon.</li>
+            </ul>
+          </div>
+          <figure class="inno__fig fig"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="0 0 600 440" role="img" aria-label="Graft: kernel space holds the Asterinas kernel and, beside it, an in-kernel sandbox running the Linux Kernel Library. Asterinas keeps its syscall handler, file systems, network stack and drivers, and hands some syscalls, some file I/O and some network I/O to Linux, whose unmodified drivers support storage, networking, GPUs, Wi-Fi, cameras and input. Each kernel manages its own peripherals.">
+    <defs>
+      <marker id="ah-r-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker>
+      <marker id="ah-rf-sg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="f-arrow-fast" d="M0 0L10 5L0 10z"/></marker>
+    </defs>
+    <rect class="f-plain" x="100" y="4" width="140" height="36" rx="10"/><text x="170" y="27" text-anchor="middle">Applications</text>
+
+    <rect class="f-region" x="2" y="54" width="596" height="302" rx="18"/>
+    <text class="f-t-row" x="16" y="76">Kernel space</text>
+    <text class="f-t-muted" x="178" y="76">syscalls</text>
+
+    <rect class="f-safe" x="12" y="88" width="300" height="254" rx="14"/>
+    <text class="f-t-safe" x="26" y="114" style="font-size:15px">Asterinas kernel</text>
+    <line class="f-flow" x1="170" y1="40" x2="170" y2="140" marker-end="url(#ah-r-sg)"/>
+    <rect class="f-safe-2" x="24" y="143" width="170" height="34" rx="10"/><text class="f-t-strong" x="109" y="165" text-anchor="middle">Syscall handler</text>
+    <path class="f-tree" d="M38 177V311M38 203H52M38 239H52M38 275H52M38 311H52"/>
+    <rect class="f-safe-2" x="52" y="189" width="142" height="28" rx="8"/><text x="123" y="208" text-anchor="middle" style="font-size:13px">File systems</text>
+    <rect class="f-safe-2" x="52" y="225" width="142" height="28" rx="8"/><text x="123" y="244" text-anchor="middle" style="font-size:13px">Network stack</text>
+    <rect class="f-safe-2" x="52" y="261" width="142" height="28" rx="8"/><text x="123" y="280" text-anchor="middle" style="font-size:13px">Processes · memory</text>
+    <rect class="f-safe-2" x="52" y="297" width="142" height="28" rx="8"/><text x="123" y="316" text-anchor="middle" style="font-size:13px">Device drivers</text>
+
+    <rect class="f-sandbox" x="324" y="88" width="264" height="254" rx="14"/>
+    <text class="f-t-muted f-t-strong" x="338" y="108">In-kernel sandbox</text>
+    <rect class="f-host" x="336" y="118" width="240" height="212" rx="12"/>
+    <text class="f-t-strong" x="348" y="137" style="font-size:13px">Linux Kernel Library (LKL)</text>
+    <rect class="f-plain" x="348" y="146" width="216" height="28" rx="8"/><text x="456" y="165" text-anchor="middle" style="font-size:13px">Linux syscall interface</text>
+    <rect class="f-unsafe" x="348" y="189" width="216" height="28" rx="8"/><text class="f-t-unsafe" x="456" y="208" text-anchor="middle" style="font-size:13px">Storage</text>
+    <rect class="f-unsafe" x="348" y="225" width="216" height="28" rx="8"/><text class="f-t-unsafe" x="456" y="244" text-anchor="middle" style="font-size:13px">Network</text>
+    <rect class="f-unsafe" x="348" y="261" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="400.5" y="280" text-anchor="middle" style="font-size:13px">GPU</text>
+    <rect class="f-unsafe" x="459" y="261" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="511.5" y="280" text-anchor="middle" style="font-size:13px">Wi-Fi</text>
+    <rect class="f-unsafe" x="348" y="295" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="400.5" y="314" text-anchor="middle" style="font-size:13px">Camera</text>
+    <rect class="f-unsafe" x="459" y="295" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="511.5" y="314" text-anchor="middle" style="font-size:13px">Input</text>
+
+    <line class="f-flow" x1="194" y1="160" x2="345" y2="160" marker-end="url(#ah-r-sg)"/>
+    <text class="f-t-muted" x="254" y="152" text-anchor="middle" style="font-size:12px">some syscalls</text>
+    <line class="f-fast" x1="194" y1="203" x2="342" y2="203" marker-end="url(#ah-rf-sg)"/>
+    <text class="f-t-safe" x="254" y="194" text-anchor="middle" style="font-size:12px">some file I/O</text>
+    <line class="f-fast" x1="194" y1="239" x2="342" y2="239" marker-end="url(#ah-rf-sg)"/>
+    <text class="f-t-safe" x="254" y="230" text-anchor="middle" style="font-size:12px">some network I/O</text>
+
+    <g class="f-flow"><line x1="112" y1="342" x2="112" y2="388"/><line x1="162" y1="342" x2="162" y2="388"/><line x1="212" y1="342" x2="212" y2="388"/><line x1="406" y1="330" x2="406" y2="388"/><line x1="456" y1="330" x2="456" y2="388"/><line x1="506" y1="330" x2="506" y2="388"/></g>
+    <rect class="f-hw" x="12" y="388" width="300" height="36" rx="8"/><text class="f-t-muted" x="162" y="411" text-anchor="middle">Asterinas-managed peripherals</text>
+    <rect class="f-hw" x="324" y="388" width="264" height="36" rx="8"/><text class="f-t-muted" x="456" y="411" text-anchor="middle">Linux-managed peripherals</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>Asterinas</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>Unmodified Linux drivers</li>
+  <li><span class="sw sw--fast" aria-hidden="true"></span>Fast I/O paths</li>
+</ul>
+
+
+          </figure>
+        </div>
+      </div>
+    </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>Tabs name the innovations. Under them is the selected one’s panel: its tagline (what it keeps, then, in blue, what it adds), its text and its figure (<code>assets/js/innovations.js</code>). Arrow keys, Home and End move between tabs; a link to a panel’s id, such as <code>#graft</code>, selects it.</li><li>Every panel starts at the same top edge, so the tagline always sits level with its figure. Over 1160px the text is on the left, set large enough to fill the column, and the figure on the right; the area keeps one height when switching. At 1160px and under the text sits above the figure. At 600px and under the tabs split the row in thirds, icon above name.</li><li>All figures share one 600×440 frame. The links point to evidence: papers, docs, benchmarks. They sit at the foot of the text as blue-dot bullets (<code>.inno__notes</code>), level with the figure’s bottom edge on wide screens; an innovation that is yet to launch has a bullet saying so instead.</li></ul></div>
+    </div>
+
+    <!-- Quotation marks -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Quotation marks</b><code>.qmark--open · .qmark--close · .t-quote</code></div>
+      <div class="sg-demo__stage">
+        <figure class="qmark qmark--open">
+      <span class="qmark__mark" aria-hidden="true">“</span>
+      <div class="qmark__q">
+        <blockquote class="t-quote">A language that doesn’t affect <mark>the way you think</mark> about programming is not worth knowing.</blockquote>
+        <figcaption><strong>Alan J. Perlis</strong><span>Epigrams on Programming, 1982</span></figcaption>
+      </div>
+    </figure>
+        <p class="sg-between" style="margin:clamp(32px,5vw,56px) 0;padding:28px;border:1px dashed var(--line-2);border-radius:var(--r-m);color:var(--ink-3);text-align:center;font-size:var(--fs-small)">The section between the two quotes</p>
+        <figure class="qmark qmark--close" style="margin-top:0">
+      <div class="qmark__q">
+        <blockquote class="t-quote">Asterinas is certainly a <mark>refreshingly innovative</mark> take on principles for operating&#8209;system development.</blockquote>
+        <figcaption><strong>LWN.net</strong><a href="https://lwn.net/Articles/1022920/">“Asterinas: a new Linux-compatible kernel project”, 2025</a></figcaption>
+        <ul class="link-row"><li><a href="/book/index.html#publications">More publications<svg class="i" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>
+</a></li></ul>
+      </div>
+      <span class="qmark__mark" aria-hidden="true">”</span>
+    </figure>
+      </div>
+      <div class="sg-demo__guide"><ul><li>Quotes are the only place the serif appears. Quote others verbatim and name the source. Praise comes from them, not from us.</li><li>Two quotes can open and close a section: a giant blue “ with the first, at the left, and a giant ” with the second, at the right. The section between them reads as one quotation. The marked phrases share the blue.</li><li>Keep each quote to two or three lines at full size. Cut it rather than shrink it.</li></ul></div>
+    </div>
+
+    <!-- Roadmap -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Roadmap</b><code>.roadmap · .roadmap__step.is-now · .chips</code></div>
+      <div class="sg-demo__stage">
+        <ol class="roadmap">
+          <li class="roadmap__step is-now">
+            <span class="roadmap__when">2027</span>
+            <div class="roadmap__body">
+              <h3 class="t-h3">Production readiness on x86-64</h3>
+              <div class="roadmap__items">
+                <div class="roadmap__item"><svg class="i"><use href="../assets/icons/sprite.svg#sandbox"/></svg><h4 class="t-h4">Agent sandboxing</h4><p>AI agents run code, call tools and drive browsers, and each one needs an isolated kernel. Kernelets give every sandbox its own Asterinas kernel, with near-container speed and no nested virtualization.</p></div>
+                <div class="roadmap__item"><svg class="i"><use href="../assets/icons/sprite.svg#confidential"/></svg><h4 class="t-h4">Confidential VMs</h4><p>Inside a confidential VM, the guest kernel is part of what you must trust. A memory-safe kernel with a small unsafe core makes that trusted base smaller and sounder.</p></div>
+              </div>
+            </div>
+          </li>
+          <li class="roadmap__step">
+            <span class="roadmap__when">Beyond</span>
+            <div class="roadmap__body">
+              <h3 class="t-h3">Hardened for mission-critical systems</h3>
+              <ul class="chips"><li>Bare-metal servers</li><li>Autonomous vehicles</li><li>Embodied AI</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="sg-demo__guide"><ul><li>The filled node marks the current focus. Describe priorities, not promises with dates.</li></ul></div>
+    </div>
+
+    <!-- Sponsors -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Sponsors</b><code>.sponsors · .sponsors__tier--lead · .sponsor</code></div>
+      <div class="sg-demo__stage">
+        <div class="sg-row" style="margin-bottom:var(--s-6)"><div class="segmented" role="tablist" aria-label="Number of lead sponsors and sponsors" id="sponsor-counts"></div><span class="t-caption">Lead sponsors + sponsors</span></div>
+        <div class="sponsors" id="sponsors-demo"></div>
+        <ul class="link-row sponsors__more"><li><a href="#components">Everyone who contributes<svg class="i"><use href="../assets/icons/sprite.svg#arrow-right"/></svg></a></li></ul>
+      </div>
+      <div class="sg-demo__stage sg-demo__stage--sub">
+        <p class="t-caption" style="margin-bottom:var(--s-4)">Logo fit check: the current logos at sponsor-tile size. Not a tier assignment.</p>
+        <ul class="sponsors__grid sg-fit"><li><span class="sponsor"><img class="logo--light" src="../assets/sponsors/ant-group-ink.png" alt="Ant Group"><img class="logo--dark" src="../assets/sponsors/ant-group-white.png" alt="Ant Group"></span></li><li><span class="sponsor" style="--k:1.1"><img class="logo--light" src="../assets/sponsors/fudan-university-ink.png" alt="Fudan University"><img class="logo--dark" src="../assets/sponsors/fudan-university-white.png" alt="Fudan University"></span></li><li><span class="sponsor" style="--k:0.88"><img class="logo--light" src="../assets/sponsors/intel-ink.png" alt="Intel"><img class="logo--dark" src="../assets/sponsors/intel-white.png" alt="Intel"></span></li><li><span class="sponsor" style="--k:1.14"><img class="logo--light" src="../assets/sponsors/peking-university-ink.png" alt="Peking University"><img class="logo--dark" src="../assets/sponsors/peking-university-white.png" alt="Peking University"></span></li><li><span class="sponsor" style="--k:0.94"><img class="logo--light" src="../assets/sponsors/sustech-ink.png" alt="SUSTech"><img class="logo--dark" src="../assets/sponsors/sustech-white.png" alt="SUSTech"></span></li><li><span class="sponsor"><img class="logo--light" src="../assets/sponsors/tlaic-ink.png" alt="TLAIC"><img class="logo--dark" src="../assets/sponsors/tlaic-white.png" alt="TLAIC"></span></li></ul>
+      </div>
+      <div class="sg-demo__guide"><ul><li>Two tiers, read top to bottom. Lead sponsors share the first row in large tiles that stretch to fill it, so two, three or four all look deliberate. Sponsors get smaller tiles of one fixed size, five to a row, and new ones fill the row left to right. Switch the counts above to see both tiers grow.</li><li>Within a tier, sponsors are listed alphabetically by English name and every tile is the same size, so no one outranks a peer.</li><li>Logos are single-ink: dark on light, white on dark. Set <code>--k</code> on a tile to even out a logo’s optical size. Ask sponsors for SVG logos: the current PNGs are too small to stay sharp in lead tiles.</li><li>The tiers aren’t assigned yet, so the demo uses placeholder tiles. On the site, tiers and order come from one data file.</li><li>Below the tiers, one link to the Thank-you page.</li></ul></div>
+    </div>
+
+    <!-- Board -->
+    <div class="sg-demo" id="board">
+      <div class="sg-demo__bar"><b>Board of governance</b><code>.board · .person · .person--chair</code></div>
+      <div class="sg-demo__stage">
+        <div class="section-head">
+          <h2 class="t-h2">Board of governance</h2>
+          <p class="t-lead">The board steers Asterinas. It makes the project’s big decisions, and the maintainers follow its lead.</p>
+        </div>
+        <ul class="board">
+          <li class="person person--chair">
+            <span class="person__avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="../assets/portraits/placeholders.svg#portrait-a"/></svg></span>
+            <span class="person__text"><span class="person__role">Co-chair</span><span class="person__name">Co-chair name</span><span class="person__aff">Affiliation</span></span>
+          </li>
+          <li class="person person--chair">
+            <span class="person__avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="../assets/portraits/placeholders.svg#portrait-b"/></svg></span>
+            <span class="person__text"><span class="person__role">Co-chair</span><span class="person__name">Co-chair name</span><span class="person__aff">A longer affiliation, to test wrapping</span></span>
+          </li>
+          <li class="person">
+            <span class="person__avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="../assets/portraits/placeholders.svg#portrait-c"/></svg></span>
+            <span class="person__text"><span class="person__role">Member</span><span class="person__name">Member name</span><span class="person__aff">Affiliation</span></span>
+          </li>
+          <li class="person">
+            <span class="person__avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="../assets/portraits/placeholders.svg#portrait-d"/></svg></span>
+            <span class="person__text"><span class="person__role">Member</span><span class="person__name">Member name</span><span class="person__aff">Affiliation</span></span>
+          </li>
+          <li class="person">
+            <span class="person__avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="../assets/portraits/placeholders.svg#portrait-e"/></svg></span>
+            <span class="person__text"><span class="person__role">Member</span><span class="person__name">Member name</span><span class="person__aff">Affiliation</span></span>
+          </li>
+        </ul>
+      </div>
+      <div class="sg-demo__guide"><ul><li>The two co-chairs come first, larger and on the blue field. The three members follow on gray, in alphabetical order by family name.</li><li>Each person gets a role, a name and an affiliation. No titles, no honorifics; the affiliation is the organization alone.</li><li>Portraits are hand-drawn, never photos: one ink line, head and shoulders, drawn from a photo the person approves. The line follows the text color, so the same drawing works on blue, on gray and in the dark theme. The five drawings here are placeholders.</li><li>On tablets the board goes two to a row; on phones, one.</li></ul></div>
+    </div>
+
+    <!-- Thank-you page -->
+    <div class="sg-demo" id="thanks">
+      <div class="sg-demo__bar"><b>Thank-you page</b><code>.thanks · .orgs · .bar · .ranking</code></div>
+      <div class="sg-demo__stage">
+        <div class="thanks">
+          <header class="thanks-head">
+            <h2 class="t-h1">Thank you</h2>
+            <p class="t-lead" id="contrib-sum"></p>
+            <div class="segmented" role="tablist" aria-label="Period" id="periods"></div>
+            <p class="data-note"><span>Updated nightly</span><span>1 point per commit and per 100 changed lines</span><a href="#thanks">How we count</a></p>
+          </header>
+          <section class="thanks__part" aria-labelledby="orgs-title">
+            <div class="thanks__part-head"><h3 class="t-h3" id="orgs-title">Organizations</h3><p>A person’s work in a year counts for an organization when they committed with its email that year.</p></div>
+            <ol class="orgs" id="orgs"></ol>
+          </section>
+          <section class="thanks__part" aria-labelledby="people-title">
+            <div class="thanks__part-head"><h3 class="t-h3" id="people-title">People</h3><span id="org-filter"></span></div>
+            <ol class="ranking" id="ranking"></ol>
+          </section>
+          <p class="t-caption">Sample names, organizations and scores. The real page reads a data file that a nightly job rebuilds from Git history.</p>
+        </div>
+      </div>
+      <div class="sg-demo__guide"><ul><li>People first in the copy, organizations first on the page: the organizations chart answers “who builds Asterinas” at a glance, and the list below names every person.</li><li>Organizations are ranked bars in one hue, largest first, with the score at the bar’s end. “Independent or unknown” is gray and always last. Hover a bar for its share; select an organization to filter the people below.</li><li>People show their GitHub avatar and name, their login, and the organization they are credited to in the latest year of the period.</li><li>The data note says when the data was rebuilt and how scores are counted, and links to the full method.</li></ul></div>
+    </div>
+
+    <!-- Blog list -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Blog post list</b><code>.posts · .post</code></div>
+      <div class="sg-demo__stage">
+        <ol class="posts">
+          <li><a class="post" href="#components"><time datetime="2026-06-04">June 4, 2026</time><h3 class="t-h3">Announcing Asterinas 0.18.0</h3><svg class="i"><use href="../assets/icons/sprite.svg#arrow-right"/></svg><p>The Asterinas community is happy to announce a new version of Asterinas, 0.18.0.</p></a></li>
+          <li><a class="post" href="#components"><time datetime="2025-12-19">December 19, 2025</time><h3 class="t-h3">Announcing Asterinas 0.17.0</h3><svg class="i"><use href="../assets/icons/sprite.svg#arrow-right"/></svg><p>The Asterinas community is happy to announce a new version of Asterinas, 0.17.0.</p></a></li>
+          <li><a class="post" href="#components"><time datetime="2025-06-04">June 4, 2025</time><h3 class="t-h3">Kernel memory safety: mission accomplished</h3><svg class="i"><use href="../assets/icons/sprite.svg#arrow-right"/></svg><p>Two years before the CrowdStrike outage, around mid-2022, we began asking: could Rust finally solve the problem of kernel memory safety?</p></a></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Prose + code -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Article text and code</b><code>.prose · .code</code></div>
+      <div class="sg-demo__stage">
+        <article class="prose">
+          <p>Less than one year ago, on July 19, 2024, millions of Windows desktops, servers, and devices suddenly crashed with the infamous “blue screen of death”. This global incident, now known as <a href="https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages">the CrowdStrike outage</a>, was triggered by a memory-safety bug in a Windows driver: an out-of-bounds access.</p>
+          <h2>Not partially. Completely.</h2>
+          <p>Every crate above <code>ostd</code> opts out of unsafe Rust at the top of its source:</p>
+          <figure class="code">
+            <div class="code__bar"><span>kernel/src/lib.rs · sample</span><button class="code__copy" type="button">Copy</button></div>
+<pre><code><span class="c">// Above OSTD, the compiler rejects any unsafe block.</span>
+<span class="k">#![no_std]</span>
+<span class="k">#![deny(unsafe_code)]</span>
+
+<span class="k">pub fn</span> sys_getpid(ctx: &amp;<span class="t">Context</span>) -&gt; <span class="t">Result</span>&lt;<span class="t">SyscallReturn</span>&gt; {
+    <span class="k">let</span> pid = ctx.process.pid();
+    <span class="t">Ok</span>(<span class="t">SyscallReturn</span>::Return(pid <span class="k">as</span> _))
+}</code></pre>
+          </figure>
+          <blockquote>A blockquote inside a post quotes a source in passing. It stays in the sans-serif; the serif is reserved for big pull quotes.</blockquote>
+        </article>
+      </div>
+      <div class="sg-demo__guide"><ul><li>Post text is 18px with a 1.7 line height, at most 680px wide. The paragraphs and heading above come from the 2025 post “Kernel Memory Safety: Mission Accomplished”. The code is a sample.</li><li>Code blocks use the dark “night” ground in both themes, with a Copy button.</li></ul></div>
+    </div>
+
+    <!-- Screenshot -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Screenshot</b><code>.shot</code></div>
+      <div class="sg-demo__stage sg-demo__stage--tint">
+        <figure class="shot" style="max-width:760px;margin-inline:auto">
+          <img src="../assets/screenshots/nixos-supertuxkart.png" alt="SuperTuxKart running on Asterinas NixOS" loading="lazy">
+          <figcaption>SuperTuxKart running on Asterinas NixOS.</figcaption>
+        </figure>
+      </div>
+      <div class="sg-demo__guide"><ul><li>Show real screenshots at their native 16:10 ratio. Don't use mock-ups, device frames or tilted 3D views. The window shadow is the system's only shadow.</li></ul></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Footer</b><code>.site-footer</code></div>
+      <div class="sg-demo__stage sg-demo__stage--flush">
+        <footer class="site-footer">
+          <div class="container">
+            <div class="site-footer__grid">
+              <div class="site-footer__brand"><img src="../assets/logos/asterinas-wordmark.svg" alt="Asterinas"><p>A Linux-compatible OS kernel in Rust, built on the framekernel architecture. Licensed under the Mozilla Public License 2.0.</p></div>
+              <div><h4>Project</h4><ul><li><a href="#components">Documentation</a></li><li><a href="#components">Blog</a></li><li><a href="#components">Thank you</a></li><li><a href="https://github.com/asterinas/asterinas/releases">Releases</a></li></ul></div>
+              <div><h4>Community</h4><ul><li><a href="https://github.com/asterinas/asterinas">GitHub</a></li></ul></div>
+              <div><h4>Innovation</h4><ul><li><a href="#components">Framekernel</a></li><li><a href="#components">Kernelets</a></li><li><a href="#components">Graft</a></li></ul></div>
+            </div>
+            <div class="site-footer__base"><span>© 2026 The Asterinas authors · Hosted on GitHub Pages</span><nav class="site-footer__lang" aria-label="Language"><a href="#components" aria-current="true" lang="en">English</a><a href="zh/" hreflang="zh-CN" lang="zh-CN">中文</a></nav></div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ Figures ═════════════════ -->
+<section class="sg-section" id="figures">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">One grammar for every architecture figure</h2>
+      <p class="t-lead">Every diagram is drawn from the same six marks, inlined as SVG so it follows the theme. A reader who has learned the colors in one figure can read all the others.</p>
+    </div>
+    <ul class="fig__legend" style="margin-top:0;margin-bottom:var(--s-8)">
+      <li><span class="sw sw--safe"></span><span><b>Safe Rust.</b> Asterinas code, for example kernel services or a kernelet's guest kernel.</span></li>
+      <li><span class="sw sw--unsafe"></span><span><b>Confined unsafe code.</b> OSTD, vOSTD, or reused C drivers. Use it sparingly.</span></li>
+      <li><span class="sw sw--host"></span><span><b>Existing world.</b> Linux, its subsystems and libraries.</span></li>
+      <li><span class="sw sw--hw"></span><span><b>Hardware.</b> CPUs, memory and devices. A flat fill with no outline.</span></li>
+      <li><span class="sw sw--bound"></span><span><b>Isolation boundary.</b> A sandbox or the edge of an ABI.</span></li>
+      <li><span class="sw sw--flow"></span><span><b>Flow.</b> Calls and control. <span style="display:inline-block;width:22px;border-top:4px solid var(--aster-line);vertical-align:middle;margin-inline:4px;border-radius:2px"></span>A thick blue line marks a fast data path.</span></li>
+    </ul>
+
+    <!-- Framekernel -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Framekernel</b><code>The Asterinas kernel stacked on OSTD</code></div>
+      <div class="sg-demo__stage">
+        <figure class="fig" style="max-width:640px;margin-inline:auto"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="-24 0 600 440" role="img" aria-label="Framekernel: Linux applications call the Asterinas kernel through the Linux ABI. The kernel holds the OS services and is written in safe Rust only. It calls the safe APIs of OSTD, the only part that may use unsafe Rust, which sits between the kernel and the hardware.">
+    <defs><marker id="ah-f-sgb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker></defs>
+    <text class="f-t-row" x="0" y="57">User</text>
+    <text class="f-t-row" x="0" y="250">Kernel</text>
+    <text class="f-t-row" x="0" y="403">Hardware</text>
+    <rect class="f-plain" x="64" y="28" width="488" height="48" rx="12"/><text x="308" y="57" text-anchor="middle">Linux applications</text>
+    <line class="f-bound" x1="64" y1="102" x2="552" y2="102"/>
+    <text class="f-t-muted" x="552" y="94" text-anchor="end">Linux ABI · 240+ system calls</text>
+    <line class="f-flow" x1="184" y1="78" x2="184" y2="125" marker-end="url(#ah-f-sgb)"/>
+    <rect class="f-safe" x="64" y="128" width="488" height="124" rx="16"/>
+    <text class="f-t-safe" x="80" y="153">Asterinas kernel</text>
+    <text class="f-t-mono f-t-safe" x="536" y="153" text-anchor="end" style="font-size:13px">#![deny(unsafe_code)]</text>
+    <rect class="f-safe-2" x="76" y="166" width="110" height="32" rx="8"/><text x="131" y="187" text-anchor="middle">System calls</text>
+    <rect class="f-safe-2" x="194" y="166" width="110" height="32" rx="8"/><text x="249" y="187" text-anchor="middle">Processes</text>
+    <rect class="f-safe-2" x="312" y="166" width="110" height="32" rx="8"/><text x="367" y="187" text-anchor="middle">Scheduling</text>
+    <rect class="f-safe-2" x="430" y="166" width="110" height="32" rx="8"/><text x="485" y="187" text-anchor="middle">Virtual memory</text>
+    <rect class="f-safe-2" x="76" y="206" width="110" height="32" rx="8"/><text x="131" y="227" text-anchor="middle">File systems</text>
+    <rect class="f-safe-2" x="194" y="206" width="110" height="32" rx="8"/><text x="249" y="227" text-anchor="middle">Networking</text>
+    <rect class="f-safe-2" x="312" y="206" width="110" height="32" rx="8"/><text x="367" y="227" text-anchor="middle">IPC</text>
+    <rect class="f-safe-2" x="430" y="206" width="110" height="32" rx="8"/><text x="485" y="227" text-anchor="middle">Device drivers</text>
+    <g class="f-flow" marker-end="url(#ah-f-sgb)"><line x1="184" y1="254" x2="184" y2="281"/><line x1="432" y1="254" x2="432" y2="281"/></g>
+    <text class="f-t-muted" x="308" y="272" text-anchor="middle">Safe API calls</text>
+    <rect class="f-unsafe" x="64" y="284" width="488" height="80" rx="16"/>
+    <text class="f-t-mono f-t-unsafe f-t-strong" x="80" y="309">OSTD</text>
+    <text class="f-t-unsafe" x="536" y="309" text-anchor="end" style="font-size:13px">Unsafe Rust allowed, wrapped in safe APIs</text>
+    <rect class="f-unsafe-2" x="76" y="320" width="110" height="32" rx="8"/><text x="131" y="341" text-anchor="middle">Memory</text>
+    <rect class="f-unsafe-2" x="194" y="320" width="110" height="32" rx="8"/><text x="249" y="341" text-anchor="middle">Tasks</text>
+    <rect class="f-unsafe-2" x="312" y="320" width="110" height="32" rx="8"/><text x="367" y="341" text-anchor="middle">Interrupts</text>
+    <rect class="f-unsafe-2" x="430" y="320" width="110" height="32" rx="8"/><text x="485" y="341" text-anchor="middle">DMA · MMIO</text>
+    <g class="f-flow"><line x1="184" y1="364" x2="184" y2="380"/><line x1="308" y1="364" x2="308" y2="380"/><line x1="432" y1="364" x2="432" y2="380"/></g>
+    <rect class="f-hw" x="64" y="380" width="488" height="36" rx="8"/><text class="f-t-muted" x="308" y="403" text-anchor="middle">CPU · memory · devices</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>Safe Rust only</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>Safe + unsafe Rust</li>
+  <li><span class="sw sw--bound" aria-hidden="true"></span>Linux ABI</li>
+</ul>
+
+
+          </figure>
+      </div>
+    </div>
+
+    <!-- Kernelets -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Kernelets</b><code>Layered figure · scrolls sideways below 520px</code></div>
+      <div class="sg-demo__stage">
+        <figure class="fig" style="max-width:640px;margin-inline:auto"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="-24 0 600 440" role="img" aria-label="Kernelets: two Asterinas kernels, each on vOSTD, embedded inside the Linux host kernel; sandboxes call them with Linux syscalls">
+    <defs><marker id="ah-k-sgk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker></defs>
+    <text class="f-t-row" x="0" y="64">User</text>
+    <text class="f-t-row" x="0" y="246">Kernel</text>
+    <text class="f-t-row" x="0" y="399">Hardware</text>
+    <rect class="f-plain" x="80" y="28" width="112" height="64" rx="12"/><text x="136" y="65" text-anchor="middle">Linux apps</text>
+    <rect class="f-sandbox" x="204" y="28" width="160" height="64" rx="12"/><text x="284" y="65" text-anchor="middle">Sandbox A</text>
+    <rect class="f-sandbox" x="376" y="28" width="160" height="64" rx="12"/><text x="456" y="65" text-anchor="middle">Sandbox B</text>
+    <line class="f-rule" x1="64" y1="108" x2="552" y2="108"/>
+    <rect class="f-host" x="64" y="124" width="488" height="240" rx="16"/>
+    <text class="f-t-muted f-t-strong" x="80" y="150">Linux kernel (host)</text>
+    <rect class="f-plain" x="80" y="164" width="112" height="184" rx="12"/>
+    <text x="136" y="252" text-anchor="middle">Linux</text><text x="136" y="272" text-anchor="middle">subsystems</text>
+    <rect class="f-safe-2" x="204" y="164" width="160" height="140" rx="12"/>
+    <text class="f-t-safe" x="218" y="188">Kernelet A</text>
+    <rect class="f-safe" x="214" y="200" width="140" height="52" rx="8"/><text x="284" y="231" text-anchor="middle">Asterinas kernel</text>
+    <rect class="f-unsafe" x="214" y="260" width="140" height="32" rx="8"/><text class="f-t-mono f-t-unsafe" x="284" y="281" text-anchor="middle">vOSTD</text>
+    <rect class="f-safe-2" x="376" y="164" width="160" height="140" rx="12"/>
+    <text class="f-t-safe" x="390" y="188">Kernelet B</text>
+    <rect class="f-safe" x="386" y="200" width="140" height="52" rx="8"/><text x="456" y="231" text-anchor="middle">Asterinas kernel</text>
+    <rect class="f-unsafe" x="386" y="260" width="140" height="32" rx="8"/><text class="f-t-mono f-t-unsafe" x="456" y="281" text-anchor="middle">vOSTD</text>
+    <rect class="f-plain" x="204" y="316" width="332" height="32" rx="8"/><text class="f-t-muted" x="370" y="337" text-anchor="middle">Kernelet host module · small Linux patch</text>
+    <g class="f-flow" marker-end="url(#ah-k-sgk)"><line x1="284" y1="94" x2="284" y2="161"/><line x1="456" y1="94" x2="456" y2="161"/><line x1="284" y1="293" x2="284" y2="313"/><line x1="456" y1="293" x2="456" y2="313"/></g>
+    <text class="f-t-muted" x="292" y="138">syscalls</text>
+    <rect class="f-hw" x="64" y="376" width="488" height="36" rx="8"/><text class="f-t-muted" x="308" y="399" text-anchor="middle">CPU · memory · devices</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>One kernel per sandbox</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>vOSTD, the virtualized OSTD</li>
+  <li><span class="sw sw--host" aria-hidden="true"></span>Linux, the host</li>
+</ul>
+
+
+          </figure>
+      </div>
+    </div>
+
+    <!-- Graft -->
+    <div class="sg-demo">
+      <div class="sg-demo__bar"><b>Graft</b><code>One kernel, a sandbox inside it, and the paths between them</code></div>
+      <div class="sg-demo__stage">
+        <figure class="fig" style="max-width:640px;margin-inline:auto"><div class="fig__scroll fig__scroll--half">
+  <svg viewBox="0 0 600 440" role="img" aria-label="Graft: kernel space holds the Asterinas kernel and, beside it, an in-kernel sandbox running the Linux Kernel Library. Asterinas keeps its syscall handler, file systems, network stack and drivers, and hands some syscalls, some file I/O and some network I/O to Linux, whose unmodified drivers support storage, networking, GPUs, Wi-Fi, cameras and input. Each kernel manages its own peripherals.">
+    <defs>
+      <marker id="ah-r-sgr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker>
+      <marker id="ah-rf-sgr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="f-arrow-fast" d="M0 0L10 5L0 10z"/></marker>
+    </defs>
+    <rect class="f-plain" x="100" y="4" width="140" height="36" rx="10"/><text x="170" y="27" text-anchor="middle">Applications</text>
+
+    <rect class="f-region" x="2" y="54" width="596" height="302" rx="18"/>
+    <text class="f-t-row" x="16" y="76">Kernel space</text>
+    <text class="f-t-muted" x="178" y="76">syscalls</text>
+
+    <rect class="f-safe" x="12" y="88" width="300" height="254" rx="14"/>
+    <text class="f-t-safe" x="26" y="114" style="font-size:15px">Asterinas kernel</text>
+    <line class="f-flow" x1="170" y1="40" x2="170" y2="140" marker-end="url(#ah-r-sgr)"/>
+    <rect class="f-safe-2" x="24" y="143" width="170" height="34" rx="10"/><text class="f-t-strong" x="109" y="165" text-anchor="middle">Syscall handler</text>
+    <path class="f-tree" d="M38 177V311M38 203H52M38 239H52M38 275H52M38 311H52"/>
+    <rect class="f-safe-2" x="52" y="189" width="142" height="28" rx="8"/><text x="123" y="208" text-anchor="middle" style="font-size:13px">File systems</text>
+    <rect class="f-safe-2" x="52" y="225" width="142" height="28" rx="8"/><text x="123" y="244" text-anchor="middle" style="font-size:13px">Network stack</text>
+    <rect class="f-safe-2" x="52" y="261" width="142" height="28" rx="8"/><text x="123" y="280" text-anchor="middle" style="font-size:13px">Processes · memory</text>
+    <rect class="f-safe-2" x="52" y="297" width="142" height="28" rx="8"/><text x="123" y="316" text-anchor="middle" style="font-size:13px">Device drivers</text>
+
+    <rect class="f-sandbox" x="324" y="88" width="264" height="254" rx="14"/>
+    <text class="f-t-muted f-t-strong" x="338" y="108">In-kernel sandbox</text>
+    <rect class="f-host" x="336" y="118" width="240" height="212" rx="12"/>
+    <text class="f-t-strong" x="348" y="137" style="font-size:13px">Linux Kernel Library (LKL)</text>
+    <rect class="f-plain" x="348" y="146" width="216" height="28" rx="8"/><text x="456" y="165" text-anchor="middle" style="font-size:13px">Linux syscall interface</text>
+    <rect class="f-unsafe" x="348" y="189" width="216" height="28" rx="8"/><text class="f-t-unsafe" x="456" y="208" text-anchor="middle" style="font-size:13px">Storage</text>
+    <rect class="f-unsafe" x="348" y="225" width="216" height="28" rx="8"/><text class="f-t-unsafe" x="456" y="244" text-anchor="middle" style="font-size:13px">Network</text>
+    <rect class="f-unsafe" x="348" y="261" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="400.5" y="280" text-anchor="middle" style="font-size:13px">GPU</text>
+    <rect class="f-unsafe" x="459" y="261" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="511.5" y="280" text-anchor="middle" style="font-size:13px">Wi-Fi</text>
+    <rect class="f-unsafe" x="348" y="295" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="400.5" y="314" text-anchor="middle" style="font-size:13px">Camera</text>
+    <rect class="f-unsafe" x="459" y="295" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="511.5" y="314" text-anchor="middle" style="font-size:13px">Input</text>
+
+    <line class="f-flow" x1="194" y1="160" x2="345" y2="160" marker-end="url(#ah-r-sgr)"/>
+    <text class="f-t-muted" x="254" y="152" text-anchor="middle" style="font-size:12px">some syscalls</text>
+    <line class="f-fast" x1="194" y1="203" x2="342" y2="203" marker-end="url(#ah-rf-sgr)"/>
+    <text class="f-t-safe" x="254" y="194" text-anchor="middle" style="font-size:12px">some file I/O</text>
+    <line class="f-fast" x1="194" y1="239" x2="342" y2="239" marker-end="url(#ah-rf-sgr)"/>
+    <text class="f-t-safe" x="254" y="230" text-anchor="middle" style="font-size:12px">some network I/O</text>
+
+    <g class="f-flow"><line x1="112" y1="342" x2="112" y2="388"/><line x1="162" y1="342" x2="162" y2="388"/><line x1="212" y1="342" x2="212" y2="388"/><line x1="406" y1="330" x2="406" y2="388"/><line x1="456" y1="330" x2="456" y2="388"/><line x1="506" y1="330" x2="506" y2="388"/></g>
+    <rect class="f-hw" x="12" y="388" width="300" height="36" rx="8"/><text class="f-t-muted" x="162" y="411" text-anchor="middle">Asterinas-managed peripherals</text>
+    <rect class="f-hw" x="324" y="388" width="264" height="36" rx="8"/><text class="f-t-muted" x="456" y="411" text-anchor="middle">Linux-managed peripherals</text>
+  </svg>
+</div>
+<ul class="fig__key">
+  <li><span class="sw sw--safe" aria-hidden="true"></span>Asterinas</li>
+  <li><span class="sw sw--unsafe" aria-hidden="true"></span>Unmodified Linux drivers</li>
+  <li><span class="sw sw--fast" aria-hidden="true"></span>Fast I/O paths</li>
+</ul>
+
+
+          </figure>
+      </div>
+    </div>
+    <div class="sg-sub"><h3 class="t-h3">Drawing rules</h3></div>
+    <div class="sg-voice">
+      <div class="sg-say"><h4>Do</h4><ul><li>Inline the SVG and use the <code>.f-*</code> classes, so figures switch theme with the page.</li><li>Use 14px labels, set horizontally and placed inside or beside their shapes. Use 13px only for notes, and never go smaller.</li><li>Make one point per figure. Name its colors in a one-line key underneath (<code>.fig__key</code>); the explanation belongs in the text beside it.</li><li>Wrap wide figures in <code>.fig__scroll</code> (minimum 680px) so phones scroll them instead of shrinking the text. Figures that stand beside text share a 600×440 frame (<code>.fig__scroll--half</code>, minimum 520px), so side by side they are all the same height.</li></ul></div>
+      <div class="sg-say sg-say--no"><h4>Don't</h4><ul><li>Don't paste PNG diagrams, or slides exported as images.</li><li>Don't use ember for “important” or “new”. It only means confined unsafe code.</li><li>Don't add drop shadows, 3D boxes, gradients or icons inside boxes.</li><li>Don't use rotated text.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ Voice ═════════════════ -->
+<section class="sg-section" id="voice">
+  <div class="container">
+    <div class="sg-head">
+      <h2 class="t-h2">Plain claims, with evidence</h2>
+      <p class="t-lead">The site talks like the people who write the kernel: precise, candid about maturity, and quick to point at the paper or the benchmark.</p>
+    </div>
+
+    <div class="sg-sub" style="margin-top:0"><h3 class="t-h3">Proposed narrative</h3><p>The old story was “Forge the future of Rust OSes”. The new one is shorter: Rust makes a safe kernel possible, and Asterinas makes it practical. The landing page tells that story in five beats:</p></div>
+    <ol class="roadmap roadmap--tight" style="margin-bottom:var(--s-8)">
+      <li class="roadmap__step is-now"><span class="roadmap__when">What</span><div class="roadmap__body"><p class="t-h4">Toward a production-grade, Linux-compatible OS kernel in Rust.</p><p style="color:var(--ink-2)">Hero, real screenshots of Asterinas NixOS, a link to the code.</p></div></li>
+      <li class="roadmap__step"><span class="roadmap__when">Why trust it</span><div class="roadmap__body"><p class="t-h4">Safe, fast, general and compatible, with numbers.</p><p style="color:var(--ink-2)">Four features and three stats.</p></div></li>
+      <li class="roadmap__step"><span class="roadmap__when">What's new</span><div class="roadmap__body"><p class="t-h4">Three inventions: a safe core, kernels inside Linux, and Linux drivers reused.</p><p style="color:var(--ink-2)">Perlis opens the section, then framekernel, Kernelets and Graft, and LWN closes it.</p></div></li>
+      <li class="roadmap__step"><span class="roadmap__when">Where next</span><div class="roadmap__body"><p class="t-h4">2027: agent sandboxes and confidential VMs, then mission-critical systems.</p><p style="color:var(--ink-2)">Roadmap.</p></div></li>
+      <li class="roadmap__step"><span class="roadmap__when">Who</span><div class="roadmap__body"><p class="t-h4">Built together.</p><p style="color:var(--ink-2)">Sponsors in two tiers, the board that steers the project, and the link to every contributor.</p></div></li>
+    </ol>
+
+    <div class="sg-voice">
+      <div class="sg-say"><h4>Do</h4><ul>
+        <li>State the idea in one plain sentence before naming it: <q>All unsafe Rust lives in one small framework, OSTD.</q></li>
+        <li>Back claims with a number and a link: <q>Over 240 Linux system calls.</q></li>
+        <li>Be candid about maturity: “experimental”, “work in progress”, “our 2027 priority”.</li>
+        <li>Use sentence case for every heading, button and label.</li>
+        <li>Let others praise the project, quoted verbatim with the source.</li>
+      </ul></div>
+      <div class="sg-say sg-say--no"><h4>Don't</h4><ul>
+        <li>Don't use hype words: revolutionary, blazing fast, next-generation, world-class.</li>
+        <li>Don't use exclamation marks, except in release announcements.</li>
+        <li>Don't show benchmarks without the method and a link to the full results.</li>
+        <li>Don't make promises with dates the project doesn't control.</li>
+        <li>Don't use emoji, ALL CAPS, or slogans in place of facts.</li>
+      </ul></div>
+    </div>
+
+    <div class="sg-sub"><h3 class="t-h3">Names</h3></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Write</th><th>In Chinese</th><th>Not</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Asterinas</td><td lang="zh-CN">星绽</td><td>ASTERINAS</td><td>Lowercase only in code and URLs. Chinese text always says <span lang="zh-CN">星绽</span>; a page's first mention may add “（Asterinas）”.</td></tr>
+          <tr><td>framekernel</td><td lang="zh-CN">框内核</td><td>Framekernel, frame kernel, <span lang="zh-CN">框架内核</span></td><td>Lowercase in running English text; capitalized at the start of a sentence or heading.</td></tr>
+          <tr><td>OSTD, vOSTD</td><td>OSTD, vOSTD</td><td>Ostd, VOSTD</td><td>Never translated. Set in mono when it means the crate (<code>ostd</code>).</td></tr>
+          <tr><td>Kernelets, a kernelet</td><td>Kernelet</td><td>KernelLets, kernel-lets</td><td>Capitalized as the feature name, lowercase as a thing. Proposed: no Chinese name, and Chinese has no plural.</td></tr>
+          <tr><td>Graft</td><td>Graft</td><td>GRAFT</td><td>A name, not an acronym: one capital.</td></tr>
+          <tr><td>Asterinas NixOS</td><td>Asterinas NixOS</td><td>AsterNixOS, <span lang="zh-CN">星绽</span> NixOS</td><td>A product name, kept in Latin as in the former Chinese README. Always paired with “experimental” on the landing page.</td></tr>
+          <tr><td>Linux ABI</td><td>Linux ABI</td><td>Linux API</td><td>When the meaning is binary compatibility.</td></tr>
+          <tr><td>safe Rust, unsafe Rust</td><td lang="zh-CN">安全 Rust、unsafe Rust</td><td lang="zh-CN">不安全 Rust</td><td><code>unsafe</code> is a Rust keyword, so it stays in Latin.</td></tr>
+          <tr><td>trusted computing base</td><td lang="zh-CN">可信计算基（TCB）</td><td lang="zh-CN">可信计算基础</td><td>The standard Chinese term.</td></tr>
+          <tr><td>Lead sponsors, Sponsors</td><td lang="zh-CN">主要赞助单位、赞助单位</td><td>Lead Sponsors</td><td><span lang="zh-CN">单位</span> covers both companies and universities.</td></tr>
+          <tr><td>Thank you (the page)</td><td lang="zh-CN">致谢</td><td>Thank You, Thanks</td><td>Sentence case, like every label.</td></tr>
+          <tr><td>Board of governance</td><td lang="zh-CN">理事会</td><td>Board of Governance, Governance Board</td><td>Proposed. Sentence case in headings.</td></tr>
+          <tr><td>co-chair, member</td><td lang="zh-CN">联合主席、理事</td><td>co-president, Co-Chair, board member</td><td>A board is led by its chairs; “president” would suggest an executive who runs the project. Lowercase in running text, capitalized only as a label.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="sg-foot"><div class="container">Asterinas visual style guide · v1.2 · December 2026. Source: <code>style-guide/</code>; tokens in <code>assets/css/tokens.css</code>, components in <code>assets/css/components.css</code>, shared with the website.</div></footer>
+
+<script src="js/guide.js"></script>
+<script src="../assets/js/gallery.js"></script>
+<script src="../assets/js/innovations.js"></script>
+</body>
+</html>

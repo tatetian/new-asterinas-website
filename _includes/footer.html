@@ -1,0 +1,32 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand"><img src="{{ '/assets/logos/asterinas-wordmark.svg' | relative_url }}" alt="{{ t.site_title }}" width="123" height="32"><p>{{ t.footer.blurb }}</p></div>
+      <div><h4>{{ t.footer.project }}</h4><ul>
+        <li><a href="{{ site.links.book | relative_url }}">{{ t.footer.documentation }}</a></li>
+        <li><a href="{{ pre | append: '/blog/' | relative_url }}">{{ t.footer.blog }}</a></li>
+        <li><a href="{{ pre | append: '/thank-you/' | relative_url }}">{{ t.footer.thanks }}</a></li>
+        <li><a href="{{ site.github.releases }}">{{ t.footer.releases }}</a></li>
+      </ul></div>
+      <div><h4>{{ t.footer.community }}</h4><ul>
+        <li><a href="{{ site.github.url }}">{{ t.footer.github }}</a></li>
+        <li><a href="{{ '/feed.xml' | relative_url }}">{{ t.footer.rss }}</a></li>
+      </ul></div>
+      <div><h4>{{ t.footer.innovation }}</h4><ul>
+        <li><a href="{{ pre | append: '/#framekernel' | relative_url }}">{{ t.footer.framekernel }}</a></li>
+        <li><a href="{{ pre | append: '/#kernelets' | relative_url }}">{{ t.footer.kernelets }}</a></li>
+        <li><a href="{{ pre | append: '/#graft' | relative_url }}">{{ t.footer.graft }}</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer__base">
+      <span>© {{ site.time | date: "%Y" }} {{ t.footer.copyright }} · {{ t.footer.hosted }}</span>
+      <nav class="site-footer__lang" aria-label="{{ t.nav.language }}">
+        {%- if page.lang == "zh" %}
+        <a href="{{ alt | relative_url }}" hreflang="en" lang="en">English</a><a href="{{ page.url | relative_url }}" aria-current="true" lang="zh-CN">中文</a>
+        {%- else %}
+        <a href="{{ page.url | relative_url }}" aria-current="true" lang="en">English</a><a href="{{ alt | relative_url }}" hreflang="zh-CN" lang="zh-CN">中文</a>
+        {%- endif %}
+      </nav>
+    </div>
+  </div>
+</footer>

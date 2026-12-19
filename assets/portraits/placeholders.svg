@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <!-- Placeholder board portraits: hand-drawn style, single ink line, head and shoulders.
+       Strokes use currentColor, so the portrait takes the text color of its disc.
+       The real portraits replace these; keep the same framing and line weight. -->
+  <defs>
+    <filter id="portrait-sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.6"/>
+    </filter>
+  </defs>
+
+  <!-- A: short side-parted hair, shirt collar -->
+  <symbol id="portrait-a" viewBox="0 0 120 120">
+    <g transform="translate(60 60) scale(1.24) translate(-60 -57)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#portrait-sketch)">
+      <path d="M17 121c2-17 15-25 33-29.5M70 91.5c18 4.5 31 12.5 33 29.5"/>
+      <path d="M51 76c1 6 .5 11-1 15.5M69 76c-1 6-.5 11 1 15.5"/>
+      <path d="M50 91.5l5.5 10 4.5-7 4.5 7 5.5-10"/>
+      <path d="M41.5 49c0-15 8-23 18.5-23s18.5 8 18.5 23c0 15-8 27-18.5 27S41.5 64 41.5 49z"/>
+      <path d="M41.5 47c-4-1-5.5 5-3 9 1 1.5 2.5 2 3.5 1.5M78.5 47c4-1 5.5 5 3 9-1 1.5-2.5 2-3.5 1.5"/>
+      <path d="M41 46c-2-13 5-23 18-24.5 13-1 21 6 21 18 0 3-.5 5.5-1 8-2-6-5-9.5-10-11.5-7 2.5-16 2-22-2.5-2.5 4-4.5 8-6 12.5"/>
+      <path d="M50 44.5c2.2-1 4.8-1 7 0M63 44.5c2.2-1 4.8-1 7 0"/>
+      <circle cx="53.5" cy="51" r="1.3" fill="currentColor" stroke="none"/><circle cx="66.5" cy="51" r="1.3" fill="currentColor" stroke="none"/>
+      <path d="M60 53c-1 4.5-2 7.5 0 9 1 .6 2.2.3 2.8-.4"/>
+      <path d="M54.5 67.5c3 2.5 8 2.5 11 0"/>
+    </g>
+  </symbol>
+
+  <!-- B: long hair to the shoulders, fringe, V neck -->
+  <symbol id="portrait-b" viewBox="0 0 120 120">
+    <g transform="translate(60 60) scale(1.24) translate(-60 -57)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#portrait-sketch)">
+      <path d="M17 121c2-17 15-25 33-29.5M70 91.5c18 4.5 31 12.5 33 29.5"/>
+      <path d="M51.5 76c.5 6 0 11-1.5 15.5M68.5 76c-.5 6 0 11 1.5 15.5"/>
+      <path d="M50 91.5L60 106l10-14.5"/>
+      <path d="M42.5 50c0-15 7.5-23 17.5-23s17.5 8 17.5 23c0 14.5-7.5 26-17.5 26S42.5 64.5 42.5 50z"/>
+      <path d="M60 22c-15 0-23 11-23 27 0 14-2 25-8 35 6 3 12 2 16-2M60 22c15 0 23 11 23 27 0 14 2 25 8 35-6 3-12 2-16-2"/>
+      <path d="M43 43c7-2 13-7 16-14 3 7 10 12 18 14"/>
+      <path d="M51 51c1.5-1.4 3.5-1.4 5 0M64 51c1.5-1.4 3.5-1.4 5 0"/>
+      <path d="M60 54c-.8 4-1.6 6.5.2 7.8"/>
+      <path d="M55 67c2.8 2.3 7.2 2.3 10 0"/>
+    </g>
+  </symbol>
+
+  <!-- C: hair in a bun, round neck -->
+  <symbol id="portrait-c" viewBox="0 0 120 120">
+    <g transform="translate(60 60) scale(1.2) translate(-60 -52)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#portrait-sketch)">
+      <path d="M17 121c2-17 15-25 33-29.5M70 91.5c18 4.5 31 12.5 33 29.5"/>
+      <path d="M51.5 76c.5 6 0 11-1.5 15.5M68.5 76c-.5 6 0 11 1.5 15.5"/>
+      <path d="M50 91.5c5 4 15 4 20 0"/>
+      <path d="M42.5 51c0-14 7.5-22 17.5-22s17.5 8 17.5 22c0 14-7.5 25-17.5 25S42.5 65 42.5 51z"/>
+      <path d="M42 47c-1-13 6-21.5 18-21.5S79 34 78 47M42.5 44c6-2 11-6 14-12M60 26c3 5 9 9 17 11"/>
+      <circle cx="60" cy="17" r="7.5"/>
+      <path d="M42.5 49c-4-1-5.5 5-3 9 1 1.5 2.5 2 3.5 1.5M77.5 49c4-1 5.5 5 3 9-1 1.5-2.5 2-3.5 1.5"/>
+      <circle cx="53.5" cy="52" r="1.3" fill="currentColor" stroke="none"/><circle cx="66.5" cy="52" r="1.3" fill="currentColor" stroke="none"/>
+      <path d="M50.5 46c2-.8 4.5-.8 6.5 0M63 46c2-.8 4.5-.8 6.5 0"/>
+      <path d="M60 54.5c-.8 4-1.6 6.5.2 7.8"/>
+      <path d="M55.5 68c2.6 1.8 6.4 1.8 9 0"/>
+    </g>
+  </symbol>
+
+  <!-- D: short curly hair, beard line, shirt collar -->
+  <symbol id="portrait-d" viewBox="0 0 120 120">
+    <g transform="translate(60 60) scale(1.24) translate(-60 -57)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#portrait-sketch)">
+      <path d="M17 121c2-17 15-25 33-29.5M70 91.5c18 4.5 31 12.5 33 29.5"/>
+      <path d="M51 77c1 5.5.5 10-1 14.5M69 77c-1 5.5-.5 10 1 14.5"/>
+      <path d="M50 91.5l5.5 10 4.5-7 4.5 7 5.5-10"/>
+      <path d="M41.5 50c0-14 8-22 18.5-22s18.5 8 18.5 22c0 15-8 27-18.5 27S41.5 65 41.5 50z"/>
+      <path d="M41 47c-4.5-3-3-9 1.5-10.5-1.5-6 4-10.5 9-9 1.5-5.5 9-7 13-3.5 4.5-3 11-.5 11.5 5 5 1 6.5 7 3 10.5 1.5 2.5 1 5.5-.5 7.5"/>
+      <path d="M41.5 49c-4-1-5.5 5-3 9 1 1.5 2.5 2 3.5 1.5M78.5 49c4-1 5.5 5 3 9-1 1.5-2.5 2-3.5 1.5"/>
+      <path d="M43 62c2 8 8 14.5 17 14.5S75 70 77 62"/>
+      <circle cx="53.5" cy="51.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="66.5" cy="51.5" r="1.3" fill="currentColor" stroke="none"/>
+      <path d="M50 45.5c2.2-1.2 4.8-1.2 7 0M63 45.5c2.2-1.2 4.8-1.2 7 0"/>
+      <path d="M60 54c-1 4-2 6.5 0 8"/>
+      <path d="M54 66.5c4 1.8 8 1.8 12 0"/>
+    </g>
+  </symbol>
+
+  <!-- E: short cropped hair, glasses, round neck -->
+  <symbol id="portrait-e" viewBox="0 0 120 120">
+    <g transform="translate(60 60) scale(1.24) translate(-60 -57)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#portrait-sketch)">
+      <path d="M17 121c2-17 15-25 33-29.5M70 91.5c18 4.5 31 12.5 33 29.5"/>
+      <path d="M51 76c1 6 .5 11-1 15.5M69 76c-1 6-.5 11 1 15.5"/>
+      <path d="M50 91.5c5 4 15 4 20 0"/>
+      <path d="M41.5 50c0-15 8-23 18.5-23s18.5 8 18.5 23c0 15-8 26-18.5 26S41.5 65 41.5 50z"/>
+      <path d="M41.5 47c0-12 7-20 18.5-20S78.5 35 78.5 47c-5-5-11-7.5-18.5-7.5S46.5 42 41.5 47z"/>
+      <path d="M41.5 49c-4-1-5.5 5-3 9 1 1.5 2.5 2 3.5 1.5M78.5 49c4-1 5.5 5 3 9-1 1.5-2.5 2-3.5 1.5"/>
+      <circle cx="53" cy="52" r="6"/><circle cx="67" cy="52" r="6"/>
+      <path d="M59 51.5c.7-.8 1.3-.8 2 0M47 51l-5.5-1.5M73 51l5.5-1.5"/>
+      <circle cx="53" cy="52.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="67" cy="52.5" r="1.2" fill="currentColor" stroke="none"/>
+      <path d="M60 58c-.8 2.8-1.4 4.8.2 6"/>
+      <path d="M54.5 68.5c3 2.3 8 2.3 11 0"/>
+    </g>
+  </symbol>
+
+  <!-- Neutral placeholder for a seat whose portrait isn't drawn yet: a plain
+       head-and-shoulders silhouette, so it never passes for a real portrait. -->
+  <symbol id="portrait-none" viewBox="0 0 120 120">
+    <circle cx="60" cy="48" r="19" fill="currentColor"/>
+    <path d="M22 120c0-24 17-40 38-40s38 16 38 40z" fill="currentColor"/>
+  </symbol>
+</svg>

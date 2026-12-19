@@ -1,0 +1,8 @@
+{%- assign q = include.q -%}
+<figure class="quote{% if include.class %} {{ include.class }}{% endif %}">
+  <blockquote class="t-quote">{{ q.text }}</blockquote>
+  {%- if q.orig %}
+  <p class="quote__orig">{{ t.orig }}<span lang="en">{{ q.orig }}</span></p>
+  {%- endif %}
+  <figcaption><strong>{{ q.who }}</strong>{% if q.url %}<a href="{{ q.url }}">{{ q.source }}</a>{% else %}<span>{{ q.source }}</span>{% endif %}</figcaption>
+</figure>

@@ -1,0 +1,76 @@
+# Thank-you page strings. The page script (assets/js/thanks.js) reads the
+# `js` block; {n}, {phrase}, {date} and {count} are filled in at run time.
+
+en:
+  title: Thank you
+  lead_fallback: Asterinas is built by its contributors. Thank you, all of you.
+  period_label: Period
+  updated_nightly: Updated nightly
+  score_rule: 1 point per commit and per 50 changed lines
+  how: How we count
+  orgs_title: Organizations
+  orgs_note: A person’s work in a year counts for an organization when they committed with its email that year.
+  people_title: People
+  method_title: How we count
+  method:
+    - Every night, a script reads the Git history of the Asterinas repositories and rebuilds the data on this page.
+    - A person earns one point for every commit and one for every 50 lines changed. Merge commits don’t count, and a moved file counts only for the lines that changed in it.
+    - Commits are matched to GitHub accounts by their email address, so a person who commits from several addresses is counted once. Commits from an address that belongs to no GitHub account aren’t counted.
+    - An organization is credited with a person’s work in a year when that person committed with the organization’s email address that year. If they used the addresses of several organizations that year, the credit is split evenly. Work that can’t be tied to an organization is listed as “Independent or unknown”.
+  method_more: Missing, or in the wrong place? Add the email address you commit with to your GitHub account, or ask us to add your organization’s email domain. The next nightly run picks up the change.
+  method_link: How the analyzer works
+  method_repos: "Repositories counted:"
+  js:
+    periods:
+      all: [All time, so far]
+      year: [Past year, in the past year]
+      6m: [Past 6 months, in the past six months]
+      3m: [Past 3 months, in the past three months]
+      1m: [Past month, in the past month]
+    summary: "We have had {n} people contribute to Asterinas {phrase}. Thank you."
+    updated: "Updated {date}"
+    people_one: "{count} person"
+    people_many: "{count} people"
+    points: points
+    independent: Independent or unknown
+    show_all: "Show all {count}"
+    show_everyone: Show everyone
+    error: The contribution data couldn’t be loaded. Please try again later.
+    locale: en-US
+
+zh:
+  title: 致谢
+  lead_fallback: 星绽由每一位贡献者共同建设。谢谢你们。
+  period_label: 时间范围
+  updated_nightly: 每晚更新
+  score_rule: 每次提交、每 50 行改动各计 1 分
+  how: 计分方式
+  orgs_title: 单位
+  orgs_note: 某人某一年的贡献，若当年用某单位的邮箱提交过代码，就计入该单位。
+  people_title: 贡献者
+  method_title: 计分方式
+  method:
+    - 每天夜里，一个脚本读取星绽各代码仓库的 Git 历史，重新生成本页数据。
+    - 每次提交计 1 分，每改动 50 行代码再计 1 分。合并提交不计分；移动文件只计其中实际改动的行。
+    - 提交按邮箱地址对应到 GitHub 账号，因此用多个邮箱提交的同一个人只计一次。不属于任何 GitHub 账号的邮箱，其提交不计入统计。
+    - 某人某一年的贡献，若当年用某单位的邮箱提交过代码，就计入该单位；若当年用过多个单位的邮箱，则平均分配。无法对应到单位的贡献列为“个人或未知”。
+  method_more: 没有找到自己，或单位不对？请把提交代码所用的邮箱添加到你的 GitHub 账号，或请我们加入你所在单位的邮箱域名。下一次夜间运行就会更新。
+  method_link: 统计工具的工作原理
+  method_repos: 统计的代码仓库：
+  js:
+    periods:
+      all: [全部, 迄今]
+      year: [过去一年, 过去一年里]
+      6m: [过去 6 个月, 过去 6 个月里]
+      3m: [过去 3 个月, 过去 3 个月里]
+      1m: [过去一个月, 过去一个月里]
+    summary: "{phrase}共有 {n} 位贡献者参与了星绽的开发。谢谢你们。"
+    updated: "更新于 {date}"
+    people_one: "{count} 人"
+    people_many: "{count} 人"
+    points: 分
+    independent: 个人或未知
+    show_all: "显示全部 {count} 位"
+    show_everyone: 显示全部
+    error: 贡献数据加载失败，请稍后再试。
+    locale: zh-CN

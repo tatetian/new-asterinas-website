@@ -1,0 +1,79 @@
+# Asterinas website · Jekyll configuration
+#
+# Build:   make build      (bundle exec jekyll build; output in _site/)
+# Preview: make serve      (bundle exec jekyll serve)
+#
+# English pages live at the root; Chinese pages mirror them under /zh/.
+# Strings shared by both languages are in _data/i18n.yml; the landing-page
+# copy is in _data/home.yml. See docs/development.md for the full layout.
+
+title: Asterinas
+description: >-
+  Asterinas is a memory-safe, Linux-compatible OS kernel written in Rust,
+  built on the framekernel architecture.
+url: "https://asterinas.github.io"
+baseurl: ""
+timezone: Asia/Shanghai
+
+# Keep the old post URLs (/2025/06/04/kernel-memory-safety-mission-accomplished.html).
+permalink: date
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      disable: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+# Shown when JavaScript or the GitHub API is unavailable.
+github:
+  repo: asterinas/asterinas
+  url: https://github.com/asterinas/asterinas
+  releases: https://github.com/asterinas/asterinas/releases
+  stars_fallback: "4k+"
+
+links:
+  book: /book/
+  publications: /book/index.html#publications
+
+exclude:
+  - AGENTS.md
+  - README.md
+  - Makefile
+  - docs/
+  - idea.md        # local notes, not in the repository
+  - materials/     # local source material, not in the repository
+  - tools/
+  - book-theme/
+  - tmp.md         # local notes, not in the repository
+  - style-guide/   # kept in the repo, not published; see _config.style-guide.yml
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - .bundle/
+  - .github/
+  - "*.pptx"
+  - "*.pdf"
+
+# The Asterinas Book is built into _site/book by CI and by `make book`
+# (book-theme/build.sh); Jekyll leaves it there when it rebuilds.
+keep_files:
+  - book
+
+defaults:
+  - scope: { path: "" }
+    values: { lang: en, locale: en_US }
+  - scope: { path: "zh" }
+    values: { lang: zh, locale: zh_CN, description: "星绽是一个内存安全的操作系统内核，基于框内核架构，无需修改即可运行 Linux 程序。" }
+  - scope: { path: "", type: posts }
+    values: { layout: post, lang: en }

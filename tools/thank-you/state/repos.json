@@ -1,0 +1,14 @@
+{
+ "asterinas/asterinas": {
+  "head": "b995536e38d08dd850ff82ef6146aa8e63cbba47"
+ },
+ "asterinas/inherit-methods-macro": {
+  "head": "4bf1b2d3e303689edf6dd5a6a9341f696df142fc"
+ },
+ "asterinas/pod": {
+  "head": "d7dba56cc202a10d483b60aba4f734b1f49cb37b"
+ },
+ "asterinas/xarray": {
+  "head": "1dad5d9b74aac30193bd242a97077b4c54933830"
+ }
+}

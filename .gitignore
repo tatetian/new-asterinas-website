@@ -1,0 +1,32 @@
+# Build output and caches
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+__pycache__/
+*.tmp
+
+# Ruby gems, installed by `make setup`
+.bundle/
+vendor/
+
+# The asterinas checkout `make book` builds the docs from
+.asterinas/
+
+# The Thank-you analyzer's clones of the counted repositories
+tools/thank-you/.cache/
+
+# Personal Claude Code settings (the shared ones are .claude/settings.json)
+.claude/settings.local.json
+
+# Local notes and source material, never committed: materials/ holds
+# unpublished papers and slides.
+idea.md
+tmp.md
+materials/
+
+# Editors and operating systems
+.DS_Store
+*.swp
+.idea/
+.vscode/

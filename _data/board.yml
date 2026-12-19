@@ -1,0 +1,36 @@
+# Board of governance. Co-chairs first (role: chair), then members, each
+# group in alphabetical order by family name.
+#
+# `portrait` is an image in assets/portraits/, a pen-and-ink drawing made
+# with the prompt and export step in tools/portraits/README.md, or
+# `portrait-none`, a plain silhouette for a seat whose portrait isn't ready.
+# Portraits are never raw photos.
+#
+# Affiliations, and the names in Chinese (name_zh), are still to come; a
+# Chinese page shows the English name until name_zh is set.
+
+- role: chair
+  name: Tao Wei
+  affiliation: Affiliation
+  affiliation_zh: 所属单位
+  portrait: tao-wei.webp
+- role: chair
+  name: Tao Xie
+  affiliation: Affiliation
+  affiliation_zh: 所属单位
+  portrait: tao-xie.webp
+- role: member
+  name: Yao Guo
+  affiliation: Affiliation
+  affiliation_zh: 所属单位
+  portrait: yao-guo.webp
+- role: member
+  name: Yaohua Wang
+  affiliation: Affiliation
+  affiliation_zh: 所属单位
+  portrait: yaohua-wang.webp
+- role: member
+  name: Shoumeng Yan
+  affiliation: Affiliation
+  affiliation_zh: 所属单位
+  portrait: shoumeng-yan.webp

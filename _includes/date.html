@@ -1,0 +1,1 @@
+{%- if page.lang == "zh" -%}{{ include.d | date: "%Y" }} 年 {{ include.d | date: "%-m" }} 月 {{ include.d | date: "%-d" }} 日{%- else -%}{{ include.d | date: "%B %-d, %Y" }}{%- endif -%}

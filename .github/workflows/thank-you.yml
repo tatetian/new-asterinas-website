@@ -1,0 +1,46 @@
+# Rebuilds the Thank-you page data every night (see tools/thank-you/README.md)
+# and commits it, together with the analyzer's state, to the default branch.
+name: Thank-you data
+
+on:
+  schedule:
+    - cron: "17 18 * * *" # 02:17 in Beijing
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thank-you
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore the repository clones
+        uses: actions/cache@v4
+        with:
+          path: tools/thank-you/.cache
+          key: thank-you-clones-${{ github.run_id }}
+          restore-keys: thank-you-clones-
+      - name: Update the contribution data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/thank-you/thank_you.py update
+      - name: Commit the changes
+        run: |
+          git add tools/thank-you/state assets/data/thank-you.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the Thank-you data"
+          git push

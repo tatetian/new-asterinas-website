@@ -1,0 +1,39 @@
+{%- assign f = include.f -%}
+{%- comment -%}
+  The framekernel, drawn in the kernelet figure's frame and order: the
+  Asterinas kernel (safe Rust only) stacked on OSTD (the only place unsafe
+  Rust may live), with what each contains and the rule each follows.
+{%- endcomment -%}
+<div class="fig__scroll fig__scroll--half">
+  <svg viewBox="-24 0 600 440" role="img" aria-label="{{ f.aria }}">
+    <defs><marker id="ah-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker></defs>
+    <text class="f-t-row" x="0" y="57">{{ f.user }}</text>
+    <text class="f-t-row" x="0" y="250">{{ f.kernel }}</text>
+    <text class="f-t-row" x="0" y="403">{{ f.hardware }}</text>
+    <rect class="f-plain" x="64" y="28" width="488" height="48" rx="12"/><text x="308" y="57" text-anchor="middle">{{ f.apps }}</text>
+    <line class="f-bound" x1="64" y1="102" x2="552" y2="102"/>
+    <text class="f-t-muted" x="552" y="94" text-anchor="end">{{ f.abi }}</text>
+    <line class="f-flow" x1="184" y1="78" x2="184" y2="125" marker-end="url(#ah-f)"/>
+    <rect class="f-safe" x="64" y="128" width="488" height="124" rx="16"/>
+    <text class="f-t-safe" x="80" y="153">{{ f.aster }}</text>
+    <text class="f-t-mono f-t-safe" x="536" y="153" text-anchor="end" style="font-size:13px">#![deny(unsafe_code)]</text>
+    {%- assign xs = "76,194,312,430" | split: "," %}
+    {%- for name in f.services %}
+    {%- assign c = forloop.index0 | modulo: 4 %}{% assign r = forloop.index0 | divided_by: 4 %}
+    {%- assign x = xs[c] | plus: 0 %}{% assign y = r | times: 40 | plus: 166 %}
+    <rect class="f-safe-2" x="{{ x }}" y="{{ y }}" width="110" height="32" rx="8"/><text x="{{ x | plus: 55 }}" y="{{ y | plus: 21 }}" text-anchor="middle">{{ name }}</text>
+    {%- endfor %}
+    <g class="f-flow" marker-end="url(#ah-f)"><line x1="184" y1="254" x2="184" y2="281"/><line x1="432" y1="254" x2="432" y2="281"/></g>
+    <text class="f-t-muted" x="308" y="272" text-anchor="middle">{{ f.calls }}</text>
+    <rect class="f-unsafe" x="64" y="284" width="488" height="80" rx="16"/>
+    <text class="f-t-mono f-t-unsafe f-t-strong" x="80" y="309">OSTD</text>
+    <text class="f-t-unsafe" x="536" y="309" text-anchor="end" style="font-size:13px">{{ f.ostd_rule }}</text>
+    {%- for name in f.ostd %}
+    {%- assign x = xs[forloop.index0] | plus: 0 %}
+    <rect class="f-unsafe-2" x="{{ x }}" y="320" width="110" height="32" rx="8"/><text x="{{ x | plus: 55 }}" y="341" text-anchor="middle">{{ name }}</text>
+    {%- endfor %}
+    <g class="f-flow"><line x1="184" y1="364" x2="184" y2="380"/><line x1="308" y1="364" x2="308" y2="380"/><line x1="432" y1="364" x2="432" y2="380"/></g>
+    <rect class="f-hw" x="64" y="380" width="488" height="36" rx="8"/><text class="f-t-muted" x="308" y="403" text-anchor="middle">{{ f.hw }}</text>
+  </svg>
+</div>
+{% include fig-key.html items=f.key %}

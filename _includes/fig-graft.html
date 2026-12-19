@@ -1,0 +1,55 @@
+{%- assign f = include.f -%}
+{%- comment -%}
+  Graft. Kernel space holds two kernels side by side. Left: the Asterinas kernel, which keeps its syscall
+  handler, its subsystems and its own drivers. Right: the in-kernel sandbox
+  running Linux (LKL) with unmodified Linux drivers. The arrows across are
+  what Asterinas hands to Linux. Each kernel drives its own peripherals.
+  Drawn in the 600×440 frame all innovation figures share.
+{%- endcomment -%}
+<div class="fig__scroll fig__scroll--half">
+  <svg viewBox="0 0 600 440" role="img" aria-label="{{ f.aria }}">
+    <defs>
+      <marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker>
+      <marker id="ah-rf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="f-arrow-fast" d="M0 0L10 5L0 10z"/></marker>
+    </defs>
+    <rect class="f-plain" x="100" y="4" width="140" height="36" rx="10"/><text x="170" y="27" text-anchor="middle">{{ f.apps }}</text>
+
+    <rect class="f-region" x="2" y="54" width="596" height="302" rx="18"/>
+    <text class="f-t-row" x="16" y="76">{{ f.space }}</text>
+    <text class="f-t-muted" x="178" y="76">{{ f.syscalls }}</text>
+
+    <rect class="f-safe" x="12" y="88" width="300" height="254" rx="14"/>
+    <text class="f-t-safe" x="26" y="114" style="font-size:15px">{{ f.kernel }}</text>
+    <line class="f-flow" x1="170" y1="40" x2="170" y2="140" marker-end="url(#ah-r)"/>
+    <rect class="f-safe-2" x="24" y="143" width="170" height="34" rx="10"/><text class="f-t-strong" x="109" y="165" text-anchor="middle">{{ f.handler }}</text>
+    <path class="f-tree" d="M38 177V311M38 203H52M38 239H52M38 275H52M38 311H52"/>
+    <rect class="f-safe-2" x="52" y="189" width="142" height="28" rx="8"/><text x="123" y="208" text-anchor="middle" style="font-size:13px">{{ f.fs }}</text>
+    <rect class="f-safe-2" x="52" y="225" width="142" height="28" rx="8"/><text x="123" y="244" text-anchor="middle" style="font-size:13px">{{ f.net }}</text>
+    <rect class="f-safe-2" x="52" y="261" width="142" height="28" rx="8"/><text x="123" y="280" text-anchor="middle" style="font-size:13px">{{ f.core }}</text>
+    <rect class="f-safe-2" x="52" y="297" width="142" height="28" rx="8"/><text x="123" y="316" text-anchor="middle" style="font-size:13px">{{ f.drivers }}</text>
+
+    <rect class="f-sandbox" x="324" y="88" width="264" height="254" rx="14"/>
+    <text class="f-t-muted f-t-strong" x="338" y="108">{{ f.sandbox }}</text>
+    <rect class="f-host" x="336" y="118" width="240" height="212" rx="12"/>
+    <text class="f-t-strong" x="348" y="137" style="font-size:13px">{{ f.lkl }}</text>
+    <rect class="f-plain" x="348" y="146" width="216" height="28" rx="8"/><text x="456" y="165" text-anchor="middle" style="font-size:13px">{{ f.sysif }}</text>
+    <rect class="f-unsafe" x="348" y="189" width="216" height="28" rx="8"/><text class="f-t-unsafe" x="456" y="208" text-anchor="middle" style="font-size:13px">{{ f.storage }}</text>
+    <rect class="f-unsafe" x="348" y="225" width="216" height="28" rx="8"/><text class="f-t-unsafe" x="456" y="244" text-anchor="middle" style="font-size:13px">{{ f.network }}</text>
+    <rect class="f-unsafe" x="348" y="261" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="400.5" y="280" text-anchor="middle" style="font-size:13px">{{ f.classes[0] }}</text>
+    <rect class="f-unsafe" x="459" y="261" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="511.5" y="280" text-anchor="middle" style="font-size:13px">{{ f.classes[1] }}</text>
+    <rect class="f-unsafe" x="348" y="295" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="400.5" y="314" text-anchor="middle" style="font-size:13px">{{ f.classes[2] }}</text>
+    <rect class="f-unsafe" x="459" y="295" width="105" height="28" rx="8"/><text class="f-t-unsafe" x="511.5" y="314" text-anchor="middle" style="font-size:13px">{{ f.classes[3] }}</text>
+
+    <line class="f-flow" x1="194" y1="160" x2="345" y2="160" marker-end="url(#ah-r)"/>
+    <text class="f-t-muted" x="254" y="152" text-anchor="middle" style="font-size:12px">{{ f.to_linux[0] }}</text>
+    <line class="f-fast" x1="194" y1="203" x2="342" y2="203" marker-end="url(#ah-rf)"/>
+    <text class="f-t-safe" x="254" y="194" text-anchor="middle" style="font-size:12px">{{ f.to_linux[1] }}</text>
+    <line class="f-fast" x1="194" y1="239" x2="342" y2="239" marker-end="url(#ah-rf)"/>
+    <text class="f-t-safe" x="254" y="230" text-anchor="middle" style="font-size:12px">{{ f.to_linux[2] }}</text>
+
+    <g class="f-flow"><line x1="112" y1="342" x2="112" y2="388"/><line x1="162" y1="342" x2="162" y2="388"/><line x1="212" y1="342" x2="212" y2="388"/><line x1="406" y1="330" x2="406" y2="388"/><line x1="456" y1="330" x2="456" y2="388"/><line x1="506" y1="330" x2="506" y2="388"/></g>
+    <rect class="f-hw" x="12" y="388" width="300" height="36" rx="8"/><text class="f-t-muted" x="162" y="411" text-anchor="middle">{{ f.hw[0] }}</text>
+    <rect class="f-hw" x="324" y="388" width="264" height="36" rx="8"/><text class="f-t-muted" x="456" y="411" text-anchor="middle">{{ f.hw[1] }}</text>
+  </svg>
+</div>
+{% include fig-key.html items=f.key %}

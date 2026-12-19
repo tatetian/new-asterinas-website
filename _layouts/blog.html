@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{%- include lang.html -%}
+<section class="blog-page">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="t-h1">{{ t.blog.title }}</h1>
+      <p class="t-lead">{{ t.blog.lead }}</p>
+    </header>
+    <ol class="posts">
+      {%- for post in site.posts %}
+      {%- if page.lang != "zh" and post.lang == "zh" %}{% continue %}{% endif %}
+      {%- if page.lang == "zh" and post.lang != "zh" and post.translation %}{% continue %}{% endif %}
+      {%- assign summary = post.summary | default: post.excerpt | strip_html | strip_newlines | truncate: 220 %}
+      <li><a class="post" href="{{ post.url | relative_url }}"{% if post.lang != page.lang %} hreflang="en" lang="en"{% endif %}><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include date.html d=post.date %}</time><h2 class="t-h3">{{ post.title }}</h2>{% include icon.html name="arrow-right" %}<p>{{ summary }}</p>{% if page.lang == "zh" and post.lang != "zh" %}<span class="badge" lang="zh-CN">{{ t.blog.english_only }}</span>{% endif %}</a></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

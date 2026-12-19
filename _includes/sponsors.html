@@ -1,0 +1,25 @@
+{%- comment -%} Two sponsor tiers from _data/sponsors.yml. Needs `h` (landing copy). {%- endcomment -%}
+{%- assign letters = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," -%}
+{%- assign n = 0 -%}
+<div class="sponsors">
+  {%- for tier in site.data.sponsors -%}
+  {%- assign key = tier[0] -%}
+  {%- if key != "lead" and key != "sponsors" -%}{%- continue -%}{%- endif -%}
+  {%- assign list = tier[1] -%}
+  {%- if list.size == 0 -%}{%- continue -%}{%- endif %}
+  <section class="sponsors__tier{% if key == 'lead' %} sponsors__tier--lead{% endif %}" aria-labelledby="tier-{{ key }}">
+    <h3 class="sponsors__label" id="tier-{{ key }}">{% if key == "lead" %}{{ h.tier_lead }}{% else %}{{ h.tier_sponsors }}{% endif %}</h3>
+    <ul class="sponsors__grid">
+      {%- for s in list %}
+      {%- if s.placeholder %}
+      <li><span class="sponsor sponsor--placeholder"><span class="logo-ph">{{ h.sponsor_placeholder }} {{ letters[n] }}</span></span></li>
+      {%- else %}
+      {%- if page.lang == "zh" and s.name_zh %}{% assign alt = s.name_zh %}{% else %}{% assign alt = s.name %}{% endif %}
+      <li><a class="sponsor" href="{{ s.url }}"{% if s.k %} style="--k:{{ s.k }}"{% endif %}><img class="logo--light" src="{{ '/assets/sponsors/' | append: s.logo | append: '-ink.png' | relative_url }}" alt="{{ alt }}"><img class="logo--dark" src="{{ '/assets/sponsors/' | append: s.logo | append: '-white.png' | relative_url }}" alt="{{ alt }}"></a></li>
+      {%- endif %}
+      {%- assign n = n | plus: 1 %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</div>

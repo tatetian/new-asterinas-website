@@ -1,0 +1,35 @@
+{%- assign here = page.nav | default: "" -%}
+<header class="site-nav">
+  <div class="container site-nav__in">
+    <a class="site-nav__logo" href="{{ pre | append: '/' | relative_url }}"><img src="{{ '/assets/logos/asterinas-wordmark.svg' | relative_url }}" alt="{{ t.site_title }}" width="123" height="32"></a>
+    <nav class="site-nav__links" aria-label="{{ t.nav.main }}">
+      <a href="{{ site.links.book | relative_url }}"{% if here == "docs" %} aria-current="page"{% endif %}>{{ t.nav.docs }}</a>
+      <a href="{{ pre | append: '/blog/' | relative_url }}"{% if here == "blog" %} aria-current="page"{% endif %}>{{ t.nav.blog }}</a>
+      <a href="{{ pre | append: '/thank-you/' | relative_url }}"{% if here == "thanks" %} aria-current="page"{% endif %}>{{ t.nav.thanks }}</a>
+    </nav>
+    {%- comment -%}
+      Language menu: a globe button that names no language, opening a list
+      of every language, each in its own language, the current one checked.
+      <details> opens without JavaScript; site.js closes it on a click
+      elsewhere or Escape.
+    {%- endcomment %}
+    <details class="lang-menu">
+      <summary class="lang-menu__btn" aria-label="{{ t.nav.language }}" title="{{ t.nav.language }}">{% include icon.html name="globe" %}{% include icon.html name="chevron-down" class="lang-menu__chev" %}</summary>
+      <ul class="lang-menu__list">
+        {%- for l in site.data.i18n %}
+        {%- assign code = l[0] %}{% assign lt = l[1] %}
+        <li><a href="{% if code == page.lang %}{{ page.url | relative_url }}{% else %}{{ alt | relative_url }}{% endif %}" lang="{{ lt.html_lang }}" hreflang="{{ lt.html_lang }}"{% if code == page.lang %} aria-current="page"{% endif %}>{{ lt.name }}{% if code == page.lang %}{% include icon.html name="check" %}{% endif %}</a></li>
+        {%- endfor %}
+      </ul>
+    </details>
+    <a class="btn btn--secondary btn--sm repo" href="{{ site.github.url }}">{% include icon.html name="github" %}{{ t.github }}<span class="repo__count">{% include icon.html name="star" %}<span data-stars>{{ site.github.stars_fallback }}</span></span></a>
+    <button class="site-nav__menu" type="button" aria-expanded="false" aria-label="{{ t.nav.open }}" data-label-open="{{ t.nav.open }}" data-label-close="{{ t.nav.close }}">{% include icon.html name="menu" %}</button>
+  </div>
+  <div class="site-nav__sheet">
+    <a href="{{ pre | append: '/' | relative_url }}">{{ t.nav.home }}</a>
+    <a href="{{ site.links.book | relative_url }}">{{ t.nav.docs }}</a>
+    <a href="{{ pre | append: '/blog/' | relative_url }}">{{ t.nav.blog }}</a>
+    <a href="{{ pre | append: '/thank-you/' | relative_url }}">{{ t.nav.thanks }}</a>
+    <a class="btn btn--primary repo" href="{{ site.github.url }}">{% include icon.html name="github" %}{{ t.star_on_github }}<span class="repo__count">{% include icon.html name="star" %}<span data-stars>{{ site.github.stars_fallback }}</span></span></a>
+  </div>
+</header>

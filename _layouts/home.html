@@ -1,0 +1,162 @@
+---
+layout: default
+---
+{%- include lang.html -%}
+{%- assign h = site.data.home[page.lang] -%}
+{%- assign shots = '/assets/screenshots/' | relative_url -%}
+
+<section class="hero band--aster" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero__text">
+      <a class="announce" href="{{ h.announce.url }}"><span class="badge">{{ h.announce.badge }}</span>{{ h.announce.text }}{% include icon.html name="arrow-right" %}</a>
+      <h1 class="t-display hero__title" id="hero-title">{{ h.title }}</h1>
+      <p class="t-lead hero__lead">{{ h.lead }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary repo" href="{{ site.github.url }}">{% include icon.html name="github" %}{{ h.cta_code }}<span class="repo__count">{% include icon.html name="star" %}<span data-stars>{{ site.github.stars_fallback }}</span></span></a>
+        <a class="btn btn--secondary" href="{{ site.links.book | relative_url }}">{% include icon.html name="docs" %}{{ h.cta_docs }}</a>
+      </div>
+    </div>
+    {%- assign g = h.shots %}
+    <div class="gallery" data-gallery aria-roledescription="carousel" aria-label="{{ g.title }}: {{ g.label }}">
+      <div class="gallery__stage">
+        {%- for s in g.items %}
+        <figure class="gallery__slide" data-pos="{% if forloop.first %}0{% elsif forloop.index == 2 %}1{% elsif forloop.last %}-1{% else %}x{% endif %}" id="shot-{{ forloop.index0 }}" role="group" aria-roledescription="slide" aria-label="{{ s.label }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+          <picture><source srcset="{{ shots }}{{ s.img }}.webp" type="image/webp"><img src="{{ shots }}{{ s.img }}.png" alt="{{ s.alt }}" width="1280" height="800"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} draggable="false"></picture>
+        </figure>
+        {%- endfor %}
+        <button type="button" class="gallery__arrow" data-step="-1" aria-label="{{ g.prev }}">{% include icon.html name="arrow-right" %}</button>
+        <button type="button" class="gallery__arrow" data-step="1" aria-label="{{ g.next }}">{% include icon.html name="arrow-right" %}</button>
+      </div>
+      <div class="gallery__bar">
+        <div class="gallery__caption">
+          <p class="gallery__title"><strong>{{ g.title }}</strong><span class="badge">{{ g.badge }}</span></p>
+          <p class="gallery__desc">{{ g.desc }}</p>
+        </div>
+        <div class="gallery__nav">
+          <div class="gallery__thumbs" role="tablist" aria-label="{{ g.label }}">
+            {%- for s in g.items %}
+            <button type="button" class="gallery__thumb" role="tab" aria-controls="shot-{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"><img src="{{ shots }}thumbs/{{ s.img }}.webp" alt="" width="240" height="150" loading="lazy"><span>{{ s.label }}</span></button>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--tint home-features" aria-labelledby="why">
+  <div class="container">
+    <h2 class="t-h2 home-features__title" id="why">{{ h.features_title }}</h2>
+    <div class="features">
+      {%- for f in h.features %}
+      <article class="feature"><span class="feature__icon">{% include icon.html name=f.icon %}</span><h3 class="t-h4">{{ f.title }}</h3><p>{{ f.text }}</p></article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band home-innovation" id="innovation" aria-labelledby="innovation-title">
+  <div class="container">
+    {%- comment -%}
+      The lead opens with Perlis's epigram, linked to its source. Then the
+      three innovations: tabs, then the selected one's tagline and text beside
+      its figure (innovations.js; see .inno in components.css).
+    {%- endcomment %}
+    <div class="section-head inno-head">
+      <h2 class="t-h1" id="innovation-title">{{ h.innovation_title }}</h2>
+      <p class="t-lead"><a class="inno-head__quote" href="{{ h.perlis.url }}" title="{{ h.perlis.cite }}">{{ h.perlis.text }}</a>{% unless page.lang == "zh" %}{{ " " }}{% endunless %}{{ h.innovation_lead }}</p>
+    </div>
+
+    <div class="inno" data-innovations>
+      {%- assign keys = "framekernel,kernelets,graft" | split: "," %}
+      {%- assign glyphs = "framekernel,kernelet,graft" | split: "," %}
+      <div class="inno__tabs" role="tablist" aria-label="{{ h.innovations_label }}">
+        {%- for k in keys %}
+        {%- assign glyph = glyphs[forloop.index0] %}
+        <button class="inno__tab" type="button" role="tab" id="inno-{{ k }}-tab" data-key="{{ k }}" aria-controls="{{ k }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{% include icon.html name=glyph %}<span>{{ h.tech[k].name }}</span></button>
+        {%- endfor %}
+      </div>
+      <div class="inno__panels">
+        {%- for k in keys %}
+        {%- assign x = h.tech[k] %}
+        {%- assign glyph = glyphs[forloop.index0] %}
+        <div class="inno__panel{% if forloop.first %} is-on{% endif %}" id="{{ k }}" data-for="{{ k }}" role="tabpanel" aria-labelledby="inno-{{ k }}-tab">
+          <div class="inno__text">
+            <p class="inno__name">{% include icon.html name=glyph %}{{ x.name }}</p>
+            <h3 class="inno__tagline"><span>{{ x.tagline[0] }}</span> <span>{{ x.tagline[1] }}</span></h3>
+            <p>{{ x.text }}</p>
+            {%- if x.soon or x.links %}
+            <ul class="inno__notes">
+              {%- if x.soon %}<li>{{ x.soon }}</li>{% endif %}
+              {%- for l in x.links %}
+              <li><a href="{{ l.url | relative_url }}">{{ l.text }}{% if l.external %}{% include icon.html name="arrow-up-right" %}{% else %}{% include icon.html name="arrow-right" %}{% endif %}</a></li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+          </div>
+          <figure class="inno__fig fig">
+            {%- case k %}
+            {%- when "framekernel" %}{% include fig-framekernel.html f=h.fig.framekernel %}
+            {%- when "kernelets" %}{% include fig-kernelet.html f=h.fig.kernelet %}
+            {%- when "graft" %}{% include fig-graft.html f=h.fig.graft %}
+            {%- endcase %}
+          </figure>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="band" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="t-h1" id="roadmap-title">{{ h.roadmap_title }}</h2>
+      <p class="t-lead">{{ h.roadmap_lead }}</p>
+    </div>
+    {%- assign r = h.roadmap %}
+    <ol class="roadmap">
+      <li class="roadmap__step is-now">
+        <span class="roadmap__when">{{ r.now.when }}</span>
+        <div class="roadmap__body">
+          <h3 class="t-h3">{{ r.now.title }}</h3>
+          <div class="roadmap__items">
+            {%- for it in r.now.items %}
+            <div class="roadmap__item">{% include icon.html name=it.icon %}<h4 class="t-h4">{{ it.title }}</h4><p>{{ it.text }}</p>{% if it.link %}<ul class="link-row"><li><a href="{{ it.link.url | relative_url }}">{{ it.link.text }}{% include icon.html name="arrow-right" %}</a></li></ul>{% endif %}</div>
+            {%- endfor %}
+          </div>
+        </div>
+      </li>
+      <li class="roadmap__step">
+        <span class="roadmap__when">{{ r.next.when }}</span>
+        <div class="roadmap__body">
+          <h3 class="t-h3">{{ r.next.title }}</h3>
+          <p class="roadmap__text">{{ r.next.text }}</p>
+          <ul class="chips">{% for c in r.next.chips %}<li>{{ c }}</li>{% endfor %}</ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band band--tint" id="thanks" aria-labelledby="thanks-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="t-h1" id="thanks-title">{{ h.thanks_title }}</h2>
+      <p class="t-lead">{{ h.thanks_lead }}</p>
+    </div>
+    {% include sponsors.html %}
+    <ul class="link-row sponsors__more"><li><a href="{{ pre | append: '/thank-you/' | relative_url }}">{{ h.thanks_more }}{% include icon.html name="arrow-right" %}</a></li></ul>
+  </div>
+</section>
+
+<section class="band" id="board" aria-labelledby="board-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="t-h1" id="board-title">{{ h.board_title }}</h2>
+      <p class="t-lead">{{ h.board_lead }}</p>
+    </div>
+    {% include board.html %}
+  </div>
+</section>

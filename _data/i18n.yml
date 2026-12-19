@@ -1,0 +1,101 @@
+# Interface strings, one block per language. Page copy lives elsewhere
+# (_data/home.yml for the landing page, the page files for the rest).
+# Keys are the same in both blocks; keep them in step.
+
+en:
+  html_lang: en
+  prefix: ""               # URL prefix of this language
+  name: English            # each language is named in itself, in the language menu
+  other: zh
+  other_html_lang: zh-CN
+  site_title: Asterinas
+  skip: Skip to content
+  orig: ""
+  nav:
+    home: Home
+    docs: Docs
+    blog: Blog
+    thanks: Thank you
+    main: Main
+    open: Open menu
+    close: Close menu
+    language: Language
+  github: GitHub
+  star_on_github: Star on GitHub
+  footer:
+    blurb: A Linux-compatible OS kernel in Rust, built on the framekernel architecture. Licensed under the Mozilla Public License 2.0.
+    project: Project
+    community: Community
+    innovation: Innovation
+    documentation: Documentation
+    blog: Blog
+    thanks: Thank you
+    releases: Releases
+    github: GitHub
+    rss: RSS feed
+    framekernel: Framekernel
+    kernelets: Kernelets
+    graft: Graft
+    copyright: The Asterinas authors
+    hosted: Hosted on GitHub Pages
+  blog:
+    title: Blog
+    lead: News, releases and deep dives from the Asterinas community.
+    by: By
+    all_posts: All posts
+    english_only: ""
+    read_in_english: ""
+  date_format: "%B %-d, %Y"
+  not_found:
+    title: Page not found
+    lead: The page you were looking for isn’t here. It may have moved when the site was redesigned.
+    home: Go to the home page
+
+zh:
+  html_lang: zh-CN
+  prefix: /zh
+  name: 中文
+  other: en
+  other_html_lang: en
+  site_title: 星绽
+  skip: 跳到正文
+  orig: 原文：
+  nav:
+    home: 首页
+    docs: 文档
+    blog: 博客
+    thanks: 致谢
+    main: 主导航
+    open: 打开菜单
+    close: 关闭菜单
+    language: 语言
+  github: GitHub
+  star_on_github: 在 GitHub 上加星标
+  footer:
+    blurb: 一个兼容 Linux 的 Rust 操作系统内核，基于框内核架构，以 Mozilla 公共许可证 2.0 开源。
+    project: 项目
+    community: 社区
+    innovation: 创新
+    documentation: 文档
+    blog: 博客
+    thanks: 致谢
+    releases: 版本发布
+    github: GitHub
+    rss: RSS 订阅
+    framekernel: 框内核
+    kernelets: Kernelet
+    graft: Graft
+    copyright: 星绽作者
+    hosted: 托管于 GitHub Pages
+  blog:
+    title: 博客
+    lead: 来自星绽社区的新闻、版本发布与技术解读。
+    by: 作者
+    all_posts: 全部文章
+    english_only: 英文
+    read_in_english: 本文暂无中文版，以下为英文原文。
+  date_format: "%Y 年 %-m 月 %-d 日"
+  not_found:
+    title: 页面不存在
+    lead: 你要找的页面不在这里，可能在网站改版时移动了位置。
+    home: 返回首页

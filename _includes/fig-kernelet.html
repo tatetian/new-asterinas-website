@@ -1,0 +1,30 @@
+{%- assign f = include.f -%}
+<div class="fig__scroll fig__scroll--half">
+  <svg viewBox="-24 0 600 440" role="img" aria-label="{{ f.aria }}">
+    <defs><marker id="ah-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="f-arrow" d="M0 1L9 5L0 9z"/></marker></defs>
+    <text class="f-t-row" x="0" y="64">{{ f.user }}</text>
+    <text class="f-t-row" x="0" y="246">{{ f.kernel }}</text>
+    <text class="f-t-row" x="0" y="399">{{ f.hardware }}</text>
+    <rect class="f-plain" x="80" y="28" width="112" height="64" rx="12"/><text x="136" y="65" text-anchor="middle">{{ f.apps }}</text>
+    <rect class="f-sandbox" x="204" y="28" width="160" height="64" rx="12"/><text x="284" y="65" text-anchor="middle">{{ f.sandbox }} A</text>
+    <rect class="f-sandbox" x="376" y="28" width="160" height="64" rx="12"/><text x="456" y="65" text-anchor="middle">{{ f.sandbox }} B</text>
+    <line class="f-rule" x1="64" y1="108" x2="552" y2="108"/>
+    <rect class="f-host" x="64" y="124" width="488" height="240" rx="16"/>
+    <text class="f-t-muted f-t-strong" x="80" y="150">{{ f.host }}</text>
+    <rect class="f-plain" x="80" y="164" width="112" height="184" rx="12"/>
+    <text x="136" y="252" text-anchor="middle">{{ f.subsystems[0] }}</text><text x="136" y="272" text-anchor="middle">{{ f.subsystems[1] }}</text>
+    <rect class="f-safe-2" x="204" y="164" width="160" height="140" rx="12"/>
+    <text class="f-t-safe" x="218" y="188">{{ f.kernelet }} A</text>
+    <rect class="f-safe" x="214" y="200" width="140" height="52" rx="8"/><text x="284" y="231" text-anchor="middle">{{ f.aster }}</text>
+    <rect class="f-unsafe" x="214" y="260" width="140" height="32" rx="8"/><text class="f-t-mono f-t-unsafe" x="284" y="281" text-anchor="middle">vOSTD</text>
+    <rect class="f-safe-2" x="376" y="164" width="160" height="140" rx="12"/>
+    <text class="f-t-safe" x="390" y="188">{{ f.kernelet }} B</text>
+    <rect class="f-safe" x="386" y="200" width="140" height="52" rx="8"/><text x="456" y="231" text-anchor="middle">{{ f.aster }}</text>
+    <rect class="f-unsafe" x="386" y="260" width="140" height="32" rx="8"/><text class="f-t-mono f-t-unsafe" x="456" y="281" text-anchor="middle">vOSTD</text>
+    <rect class="f-plain" x="204" y="316" width="332" height="32" rx="8"/><text class="f-t-muted" x="370" y="337" text-anchor="middle">{{ f.module }}</text>
+    <g class="f-flow" marker-end="url(#ah-k)"><line x1="284" y1="94" x2="284" y2="161"/><line x1="456" y1="94" x2="456" y2="161"/><line x1="284" y1="293" x2="284" y2="313"/><line x1="456" y1="293" x2="456" y2="313"/></g>
+    <text class="f-t-muted" x="292" y="138">{{ f.syscalls }}</text>
+    <rect class="f-hw" x="64" y="376" width="488" height="36" rx="8"/><text class="f-t-muted" x="308" y="399" text-anchor="middle">{{ f.hw }}</text>
+  </svg>
+</div>
+{% include fig-key.html items=f.key %}

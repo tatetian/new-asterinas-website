@@ -1,0 +1,21 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')document.documentElement.dataset.theme=q}catch(e){}</script>
+<link rel="preload" href="{{ '/assets/fonts/instrument-sans-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/tokens.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{%- if page.layout == "post" %}
+<link rel="stylesheet" href="{{ '/assets/css/figure.css' | relative_url }}">
+{%- endif %}
+<link rel="icon" href="{{ '/assets/logos/asterinas-mark.svg' | relative_url }}" type="image/svg+xml">
+{%- if alt_ok %}
+<link rel="alternate" hreflang="{{ t.html_lang }}" href="{{ page.url | absolute_url }}">
+<link rel="alternate" hreflang="{{ t.other_html_lang }}" href="{{ alt | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{% if page.lang == 'zh' %}{{ alt | absolute_url }}{% else %}{{ page.url | absolute_url }}{% endif %}">
+{%- endif %}
+{% seo title=false %}
+<title>{% if page.title %}{{ page.title | strip_html }} · {% endif %}{{ t.site_title }}</title>
+{% feed_meta %}

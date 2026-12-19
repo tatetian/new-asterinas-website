@@ -1,0 +1,6 @@
+{%- comment -%} A figure's key: one line of swatches and short names under it. {%- endcomment -%}
+<ul class="fig__key">
+  {%- for k in include.items %}
+  <li><span class="sw sw--{{ k.sw }}" aria-hidden="true"></span>{{ k.t }}</li>
+  {%- endfor %}
+</ul>

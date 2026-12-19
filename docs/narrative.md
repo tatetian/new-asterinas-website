@@ -1,0 +1,78 @@
+# The narrative
+
+What the website says, in what order, and the rules its copy follows. The
+copy itself lives in `_data/home.yml` (landing page), `_data/thanks.yml`
+(Thank-you page) and `_data/i18n.yml` (navigation, footer, shared strings),
+each in English (`en`) and Chinese (`zh`).
+
+## Why a new narrative
+
+The old site's line, "Forge the future of Rust OSes", was written years ago,
+before the project had much to show. The new site makes a concrete case:
+Asterinas is a memory-safe, Linux-compatible kernel that already runs a
+Linux distribution, and its use of Rust has produced three ideas no other
+kernel has: the framekernel, kernelets and Graft.
+
+## The landing page, top to bottom
+
+1. **Hero.** "Toward a production-grade, Linux-compatible OS kernel in Rust".
+   The lead says what Asterinas is in one sentence. Two actions: *View the
+   code* and *Read the docs*. A gallery of Asterinas NixOS screenshots shows
+   it running real software. An announcement chip points to Kernelets.
+2. **Why Asterinas.** Four features: safety, performance, generality,
+   compatibility.
+3. **Rethinking the OS kernel in Rust.** The lead opens with Alan Perlis's
+   epigram, "A language that doesn't affect the way you think about
+   programming is not worth knowing", linked to its source, and ends on
+   "three key innovations", in blue. Then three tabs, one per innovation,
+   each with a tagline, a paragraph and a diagram:
+   - **Framekernel**: the speed of a monolithic kernel, the security of a
+     microkernel. All unsafe Rust is confined to OSTD, a small framework;
+     the rest of the kernel is safe Rust.
+   - **Kernelets**: the Asterinas kernel embedded safely inside Linux, one
+     per workload: the speed of a container, the security of a microVM.
+   - **Graft**: Linux's vast driver ecosystem, reused safely and efficiently,
+     by running a sandboxed Linux beside Asterinas.
+4. **Roadmap.** 2027's priority is production readiness on x86-64, for agent
+   sandboxing and confidential VMs; later, bare-metal servers, vehicles and
+   embodied AI.
+5. **Thank you.** Sponsors in two tiers, *Lead sponsors* and *Sponsors*, and
+   a link to the Thank-you page.
+6. **Board of Governance.** Two co-chairs and three members, with
+   pen-and-ink portraits.
+
+## Rules for the copy
+
+- **Asterinas is not production-ready.** No download buttons, release tags
+  or "get started" calls to action. The hero links to the code and the docs.
+- **Kernelets and Graft "will launch soon".** The site launches before them:
+  no status badges, no links to their prototypes or papers, no performance
+  figures. (The "2M+ lines of Linux driver code" figure was removed on
+  purpose; don't bring it back.)
+- **OSTD is "safe + unsafe Rust"**, never just "unsafe Rust". The kernel
+  above it is "safe Rust only".
+- **Graft is "Graft"** in both languages, with the anchor `#graft`.
+- **Every page exists in both languages.** A change to `en` copy needs the
+  same change to `zh`. Blog posts are English only; the Chinese blog list
+  says so.
+- **Terms.** Asterinas = 星绽; framekernel = 框内核; Kernelets = Kernelet
+  (in Chinese, the English word); Graft = Graft. Board = 理事会, co-chair =
+  联合主席 (not "co-president"), member = 理事.
+- **Names of people and organizations** are written as they write them.
+  Board members are listed co-chairs first, then members, each group by
+  family name.
+
+## The brief
+
+The original brief for the redesign, kept for reference:
+
+- Same stack as the old site: Jekyll for the site and blog, mdBook for the
+  documentation.
+- Three main pages: the landing page, the Thank-you page (credit to
+  individual contributors and their organizations) and the documentation.
+- Works on every width, from desktop to phone.
+- Keeps the Asterinas logo and blue as the main color; light or dark
+  background were both open.
+- A new narrative that highlights the newer work (Kernelets and Graft).
+- A new look: minimalist, modern, solid, creative, with good taste.
+- New artwork: icons, figures and diagrams.

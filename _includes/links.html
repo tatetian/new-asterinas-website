@@ -1,0 +1,5 @@
+<ul class="link-row">
+  {%- for l in include.links %}
+  <li><a href="{{ l.url | relative_url }}">{{ l.text }}{% if l.external %}{% include icon.html name="arrow-up-right" %}{% else %}{% include icon.html name="arrow-right" %}{% endif %}</a></li>
+  {%- endfor %}
+</ul>

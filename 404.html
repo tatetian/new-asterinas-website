@@ -1,0 +1,19 @@
+---
+layout: default
+permalink: /404.html
+title: Page not found
+no_alt: true
+alt_url: /zh/   # the language menu offers the Chinese home page
+---
+{%- include lang.html -%}
+<section class="not-found">
+  <div class="container">
+    <div class="page-head">
+      <p class="t-mono" style="color:var(--ink-3)">404</p>
+      <h1 class="t-h1">{{ t.not_found.title }}</h1>
+      <p class="t-lead">{{ t.not_found.lead }}</p>
+      <p lang="zh-CN" style="color:var(--ink-2)">{{ site.data.i18n.zh.not_found.lead }} <a href="{{ '/zh/' | relative_url }}">{{ site.data.i18n.zh.not_found.home }}</a></p>
+      <a class="btn btn--primary" href="{{ '/' | relative_url }}">{{ t.not_found.home }}</a>
+    </div>
+  </div>
+</section>

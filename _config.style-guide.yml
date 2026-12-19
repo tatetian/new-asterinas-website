@@ -1,0 +1,7 @@
+# Publishes the style guide too, at /style-guide/ and /style-guide/zh/.
+# It is left out of the site by default (see `exclude` in _config.yml):
+#   bundle exec jekyll serve --config _config.yml,_config.style-guide.yml
+# `jekyll serve` doesn't watch excluded folders, so an edit to the guide shows
+# up at the next rebuild caused by any other file (or restart the server).
+include:
+  - style-guide/
