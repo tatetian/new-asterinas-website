@@ -23,8 +23,8 @@
    "login": "StevenJiang1110"
   },
   "name": "Jianfeng Jiang",
-  "sample": "asterinas/asterinas@9d08d37f931c486e67d6bc4bc0f9647c9c18ea32",
-  "seen": "2026-12-09"
+  "sample": "asterinas/asterinas@8e80b2c2b45f273c9432ad51c2b2383ffad2576e",
+  "seen": "2026-12-14"
  },
  "0767600e12da0bc2": {
   "checked": "2026-12-19",
@@ -384,8 +384,8 @@
    "login": "QcN3ep"
   },
   "name": "QcN3ep",
-  "sample": "asterinas/asterinas@535d94366aaeae3262b5c4be12b8a5a1e0348dee",
-  "seen": "2026-12-10"
+  "sample": "asterinas/asterinas@d2b774ca4701f95c9ff79eb51d3b2173ab2aa83d",
+  "seen": "2026-12-15"
  },
  "3d4fb6455387fb2d": {
   "checked": "2026-12-19",
@@ -464,8 +464,8 @@
    "login": "MovFish"
   },
   "name": "MoFish",
-  "sample": "asterinas/asterinas@328e26cc63beeba6be6ebb4ac02899f3d9d47e95",
-  "seen": "2026-11-24"
+  "sample": "asterinas/asterinas@6810c8c3b3a11f8c327cb3b37e7d63f8d229d9c5",
+  "seen": "2026-12-17"
  },
  "4e2aff6dad3dc9c1": {
   "checked": "2026-12-19",
@@ -594,6 +594,16 @@
   "sample": "asterinas/asterinas@cf9c093d014cf47d18277cc0a640aac83adff884",
   "seen": "2026-07-03"
  },
+ "6158f78a6ea2af47": {
+  "checked": "2026-12-14",
+  "gh": {
+   "id": 144290682,
+   "login": "nilltadios"
+  },
+  "name": "nilltadios",
+  "sample": "asterinas/asterinas@15540490795b3870b45b6053c573af34cc798061",
+  "seen": "2026-12-14"
+ },
  "62fcdc79291ff43c": {
   "checked": "2026-12-19",
   "gh": {
@@ -721,8 +731,8 @@
    "login": "driftwright"
   },
   "name": "driftwright",
-  "sample": "asterinas/asterinas@82be03a4d37da5949e3f78962abae9cdab1dc630",
-  "seen": "2026-12-10"
+  "sample": "asterinas/asterinas@e6cd22bd5a3a69589a9d934602660aaf17b0f2b9",
+  "seen": "2026-12-15"
  },
  "70347924f454adb8": {
   "checked": "2026-12-19",
@@ -925,6 +935,16 @@
   "sample": "asterinas/asterinas@e0271111458791bea4863663925a804097cd89d0",
   "seen": "2026-06-04"
  },
+ "9956ef439ccc4d0e": {
+  "checked": "2026-12-19",
+  "gh": {
+   "id": 195406885,
+   "login": "Fracwtx"
+  },
+  "name": "王天祥",
+  "sample": "asterinas/asterinas@5fecf539bc4a31c748806040c4e38908524055e3",
+  "seen": "2026-12-18"
+ },
  "9acd7664ef981eb0": {
   "checked": "2026-12-19",
   "gh": null,
@@ -978,6 +998,16 @@
   "name": "YanLien",
   "sample": "asterinas/asterinas@ad4eaf88408f05f368758253a3d21aa5f1869e84",
   "seen": "2026-06-29"
+ },
+ "a443375825e56778": {
+  "checked": "2026-12-19",
+  "gh": {
+   "id": 341557120,
+   "login": "Arr-18"
+  },
+  "name": "Arr-18",
+  "sample": "asterinas/asterinas@4bff84b3ebb804d5e93894b05cc0d6445238f409",
+  "seen": "2026-12-17"
  },
  "a60134bf9bb30d9a": {
   "checked": "2026-12-19",
@@ -1273,8 +1303,8 @@
    "login": "chinrw"
   },
   "name": "Ruowen Qin",
-  "sample": "asterinas/asterinas@fecd949b0728e86f328b2186e5e9d7e3008d1d73",
-  "seen": "2026-12-10"
+  "sample": "asterinas/asterinas@44ea402b8c98b9845f7ff6250aed00d5ab7a3565",
+  "seen": "2026-12-13"
  },
  "d70ea1641b959fed": {
   "checked": "2026-12-19",
@@ -1364,8 +1394,8 @@
    "login": "tatetian"
   },
   "name": "Tate, Hongliang Tian",
-  "sample": "asterinas/asterinas@3cf0983f15ea0c2c1e74475c465be3fd6ae0279c",
-  "seen": "2026-12-10"
+  "sample": "asterinas/asterinas@6900cf112075ca856d525a07d2625a98766c0fba",
+  "seen": "2026-12-16"
  },
  "e20a519be2aa0307": {
   "checked": "2026-12-19",
