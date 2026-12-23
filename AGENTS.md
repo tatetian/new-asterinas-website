@@ -23,7 +23,8 @@ make book             # build the docs into _site/book (needs mdbook 0.5.2)
   `en` and a `zh` half. Chinese terms: Asterinas = 星绽, framekernel = 框内核,
   co-chair = 联合主席, member = 理事, board = 理事会.
 - Asterinas is not production-ready: no download buttons, release badges or
-  "get started" calls to action.
+  "get started" calls to action. The one way in is the small "Try it" link in
+  the gallery's caption, to the book's Asterinas NixOS page.
 - Kernelets and Graft "will launch soon": no status badges, prototype links,
   paper links or performance figures for them.
 - OSTD is "safe + unsafe Rust", never "unsafe Rust".

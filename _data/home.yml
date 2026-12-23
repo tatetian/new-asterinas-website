@@ -5,13 +5,14 @@
 
 en:
   title: "A trustworthy OS&nbsp;kernel for the AI&nbsp;era"
-  lead: "Asterinas is a memory-safe Rust kernel that runs Linux programs unmodified. It targets systems where security matters most: agent sandboxing and confidential computing first, then embodied AI."
+  lead: "Asterinas is a memory-safe Rust kernel that runs Linux programs unmodified. It targets systems where security matters most: agent sandboxing and confidential computing first, then bare-metal servers and embodied AI."
   cta_code: View the code
   cta_docs: Read the docs
   shots:
     title: Asterinas NixOS
     badge: Experimental
     desc: A NixOS-based distribution running on the Asterinas kernel.
+    try: { text: Try it, title: "Try it in a virtual machine", url: /book/distro/ }
     label: Screenshots
     prev: Previous screenshot
     next: Next screenshot
@@ -154,13 +155,14 @@ en:
 
 zh:
   title: "面向&nbsp;AI&nbsp;时代的<wbr>可信操作系统<wbr>内核"
-  lead: 星绽是用 Rust 编写的、内存安全的操作系统内核，无需修改即可运行 Linux 程序。它聚焦安全要求最高的场景，从智能体沙箱和机密计算起步，再到具身智能。
+  lead: 星绽是用 Rust 编写的、内存安全的操作系统内核，无需修改即可运行 Linux 程序。它聚焦安全要求最高的场景，从智能体沙箱和机密计算起步，再到裸金属服务器和具身智能。
   cta_code: 查看代码
   cta_docs: 阅读文档
   shots:
     title: Asterinas NixOS
     badge: 实验性
     desc: 基于 NixOS 的发行版，运行在星绽内核之上。
+    try: { text: 试用, title: 在虚拟机中试用, url: /book/distro/ }
     label: 截图
     prev: 上一张截图
     next: 下一张截图

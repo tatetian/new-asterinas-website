@@ -19,7 +19,7 @@ layout: default
     <div class="gallery" data-gallery aria-roledescription="carousel" aria-label="{{ g.title }}: {{ g.label }}">
       <div class="gallery__caption">
         <p class="gallery__title"><strong>{{ g.title }}</strong><span class="badge">{{ g.badge }}</span></p>
-        <p class="gallery__desc">{{ g.desc }}</p>
+        <p class="gallery__desc">{{ g.desc }} <a class="gallery__try" href="{{ g.try.url | relative_url }}" title="{{ g.try.title }}" aria-label="{{ g.try.title }}">{{ g.try.text }}{% include icon.html name="arrow-right" %}</a></p>
       </div>
       <div class="gallery__stage">
         {%- for s in g.items %}

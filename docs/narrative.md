@@ -21,9 +21,10 @@ kernel has: the framekernel, kernelets and Graft.
    change once it is. "Trustworthy" doesn't claim production readiness.
    The lead makes the case: a memory-safe Rust kernel that runs Linux
    programs unmodified, for systems where security matters most: agent
-   sandboxing and confidential computing first, then embodied AI, in the
-   roadmap's order. It must mention Rust, because the tagline doesn't. How it
-   gets there (the framekernel) is left to the innovations. Two actions:
+   sandboxing and confidential computing first, then bare-metal servers and
+   embodied AI, in the roadmap's order. It must mention Rust, because the
+   tagline doesn't. How it gets there (the framekernel) is left to the
+   innovations. Two actions:
    *View the code* and *Read the docs*. A gallery of Asterinas NixOS
    screenshots shows it running real software. Its caption sits above the
    pictures, so the first screen says what they are, and the terminal comes
@@ -67,6 +68,8 @@ The **Community page** (`/community/`) gathers everything about people:
 
 - **Asterinas is not production-ready.** No download buttons, release tags
   or "get started" calls to action. The hero links to the code and the docs.
+  The gallery's caption has a small *Try it* link to the book's Asterinas
+  NixOS page, which says so too and shows how to run it in a VM.
 - **Kernelets and Graft "will launch soon".** The site launches before them:
   no status badges, no links to their prototypes or papers, no performance
   figures. (The "2M+ lines of Linux driver code" figure was removed on

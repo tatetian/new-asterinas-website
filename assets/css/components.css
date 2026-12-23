@@ -215,6 +215,10 @@ code, kbd, pre { font-family: var(--font-mono); font-size: .88em; font-variant-l
 .gallery__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); font-size: var(--fs-h4); }
 .gallery__title strong { font-weight: 600; }
 .gallery__desc { margin-top: var(--s-1); max-width: 46ch; color: var(--on-aster-2); font-size: var(--fs-small); line-height: 1.5; }
+.gallery__try { display: inline-flex; align-items: center; gap: 4px; padding-block: 4px; color: var(--on-aster); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.gallery__try:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gallery__try .i { width: 16px; height: 16px; transition: transform var(--dur-1) var(--ease); }
+.gallery__try:hover .i { transform: translateX(3px); }
 .gallery__nav { display: flex; align-items: center; gap: var(--s-2); }
 .gallery__thumbs { display: flex; gap: var(--s-2); }
 .gallery__thumb {
