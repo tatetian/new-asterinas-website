@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<script>try{var q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')document.documentElement.dataset.theme=q}catch(e){}</script>
+<script>try{var q=new URLSearchParams(location.search).get('theme')||localStorage.getItem('aster-theme');if(q==='light'||q==='dark')document.documentElement.dataset.theme=q}catch(e){}</script>
 <link rel="preload" href="{{ '/assets/fonts/instrument-sans-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | relative_url }}">

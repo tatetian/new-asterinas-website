@@ -22,6 +22,7 @@
         {%- endfor %}
       </ul>
     </details>
+    <button class="theme-btn" type="button" aria-label="{{ t.nav.theme }}" title="{{ t.nav.theme }}">{% include icon.html name="moon" class="theme-btn__moon" %}{% include icon.html name="sun" class="theme-btn__sun" %}</button>
     <a class="btn btn--secondary btn--sm site-nav__github" href="{{ site.github.url }}">{% include icon.html name="github" %}{{ t.github }}</a>
     <button class="site-nav__menu" type="button" aria-expanded="false" aria-label="{{ t.nav.open }}" data-label-open="{{ t.nav.open }}" data-label-close="{{ t.nav.close }}">{% include icon.html name="menu" %}</button>
   </div>

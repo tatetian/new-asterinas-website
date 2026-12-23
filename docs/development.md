@@ -42,7 +42,7 @@ The pages work without it; each script only adds to them.
 
 | Script | Adds |
 |---|---|
-| `site.js` | The live GitHub star count (the page already carries the count from its last build, `_data/github.yml`), the phone menu, closing the language menu on a click elsewhere or Escape, copy buttons on code blocks. |
+| `site.js` | The live GitHub star count (the page already carries the count from its last build, `_data/github.yml`), the phone menu, closing the language menu on a click elsewhere or Escape, the theme button (light or dark, remembered, and passed on to the book), copy buttons on code blocks. |
 | `gallery.js` | The hero's screenshot wheel: thumbnails, arrows, keys and swipes bring another screenshot to the front. Without it, the first stays in front. |
 | `innovations.js` | The innovation tabs. Without it, all three innovations show one after another. |
 | `thanks.js` | The Community page's contributor tables, from `assets/data/thank-you.json`. |
@@ -75,8 +75,8 @@ The pages work without it; each script only adds to them.
 ## Checking a change
 
 - `make check` builds the site and fails on any broken internal link.
-- Look at the change in both languages, in light and dark mode (the theme
-  follows the operating system's setting), and at a phone width (390px)
+- Look at the change in both languages, in light and dark mode (the button
+  beside the language menu, or `?theme=dark`), and at a phone width (390px)
   as well as a desktop one. The innovation section is the most sensitive
   to width: check it at 1161–1440px, where its text must fill the column
   without overflowing it, in Chinese too.

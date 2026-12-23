@@ -1,7 +1,7 @@
 /* Asterinas website · small progressive enhancements. The pages work
    without this script; it adds the live GitHub numbers, the phone menu, the
-   language menu's closing on a click elsewhere, and copy buttons on code
-   blocks. The hero's screenshot gallery is gallery.js. */
+   language menu's closing on a click elsewhere, the theme button, and copy
+   buttons on code blocks. The hero's screenshot gallery is gallery.js. */
 {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -29,6 +29,39 @@
     if (e.key !== 'Escape') return;
     menus.forEach(m => { if (m.open) { m.open = false; $('summary', m).focus(); } });
   });
+
+  /* ── Theme button ──
+     The site follows the system until a reader picks the other theme. The
+     choice is kept in localStorage (<head> applies it before the first paint)
+     and dropped once it matches the system again. The book on this site gets
+     the same choice, in mdBook's own setting. */
+  const html = document.documentElement;
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  $$('.theme-btn').forEach(btn => btn.addEventListener('click', () => {
+    const now = html.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+    const next = now === 'dark' ? 'light' : 'dark';
+    const own = (next === 'dark') !== systemDark.matches;
+    if (own) html.dataset.theme = next; else delete html.dataset.theme;
+    try {
+      if (own) {
+        localStorage.setItem('aster-theme', next);
+        localStorage.setItem('mdbook-theme', next === 'dark' ? 'navy' : 'light');
+      } else {
+        localStorage.removeItem('aster-theme');
+        // Leave a theme the reader picked in the book itself.
+        if (/^(light|navy)$/.test(localStorage.getItem('mdbook-theme'))) localStorage.removeItem('mdbook-theme');
+      }
+    } catch (e) {}
+  }));
+  // Other open tabs, and pages the Back button restores, follow the choice.
+  const sync = () => {
+    if (new URLSearchParams(location.search).has('theme')) return;
+    let v = null;
+    try { v = localStorage.getItem('aster-theme'); } catch (e) { return; }
+    if (v) html.dataset.theme = v; else delete html.dataset.theme;
+  };
+  addEventListener('storage', e => { if (e.key === 'aster-theme') sync(); });
+  addEventListener('pageshow', e => { if (e.persisted) sync(); });
 
   /* ── Live GitHub numbers, cached for an hour ── */
   const cached = (key, url, pick) => {

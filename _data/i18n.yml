@@ -20,6 +20,7 @@ en:
     open: Open menu
     close: Close menu
     language: Language
+    theme: Switch between light and dark
   github: GitHub
   star_on_github: Star on GitHub
   footer:
@@ -71,6 +72,7 @@ zh:
     open: 打开菜单
     close: 关闭菜单
     language: 语言
+    theme: 切换浅色与深色模式
   github: GitHub
   star_on_github: 在 GitHub 上加星标
   footer:

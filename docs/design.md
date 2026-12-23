@@ -7,7 +7,7 @@ brand color used with confidence. All of it is plain CSS in `assets/css/`:
 |---|---|
 | `tokens.css` | Every color, type size, space, radius and duration, as custom properties. Change a value here, not in a component. |
 | `fonts.css` | The self-hosted fonts. |
-| `components.css` | Shared components: type styles, buttons, bands, the navigation, the innovation tabs, the gallery, the board, the language menu. |
+| `components.css` | Shared components: type styles, buttons, bands, the navigation, the innovation tabs, the gallery, the board, the language menu, the theme button. |
 | `figure.css` | The diagrams' classes (`f-*`). |
 | `site.css` | Page layouts. |
 
@@ -30,7 +30,8 @@ the site is right.
   blue.
 - **Neutrals** are `--paper`, `--ink` and their steps. Every color is written
   `light-dark(light, dark)`, so one property serves both themes. The theme
-  follows the operating system.
+  follows the operating system until a reader picks the other one with the
+  button beside the language menu.
 
 ## Type
 

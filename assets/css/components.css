@@ -115,7 +115,7 @@ code, kbd, pre { font-family: var(--font-mono); font-size: .88em; font-variant-l
 .site-nav { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); container-type: inline-size; }
 .site-nav__in { display: flex; align-items: center; gap: var(--s-6); height: var(--nav-h); }
 .site-nav__logo { display: flex; flex: none; }
-.site-nav__logo img { height: 26px; width: auto; display: block; }
+.site-nav__logo img { height: 32px; width: auto; display: block; }
 .site-nav__links { display: flex; gap: var(--s-1); margin-left: auto; }
 .site-nav__in { column-gap: var(--s-4); }
 .site-nav__links a {
@@ -153,7 +153,22 @@ code, kbd, pre { font-family: var(--font-mono); font-size: .88em; font-variant-l
 .lang-menu__list a:hover { color: var(--ink); background: var(--paper-2); }
 .lang-menu__list a[aria-current] { color: var(--ink); font-weight: 600; }
 .lang-menu__list .i { width: 16px; height: 16px; color: var(--link); }
+/* Theme button: a moon on light pages, a sun on dark ones. It needs the script. */
+.theme-btn {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: var(--r-pill); background: none; color: var(--ink-2); cursor: pointer;
+}
+.theme-btn:hover { color: var(--ink); background: var(--paper-2); }
+.theme-btn .i { width: 18px; height: 18px; }
+.lang-menu + .theme-btn { margin-left: calc(var(--s-1) - var(--s-4)); } /* sits close to the language menu */
+.theme-btn__sun { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn__moon { display: none; } :root:not([data-theme="light"]) .theme-btn__sun { display: block; } }
+:root[data-theme="dark"] .theme-btn__moon { display: none; }
+:root[data-theme="dark"] .theme-btn__sun { display: block; }
+@media (scripting: none) { .theme-btn { display: none; } }
 @container (max-width: 760px) {
+  .site-nav__in { column-gap: var(--s-1); }
+  .lang-menu + .theme-btn { margin-left: 0; }
   .site-nav__links, .site-nav__in :is(.repo, .site-nav__github) { display: none; }
   .site-nav__in .lang-menu { margin-left: auto; }
   .site-nav__menu { display: inline-flex; margin-left: 0; }
