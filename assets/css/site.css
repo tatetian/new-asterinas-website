@@ -9,7 +9,6 @@
 .page-head { display: grid; gap: var(--s-4); justify-items: start; max-width: 760px; }
 .page-head + * { margin-top: clamp(40px, 5vw, 64px); }
 .band--tint .sponsor, .band--tint .roadmap__item { background: var(--paper); }
-.band--tint .person__avatar { background: var(--paper); }
 
 /* ── Landing page ───────────────────────────────────────────── */
 .hero { padding-bottom: clamp(32px, 4vw, 56px); }
@@ -64,13 +63,15 @@
 .highlight .gd { color: #ff9e8a; } .highlight .gi { color: #9be0a8; } .highlight .gh, .highlight .gu { color: var(--on-night-2); font-weight: 600; }
 .highlight .err { color: inherit; background: none; }
 
-/* ── Thank-you page ─────────────────────────────────────────── */
-.thanks-page { padding-block: clamp(48px, 7vw, 96px) clamp(64px, 9vw, 128px); }
-.thanks-page .segmented { max-width: 100%; }
+/* ── Community page ─────────────────────────────────────────── */
+.community-page__intro { padding-block: clamp(48px, 7vw, 96px) clamp(64px, 9vw, 128px); }
+.community-page__intro h2 { margin-bottom: var(--s-6); }
+.community-page__method { padding-bottom: clamp(64px, 9vw, 128px); }
+.band--tint .segmented { background: var(--line); }
 /* Five periods don't fit one row on phones: wrap them rather than hide some off the edge. */
 @media (max-width: 600px) {
-  .thanks-page .segmented { display: flex; flex-wrap: wrap; border-radius: 18px; }
-  .thanks-page .segmented button { flex: 1 1 auto; }
+  .thanks .segmented { display: flex; flex-wrap: wrap; border-radius: 18px; }
+  .thanks .segmented button { flex: 1 1 auto; }
 }
 .ranking__avatar { position: relative; }
 .ranking__avatar img { position: absolute; inset: 0; }
@@ -78,10 +79,10 @@
 .avatars img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .thanks-method { max-width: var(--prose); }
 .thanks-method h2 { margin-bottom: var(--s-4); }
-.thanks-method ul { display: grid; gap: var(--s-2); padding-left: 1.2em; color: var(--ink-2); }
+.thanks-method ul:not(.link-row) { display: grid; gap: var(--s-2); padding-left: 1.2em; color: var(--ink-2); }
 .thanks-method p { color: var(--ink-2); }
 .thanks-method p + p, .thanks-method p + ul, .thanks-method ul + p { margin-top: var(--s-3); }
-.thanks-empty { padding: var(--s-6); border-radius: var(--r-m); background: var(--paper-2); color: var(--ink-2); }
+.thanks-empty { padding: var(--s-6); border-radius: var(--r-m); background: var(--paper); color: var(--ink-2); }
 .ranking-more { justify-self: start; }
 .ranking-more[hidden] { display: none; } /* .btn's display would win over the attribute */
 

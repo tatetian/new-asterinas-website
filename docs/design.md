@@ -54,7 +54,7 @@ width; these are the widths where layouts change:
 | ≤ 1160px | Innovation text stacks above its diagram. |
 | ≤ 960px | The four features go two by two. |
 | ≤ 760px | The navigation collapses into the phone menu (a container query on the bar); the gallery shows one screenshot at a time, without arrows. |
-| ≤ 700px | Roadmap steps and the Thank-you tables stack. |
+| ≤ 700px | Roadmap steps and the contributor tables stack. |
 | ≤ 600px | Innovation tabs split the row in thirds, icon above name; board entries become rows; body type is 16px and the bar 56px tall. |
 
 ## Components worth knowing

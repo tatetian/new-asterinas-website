@@ -2,7 +2,7 @@
 
 The website of [Asterinas](https://github.com/asterinas/asterinas), a
 memory-safe, Linux-compatible OS kernel in Rust. It has a landing page, a
-Thank-you page, a blog and the Asterinas Book, in English (`/`) and Chinese
+Community page, a blog and the Asterinas Book, in English (`/`) and Chinese
 (`/zh/`). The site is built with [Jekyll](https://jekyllrb.com/), the book with
 [mdBook](https://rust-lang.github.io/mdBook/), and both are published with
 GitHub Pages.
@@ -26,7 +26,7 @@ make serve    # preview at http://127.0.0.1:4000/
 | `make book` | Build the Asterinas Book into `_site/book/` with this site's theme. Fetches `asterinas/asterinas` the first time; `ASTERINAS=path` uses your checkout. Needs mdbook 0.5.2 and mdbook-mermaid 0.17.0. |
 | `make site` | Build the site, then the book: what CI publishes. |
 | `make check` | Build the site and check its internal links. |
-| `make thank-you` | Update the Thank-you page's data from Git (set `GITHUB_TOKEN`). |
+| `make thank-you` | Update the contributor data from Git (set `GITHUB_TOKEN`). |
 | `make thank-you-build` | Rebuild that data from the saved state, offline. |
 | `make portrait SRC=… NAME=…` | Turn a generated board portrait into `assets/portraits/NAME.webp`. |
 | `make share-image` | Redraw the link-preview pictures from the tagline. Needs Playwright for Python. |
@@ -36,8 +36,8 @@ make serve    # preview at http://127.0.0.1:4000/
 
 | Path | What it is |
 |---|---|
-| `index.html`, `thank-you.html`, `blog.html`, `zh/` | The pages, in English and Chinese. Their text is in `_data/`. |
-| `_data/` | The copy (`home.yml`, `thanks.yml`, shared strings in `i18n.yml`), sponsors and the board. |
+| `index.html`, `community.html`, `blog.html`, `zh/` | The pages, in English and Chinese. Their text is in `_data/`. |
+| `_data/` | The copy (`home.yml`, `community.yml`, shared strings in `i18n.yml`), sponsors and the board. |
 | `_layouts/`, `_includes/` | Templates, including the innovation figures (`_includes/fig-*.html`). |
 | `_posts/` | Blog posts. |
 | `assets/` | CSS, scripts, fonts, icons, logos, portraits, screenshots, images. |

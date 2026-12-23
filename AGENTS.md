@@ -1,7 +1,7 @@
 # Working on the Asterinas website
 
 This repository is the website of Asterinas, a memory-safe, Linux-compatible
-OS kernel in Rust: a Jekyll site (landing page, Thank-you page, blog) in
+OS kernel in Rust: a Jekyll site (landing page, Community page, blog) in
 English and Chinese, plus the theme for the Asterinas Book (mdBook). Read
 `README.md` for the layout and `docs/` for the reasoning behind it:
 `docs/narrative.md` before changing copy, `docs/design.md` before changing

@@ -1,9 +1,10 @@
 # The Thank-you analyzer
 
-This tool produces the data behind the website's Thank-you page
-(`/thank-you/` and `/zh/thank-you/`). It reads the Git history of the
-Asterinas repositories, works out who contributed how much, credits that work
-to organizations where it can, and writes one JSON file that the page renders.
+This tool produces the data behind the "Thank you" part of the website's
+Community page (`/community/` and `/zh/community/`). It reads the Git history
+of the Asterinas repositories, works out who contributed how much, credits
+that work to organizations where it can, and writes one JSON file that the
+page renders.
 
 It replaces the old [thank-you-dataset](https://github.com/asterinas/thank-you-dataset)
 repository. It counts the same repositories with the same scoring rule, and

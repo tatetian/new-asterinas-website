@@ -1,8 +1,8 @@
 # The narrative
 
 What the website says, in what order, and the rules its copy follows. The
-copy itself lives in `_data/home.yml` (landing page), `_data/thanks.yml`
-(Thank-you page) and `_data/i18n.yml` (navigation, footer, shared strings),
+copy itself lives in `_data/home.yml` (landing page), `_data/community.yml`
+(Community page) and `_data/i18n.yml` (navigation, footer, shared strings),
 each in English (`en`) and Chinese (`zh`).
 
 ## Why a new narrative
@@ -50,9 +50,18 @@ kernel has: the framekernel, kernelets and Graft.
    sandboxing and confidential VMs; later, bare-metal servers, vehicles and
    embodied AI.
 5. **Thank you.** Sponsors in two tiers, *Lead sponsors* and *Sponsors*, and
-   links to the Thank-you page and the contribution guide.
-6. **Board of Governance.** Two co-chairs and three members, with
-   pen-and-ink portraits.
+   links to the parts of the Community page.
+
+The **Community page** (`/community/`) gathers everything about people:
+
+1. **How to contribute.** Issues and discussions, the coding guidelines, the
+   RFC process. (Not the book's "Before You Contribute", which is one line.)
+2. **Thank you.** The top 10 people, then the top 5 organizations; buttons
+   show the rest. The list is short so that it doesn't bury the board.
+3. **Board of governance.** Two co-chairs and three members, with
+   pen-and-ink portraits. It isn't under "Thank you": the project would be
+   thanking its own leaders.
+4. **How we count.**
 
 ## Rules for the copy
 

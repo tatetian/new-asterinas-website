@@ -108,7 +108,7 @@ layout: default
   </div>
 </section>
 
-<section class="band" id="roadmap" aria-labelledby="roadmap-title">
+<section class="band band--tint" id="roadmap" aria-labelledby="roadmap-title">
   <div class="container">
     <div class="section-head">
       <h2 class="t-h1" id="roadmap-title">{{ h.roadmap_title }}</h2>
@@ -139,23 +139,13 @@ layout: default
   </div>
 </section>
 
-<section class="band band--tint" id="thanks" aria-labelledby="thanks-title">
+<section class="band" id="thanks" aria-labelledby="thanks-title">
   <div class="container">
     <div class="section-head">
       <h2 class="t-h1" id="thanks-title">{{ h.thanks_title }}</h2>
       <p class="t-lead">{{ h.thanks_lead }}</p>
     </div>
     {% include sponsors.html %}
-    <ul class="link-row sponsors__more"><li><a href="{{ pre | append: '/thank-you/' | relative_url }}">{{ h.thanks_more }}{% include icon.html name="arrow-right" %}</a></li><li><a href="{{ site.links.contribute | relative_url }}">{{ h.contribute }}{% include icon.html name="arrow-right" %}</a></li></ul>
-  </div>
-</section>
-
-<section class="band" id="board" aria-labelledby="board-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="t-h1" id="board-title">{{ h.board_title }}</h2>
-      <p class="t-lead">{{ h.board_lead }}</p>
-    </div>
-    {% include board.html %}
+    <ul class="link-row sponsors__more"><li><a href="{{ pre | append: '/community/#thanks' | relative_url }}">{{ h.thanks_more }}{% include icon.html name="arrow-right" %}</a></li><li><a href="{{ pre | append: '/community/#board' | relative_url }}">{{ h.board_more }}{% include icon.html name="arrow-right" %}</a></li><li><a href="{{ pre | append: '/community/#contribute' | relative_url }}">{{ h.contribute }}{% include icon.html name="arrow-right" %}</a></li></ul>
   </div>
 </section>

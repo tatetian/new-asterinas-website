@@ -5,11 +5,12 @@
       <div><h4>{{ t.footer.project }}</h4><ul>
         <li><a href="{{ site.links.book | relative_url }}">{{ t.footer.documentation }}</a></li>
         <li><a href="{{ pre | append: '/blog/' | relative_url }}">{{ t.footer.blog }}</a></li>
-        <li><a href="{{ pre | append: '/thank-you/' | relative_url }}">{{ t.footer.thanks }}</a></li>
         <li><a href="{{ site.github.releases }}">{{ t.footer.releases }}</a></li>
       </ul></div>
       <div><h4>{{ t.footer.community }}</h4><ul>
-        <li><a href="{{ site.links.contribute | relative_url }}">{{ t.footer.contribute }}</a></li>
+        <li><a href="{{ pre | append: '/community/#contribute' | relative_url }}">{{ t.footer.contribute }}</a></li>
+        <li><a href="{{ pre | append: '/community/#thanks' | relative_url }}">{{ t.footer.thanks }}</a></li>
+        <li><a href="{{ pre | append: '/community/#board' | relative_url }}">{{ t.footer.board }}</a></li>
         <li><a href="{{ site.github.url }}">{{ t.footer.github }}</a></li>
         <li><a href="{{ '/feed.xml' | relative_url }}">{{ t.footer.rss }}</a></li>
       </ul></div>

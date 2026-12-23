@@ -88,12 +88,9 @@ en:
   tier_sponsors: Sponsors
   sponsor_placeholder: Sponsor
   thanks_more: Everyone who contributes
+  board_more: Board of governance
   contribute: How to contribute
 
-  board_title: Board of governance
-  board_lead: The board guides the project’s direction and makes its major decisions. Maintainers and contributors carry the work forward, in the open.
-  role_chair: Co-chair
-  role_member: Member
 
   fig:
     framekernel:
@@ -240,12 +237,9 @@ zh:
   tier_sponsors: 赞助单位
   sponsor_placeholder: 赞助单位
   thanks_more: 致谢每一位贡献者
+  board_more: 理事会
   contribute: 如何参与贡献
 
-  board_title: 理事会
-  board_lead: "理事会把握项目方向，作出重大决策；维护者与贡献者以开放协作的方式推动项目前进。"
-  role_chair: 联合主席
-  role_member: 理事
 
   fig:
     framekernel:

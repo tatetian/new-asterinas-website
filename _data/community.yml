@@ -1,8 +1,28 @@
-# Thank-you page strings. The page script (assets/js/thanks.js) reads the
-# `js` block; {n}, {phrase}, {date} and {count} are filled in at run time.
+# Community page copy: how to contribute, the thank-you, the board, how we
+# count. The page script (assets/js/thanks.js) reads the `js` block; {n}, {phrase}, {date} and {count} are filled in at run time.
 
 en:
-  title: Thank you
+  title: Community
+  lead: Asterinas is an open-source project, and everyone is welcome to take part.
+  contribute_title: How to contribute
+  contribute:
+    - icon: chat
+      title: Join the conversation
+      text: Ask a question, report a bug or find something to&nbsp;work&nbsp;on.
+      links:
+        - { text: Issues, url: https://github.com/asterinas/asterinas/issues, external: true }
+        - { text: Discussions, url: https://github.com/asterinas/asterinas/discussions, external: true }
+    - icon: docs
+      title: Send a patch
+      text: The coding guidelines set the standard for writing code and for reviewing it.
+      links:
+        - { text: Coding guidelines, url: /book/to-contribute/coding-guidelines/ }
+    - icon: framekernel
+      title: Propose a big change
+      text: Changes to the architecture or the roadmap start as a public request for comments (RFC).
+      links:
+        - { text: RFC process, url: /book/rfcs/ }
+  thanks_title: Thank you
   lead_fallback: Asterinas is built by its contributors. Thank you, all of you.
   period_label: Period
   updated_nightly: Updated nightly
@@ -11,6 +31,10 @@ en:
   orgs_title: Organizations
   orgs_note: Affiliations are inferred from the email addresses in commits, so they may not be accurate.
   people_title: People
+  board_title: Board of governance
+  board_lead: The board guides the project’s direction and makes its major decisions. Maintainers and contributors carry the work forward, in the open.
+  role_chair: Co-chair
+  role_member: Member
   method_title: How we count
   method:
     - Every night, a script reads the Git history of the Asterinas repositories and rebuilds the data on this page.
@@ -40,7 +64,27 @@ en:
     locale: en-US
 
 zh:
-  title: 致谢
+  title: 社区
+  lead: 星绽是一个开源项目，欢迎每一个人参与。
+  contribute_title: 如何参与贡献
+  contribute:
+    - icon: chat
+      title: 参与讨论
+      text: 提出问题、报告缺陷，或者找一件想做的事。
+      links:
+        - { text: 议题, url: https://github.com/asterinas/asterinas/issues, external: true }
+        - { text: 讨论区, url: https://github.com/asterinas/asterinas/discussions, external: true }
+    - icon: docs
+      title: 提交代码
+      text: 编写代码与评审代码，都以编码规范为准。
+      links:
+        - { text: 编码规范, url: /book/to-contribute/coding-guidelines/ }
+    - icon: framekernel
+      title: 提议重大变更
+      text: 架构或路线图的变更，先以 RFC（征求意见稿）的形式公开讨论。
+      links:
+        - { text: RFC 流程, url: /book/rfcs/ }
+  thanks_title: 致谢
   lead_fallback: 星绽由每一位贡献者共同建设。谢谢你们。
   period_label: 时间范围
   updated_nightly: 每晚更新
@@ -49,6 +93,10 @@ zh:
   orgs_title: 单位
   orgs_note: 贡献者所属单位根据提交所用的邮箱地址推断，可能不够准确。
   people_title: 贡献者
+  board_title: 理事会
+  board_lead: "理事会把握项目方向，作出重大决策；维护者与贡献者以开放协作推进项目。"
+  role_chair: 联合主席
+  role_member: 理事
   method_title: 计分方式
   method:
     - 每天夜里，一个脚本读取星绽各代码仓库的 Git 历史，重新生成本页数据。

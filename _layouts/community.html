@@ -1,32 +1,64 @@
 ---
 layout: default
-nav: thanks
+nav: community
 ---
 {%- include lang.html -%}
-{%- assign k = site.data.thanks[page.lang] -%}
-<section class="thanks-page">
+{%- assign k = site.data.community[page.lang] -%}
+<section class="community-page__intro" aria-labelledby="page-title">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="t-h1" id="page-title">{{ k.title }}</h1>
+      <p class="t-lead">{{ k.lead }}</p>
+    </header>
+    <section id="contribute" aria-labelledby="contribute-title">
+      <h2 class="t-h2" id="contribute-title">{{ k.contribute_title }}</h2>
+      <div class="features features--3">
+        {%- for f in k.contribute %}
+        <article class="feature"><span class="feature__icon">{% include icon.html name=f.icon %}</span><h3 class="t-h4">{{ f.title }}</h3><p>{{ f.text }}</p>{% include links.html links=f.links %}</article>
+        {%- endfor %}
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="band band--tint" id="thanks" aria-labelledby="thanks-title">
   <div class="container">
     <div class="thanks" data-src="{{ '/assets/data/thank-you.json' | relative_url }}">
       <header class="thanks-head">
-        <h1 class="t-h1">{{ k.title }}</h1>
+        <h2 class="t-h2" id="thanks-title">{{ k.thanks_title }}</h2>
         <p class="t-lead" id="contrib-sum">{{ k.lead_fallback }}</p>
         <div class="segmented" role="tablist" aria-label="{{ k.period_label }}" id="periods"></div>
         <p class="data-note"><span id="data-date">{{ k.updated_nightly }}</span><span>{{ k.score_rule }}</span><a href="#method">{{ k.how }}</a></p>
       </header>
       <section class="thanks__part" aria-labelledby="people-title">
-        <div class="thanks__part-head"><h2 class="t-h3" id="people-title">{{ k.people_title }}</h2><span id="org-filter"></span></div>
+        <div class="thanks__part-head"><h3 class="t-h3" id="people-title">{{ k.people_title }}</h3><span id="org-filter"></span></div>
         <ol class="ranking" id="ranking"></ol>
         <button class="btn btn--secondary btn--sm ranking-more" type="button" id="ranking-more" hidden></button>
       </section>
       <section class="thanks__part" aria-labelledby="orgs-title">
-        <div class="thanks__part-head"><h2 class="t-h3" id="orgs-title">{{ k.orgs_title }}</h2><p>{{ k.orgs_note }}</p></div>
+        <div class="thanks__part-head"><h3 class="t-h3" id="orgs-title">{{ k.orgs_title }}</h3><p>{{ k.orgs_note }}</p></div>
         <ol class="orgs" id="orgs"></ol>
         <button class="btn btn--secondary btn--sm ranking-more" type="button" id="orgs-more" hidden>{{ k.js.show_all_orgs }}</button>
       </section>
       <noscript><p class="thanks-empty"><a href="{{ '/assets/data/thank-you.json' | relative_url }}">thank-you.json</a></p></noscript>
     </div>
 
-    <section class="thanks-method band" id="method" aria-labelledby="method-title">
+  </div>
+</section>
+
+<section class="band" id="board" aria-labelledby="board-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="t-h2" id="board-title">{{ k.board_title }}</h2>
+      <p class="t-lead">{{ k.board_lead }}</p>
+    </div>
+    {% include board.html %}
+  </div>
+</section>
+
+<section class="community-page__method" aria-labelledby="method-title">
+  <div class="container">
+    <div class="thanks-method" id="method">
       <h2 class="t-h2" id="method-title">{{ k.method_title }}</h2>
       <ul>
         {%- for m in k.method %}
@@ -36,7 +68,7 @@ nav: thanks
       <p>{{ k.method_repos }} <span id="repo-list"></span></p>
       <p>{{ k.method_more }}</p>
       <ul class="link-row"><li><a href="{{ site.links.source }}/tree/main/tools/thank-you">{{ k.method_link }}{% include icon.html name="arrow-up-right" %}</a></li></ul>
-    </section>
+    </div>
   </div>
 </section>
 <script type="application/json" id="thanks-i18n">{{ k.js | jsonify }}</script>

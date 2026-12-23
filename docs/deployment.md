@@ -60,6 +60,6 @@ then re-run the workflow.
 
 ## Old URLs
 
-Blog posts keep their old URLs (`/YYYY/MM/DD/slug.html`). Two other old
-pages forward to their new ones (`redirects/`): `/blog.html` and
-`/contributors.html`.
+Blog posts keep their old URLs (`/YYYY/MM/DD/slug.html`). Other old
+pages forward to their new ones (`redirects/`): `/blog.html`, and
+`/contributors.html` and `/thank-you/`, both now part of `/community/`.

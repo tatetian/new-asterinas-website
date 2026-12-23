@@ -15,7 +15,7 @@ en:
     home: Home
     docs: Docs
     blog: Blog
-    thanks: Thank you
+    community: Community
     main: Main
     open: Open menu
     close: Close menu
@@ -29,9 +29,10 @@ en:
     innovation: Innovation
     documentation: Documentation
     blog: Blog
-    thanks: Thank you
     releases: Releases
-    contribute: Contribute
+    contribute: How to contribute
+    thanks: Thank you
+    board: Board of governance
     github: GitHub
     rss: RSS feed
     framekernel: Framekernel
@@ -65,7 +66,7 @@ zh:
     home: 首页
     docs: 文档
     blog: 博客
-    thanks: 致谢
+    community: 社区
     main: 主导航
     open: 打开菜单
     close: 关闭菜单
@@ -79,9 +80,10 @@ zh:
     innovation: 创新
     documentation: 文档
     blog: 博客
-    thanks: 致谢
     releases: 版本发布
-    contribute: 参与贡献
+    contribute: 如何参与贡献
+    thanks: 致谢
+    board: 理事会
     github: GitHub
     rss: RSS 订阅
     framekernel: 框内核

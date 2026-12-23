@@ -13,7 +13,7 @@ and published. Start with the one you need:
 Tools have their own READMEs, next to their code:
 
 - [`tools/thank-you/`](../tools/thank-you/README.md): the contribution
-  analyzer behind the Thank-you page.
+  analyzer behind the Community page's thank-you.
 - [`tools/portraits/`](../tools/portraits/README.md): the prompt and the
   export step for board portraits.
 - [`book-theme/`](../book-theme/README.md): the Asterinas Book's theme.
@@ -22,7 +22,7 @@ Tools have their own READMEs, next to their code:
 
 Decisions still to make:
 
-- **Thank-you page:** the list of organizations and email domains that
+- **Community page:** the list of organizations and email domains that
   credit contributors to them (`tools/thank-you/config.toml`).
 - **Home:** whether this repository replaces `asterinas/asterinas.github.io`
   ([deployment.md](deployment.md#where-it-is-published)).

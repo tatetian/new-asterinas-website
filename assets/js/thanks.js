@@ -1,5 +1,5 @@
-/* Thank-you page: renders assets/data/thank-you.json, which the nightly
-   analyzer (tools/thank-you) rebuilds. Strings come from _data/thanks.yml. */
+/* Community page, "Thank you": renders assets/data/thank-you.json, which the nightly
+   analyzer (tools/thank-you) rebuilds. Strings come from _data/community.yml. */
 {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -10,7 +10,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
   const num = n => n.toLocaleString('en-US');
-  const PAGE = 40; // people shown before "Show all"
+  const PAGE = 10; // people shown before "Show all"
   const TOP_ORGS = 5; // organizations shown before "Show all organizations"
 
   const per = $('#periods'), orgsEl = $('#orgs'), rk = $('#ranking'), sum = $('#contrib-sum');
@@ -87,6 +87,9 @@
     more.textContent = fill(T.show_all, { count: num(shown.length) });
   }
 
+  let moved = false;
+  ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+
   fetch(root.dataset.src, { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(data => {
@@ -99,6 +102,9 @@
       $('#data-date').textContent = fill(T.updated, { date });
       $('#repo-list').innerHTML = D.repos.map(r => `<a href="https://github.com/${esc(r)}">${esc(r)}</a>`).join(ZH ? '、' : ', ');
       render();
+      // The lists just pushed everything below them down. If the reader came for
+      // one of those sections (#board, #method) and hasn't moved, take them back.
+      if (!moved && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' });
     })
     .catch(() => {
       rk.insertAdjacentHTML('beforebegin', `<p class="thanks-empty">${esc(T.error)}</p>`);
