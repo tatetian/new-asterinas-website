@@ -15,3 +15,15 @@
   a.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>' + (zh ? '官网' : 'Website') + '</span>';
   bar.insertBefore(a, bar.firstChild);
 })();
+
+// Fills in blank entries in the sidebar's "on this page" list. mdBook wraps
+// each heading in a link and copies that link's text to the sidebar. When the
+// heading is itself a link ("#### [Part 1](distro/)"), the browser can't nest
+// the two and leaves mdBook's one empty, so the entry shows as a blank gap.
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.header-in-summary').forEach(function (a) {
+    if (a.textContent.trim()) return;
+    var heading = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (heading) a.textContent = heading.textContent.trim();
+  });
+});
