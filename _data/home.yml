@@ -42,7 +42,7 @@ en:
     cite: Alan J. Perlis, “Epigrams on Programming”, ACM SIGPLAN Notices, 1982
     url: https://doi.org/10.1145/947955.1083808
   innovation_title: <mark>Rethinking</mark> the OS kernel in Rust
-  innovation_lead: Rust doesn’t only make kernel code safer. It changes how a kernel can be built. Asterinas has turned that philosophy into <mark>three key innovations</mark>.
+  innovation_lead: Rust doesn’t only make kernel code safer. It changes how a kernel can be built. Asterinas has turned that philosophy into the following <mark>three key innovations</mark>.
   innovations_label: Key innovations
   tech:
     framekernel:
@@ -192,7 +192,7 @@ zh:
     cite: 艾伦·佩利（Alan J. Perlis），《编程警句》（Epigrams on Programming），ACM SIGPLAN Notices，1982 年。原文：“A language that doesn’t affect the way you think about programming is not worth knowing.”
     url: https://doi.org/10.1145/947955.1083808
   innovation_title: 用 Rust <wbr><mark>重新思考</mark><wbr>操作系统内核
-  innovation_lead: Rust 不只让内核代码更安全，也改变了构建内核的方式。星绽把这一理念化为<mark>三项关键创新</mark>。
+  innovation_lead: Rust 不只让内核代码更安全，也改变了构建内核的方式。星绽把这一理念化为以下<mark>三项关键创新</mark>。
   innovations_label: 关键创新
   tech:
     framekernel:
