@@ -50,6 +50,10 @@ The pages work without it; each script only adds to them.
 ## Common changes
 
 - **Landing-page text:** edit `_data/home.yml`, in both halves.
+- **The tagline or the hero's paragraph:** also update `title:`,
+  `description:` and `image:` in `index.html` and `zh/index.html` (the browser
+  tab, search results and link previews). If the tagline changed, run
+  `make share-image` to redraw the preview pictures.
 - **A blog post:** add `_posts/YYYY-MM-DD-slug.md` with `title:` and
   `author:` front matter (and `summary:` for the blog list, if the first
   paragraph doesn't serve). The URL is `/YYYY/MM/DD/slug.html`, as on the old

@@ -20,14 +20,15 @@
   --line-2:     light-dark(#c9ccd6, #393d4d); /* control borders, figure outlines */
 
   /* ── Aster blue: the brand field ──────────────────────────── */
-  --aster:       #1937ff;                      /* logo blue; fields, primary actions */
+  --aster:       #1937ff;                      /* logo blue; primary actions, marks */
+  --aster-field: light-dark(#1b2ca8, #16238c); /* large blue fields (the hero): --aster glares at that size */
   --aster-hover: light-dark(#0f26d6, #3a55ff);
   --aster-tint:  light-dark(#eef1ff, #12163a); /* safe-Rust fill in figures, soft bands */
   --aster-soft:  light-dark(#dde3ff, #1b2263); /* secondary blue fill, spokes */
   --aster-light: #8c9cff;                      /* blue on dark grounds */
   --aster-line:  light-dark(#1937ff, #5a72ff); /* blue strokes and bars: ≥3:1 on paper and paper-2 */
-  --on-aster:    #ffffff;                      /* text on --aster (6.9:1) */
-  --on-aster-2:  #c9d1ff;                      /* secondary text on --aster (4.6:1) */
+  --on-aster:    #ffffff;                      /* text on --aster (6.9:1) and --aster-field (10.6:1) */
+  --on-aster-2:  #c9d1ff;                      /* secondary text on --aster (4.6:1) and --aster-field (7.1:1) */
   --link:        light-dark(#1937ff, #8c9cff);
 
   /* ── Ember: unsafe code, and nothing else ─────────────────── */

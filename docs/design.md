@@ -19,10 +19,12 @@ the site is right.
 
 ## Color
 
-- **Aster blue `#1937FF`**, the logo's blue, is the brand. It fills large
-  fields (the hero band, primary buttons) and marks key words (`<mark>` in
-  headings and leads). `--aster-line` is the stroke version, lightened to
-  `#5A72FF` in dark mode so it keeps 3:1 contrast.
+- **Aster blue `#1937FF`**, the logo's blue, is the brand. It fills
+  primary buttons and marks key words (`<mark>` in headings and leads).
+  Large fields (the hero band) use the darker `--aster-field`, `#1B2CA8`
+  (`#16238C` in dark mode): the logo's blue glares when it fills a screen.
+  `--aster-line` is the stroke version, lightened to `#5A72FF` in dark mode so
+  it keeps 3:1 contrast.
 - **Ember `#FF6A1A`** means unsafe code, and nothing else. In the figures,
   OSTD and other places where unsafe Rust may appear are ember; safe Rust is
   blue.
@@ -51,7 +53,7 @@ width; these are the widths where layouts change:
 | ≥ 1161px | Innovation panels: text left, diagram right, both starting at the tab row's edge; the text column fills down to the diagram's bottom. |
 | ≤ 1160px | Innovation text stacks above its diagram. |
 | ≤ 960px | The four features go two by two. |
-| ≤ 760px | The navigation collapses into the phone menu (a container query on the bar); gallery arrows move to the screenshot's edges. |
+| ≤ 760px | The navigation collapses into the phone menu (a container query on the bar); the gallery shows one screenshot at a time, without arrows. |
 | ≤ 700px | Roadmap steps and the Thank-you tables stack. |
 | ≤ 600px | Innovation tabs split the row in thirds, icon above name; board entries become rows; body type is 16px and the bar 56px tall. |
 
@@ -62,7 +64,8 @@ width; these are the widths where layouts change:
   `#graft` links that select a tab. Without JavaScript every panel shows.
 - **Screenshot gallery** (`.gallery`, `assets/js/gallery.js`). A wheel of
   Asterinas NixOS screenshots; the neighbors carry round arrows as a hint
-  that they're clickable. No captions: the pictures speak for themselves.
+  that they're clickable. One caption above says what the gallery shows;
+  single screenshots have none, as they speak for themselves.
 - **Language menu** (`.lang-menu`). A globe button that names no language
   (so it favors none); it opens a list of every language, each in its own
   name, the current one checked. A native `<details>`, so it works without

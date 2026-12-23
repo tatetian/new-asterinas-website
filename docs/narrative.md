@@ -15,13 +15,20 @@ kernel has: the framekernel, kernelets and Graft.
 
 ## The landing page, top to bottom
 
-1. **Hero.** "Toward a production-grade, Linux-compatible OS kernel in Rust".
-   The lead makes the case: a memory-safe kernel that runs Linux programs
-   unmodified, aiming to be a drop-in replacement for Linux where security
-   matters most (agent sandboxing, confidential computing). How it gets
-   there (the framekernel) is left to the innovations. Two actions: *View the
-   code* and *Read the docs*. A gallery of Asterinas NixOS screenshots shows
-   it running real software.
+1. **Hero.** "A trustworthy OS kernel for the AI era". The tagline says what
+   Asterinas is and why it matters now, not how finished it is: words like
+   "toward" or "developing" tell readers it isn't ready, and would have to
+   change once it is. "Trustworthy" doesn't claim production readiness.
+   The lead makes the case: a memory-safe Rust kernel that runs Linux
+   programs unmodified, for systems where security matters most: agent
+   sandboxing and confidential computing first, then embodied AI, in the
+   roadmap's order. It must mention Rust, because the tagline doesn't. How it
+   gets there (the framekernel) is left to the innovations. Two actions:
+   *View the code* and *Read the docs*. A gallery of Asterinas NixOS
+   screenshots shows it running real software. Its caption sits above the
+   pictures, so the first screen says what they are, and the terminal comes
+   first: it says "asterinas", while the Firefox one shows the Rust project's
+   page and its "Get started" button.
 2. **Why Asterinas.** Four features: safety, performance, generality,
    compatibility.
 3. **Rethinking the OS kernel in Rust.** The lead opens with Alan Perlis's
@@ -33,7 +40,8 @@ kernel has: the framekernel, kernelets and Graft.
      microkernel. All unsafe Rust is confined to OSTD, a small framework;
      the rest of the kernel is safe Rust.
    - **Kernelets**: the Asterinas kernel embedded safely inside Linux, one
-     per workload: the speed of a container, the security of a microVM.
+     per workload: microVM-grade isolation, without the VM tax. (Not "the
+     speed of X, the security of Y": that is the framekernel's line.)
    - **Graft**: Linux's vast driver ecosystem, reused safely and efficiently,
      by running a sandboxed Linux beside Asterinas.
 4. **Roadmap.** 2027's priority is production readiness on x86-64, for agent

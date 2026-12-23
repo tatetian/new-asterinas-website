@@ -17,6 +17,10 @@ layout: default
     </div>
     {%- assign g = h.shots %}
     <div class="gallery" data-gallery aria-roledescription="carousel" aria-label="{{ g.title }}: {{ g.label }}">
+      <div class="gallery__caption">
+        <p class="gallery__title"><strong>{{ g.title }}</strong><span class="badge">{{ g.badge }}</span></p>
+        <p class="gallery__desc">{{ g.desc }}</p>
+      </div>
       <div class="gallery__stage">
         {%- for s in g.items %}
         <figure class="gallery__slide" data-pos="{% if forloop.first %}0{% elsif forloop.index == 2 %}1{% elsif forloop.last %}-1{% else %}x{% endif %}" id="shot-{{ forloop.index0 }}" role="group" aria-roledescription="slide" aria-label="{{ s.label }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
@@ -27,10 +31,6 @@ layout: default
         <button type="button" class="gallery__arrow" data-step="1" aria-label="{{ g.next }}">{% include icon.html name="arrow-right" %}</button>
       </div>
       <div class="gallery__bar">
-        <div class="gallery__caption">
-          <p class="gallery__title"><strong>{{ g.title }}</strong><span class="badge">{{ g.badge }}</span></p>
-          <p class="gallery__desc">{{ g.desc }}</p>
-        </div>
         <div class="gallery__nav">
           <div class="gallery__thumbs" role="tablist" aria-label="{{ g.label }}">
             {%- for s in g.items %}

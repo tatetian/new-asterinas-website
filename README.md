@@ -29,6 +29,7 @@ make serve    # preview at http://127.0.0.1:4000/
 | `make thank-you` | Update the Thank-you page's data from Git (set `GITHUB_TOKEN`). |
 | `make thank-you-build` | Rebuild that data from the saved state, offline. |
 | `make portrait SRC=… NAME=…` | Turn a generated board portrait into `assets/portraits/NAME.webp`. |
+| `make share-image` | Redraw the link-preview pictures from the tagline. Needs Playwright for Python. |
 | `make clean` | Remove what the other tasks built or fetched. |
 
 ## What's where

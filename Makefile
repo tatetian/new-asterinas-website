@@ -12,7 +12,7 @@ SITE      := _site
 JEKYLL    := bundle exec jekyll
 
 .DEFAULT_GOAL := help
-.PHONY: help setup serve serve-guide build book site check thank-you thank-you-build portrait clean
+.PHONY: help setup serve serve-guide build book site check thank-you thank-you-build portrait share-image clean
 
 help: ## List the tasks
 	@echo "Usage: make TASK [VARIABLE=value ...]"
@@ -58,6 +58,9 @@ thank-you-build: ## Rebuild the Thank-you data from the saved state, offline
 portrait: ## Export a generated portrait: make portrait SRC=drawing.png NAME=jane-doe
 	@test -n "$(SRC)" -a -n "$(NAME)" || { echo "usage: make portrait SRC=drawing.png NAME=jane-doe"; exit 2; }
 	python3 tools/portraits/export.py "$(SRC)" assets/portraits/$(NAME).webp
+
+share-image: ## Redraw the link-preview pictures from the tagline (needs Playwright)
+	python3 tools/share-image/share_image.py
 
 clean: ## Remove the built site, caches and the fetched asterinas checkout
 	rm -rf $(SITE) .jekyll-cache .jekyll-metadata .asterinas

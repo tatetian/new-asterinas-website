@@ -4,20 +4,20 @@
 # their neighbors (see the style guide, "Chinese pages").
 
 en:
-  title: "Toward a production&#8209;grade, Linux&#8209;compatible OS kernel in Rust"
-  lead: Asterinas is a memory-safe kernel that runs Linux programs unmodified. It aims to be a drop-in replacement for Linux where security matters most, such as agent sandboxing and confidential computing.
+  title: "A trustworthy OS&nbsp;kernel for the AI&nbsp;era"
+  lead: "Asterinas is a memory-safe Rust kernel that runs Linux programs unmodified. It targets systems where security matters most: agent sandboxing and confidential computing first, then embodied AI."
   cta_code: View the code
   cta_docs: Read the docs
   shots:
     title: Asterinas NixOS
     badge: Experimental
-    desc: Our experimental distribution, based on NixOS, running on the Asterinas kernel. Real screenshots.
+    desc: A NixOS-based distribution running on the Asterinas kernel.
     label: Screenshots
     prev: Previous screenshot
     next: Next screenshot
     items:
-      - { img: nixos-firefox, label: Firefox, alt: "Asterinas NixOS: Firefox showing rust-lang.org" }
       - { img: nixos-terminal, label: Terminal, alt: "Asterinas NixOS: a terminal showing uname output and the Asterinas kernel image" }
+      - { img: nixos-firefox, label: Firefox, alt: "Asterinas NixOS: Firefox showing rust-lang.org" }
       - { img: nixos-supertuxkart, label: SuperTuxKart, alt: "Asterinas NixOS: the 3D game SuperTuxKart" }
       - { img: nixos-app-finder, label: App finder, alt: "Asterinas NixOS: the Xfce application finder" }
 
@@ -53,8 +53,8 @@ en:
         - { text: "Paper (USENIX ATC ’25)", url: "https://www.usenix.org/conference/atc25/presentation/peng-yuke", external: true }
     kernelets:
       name: Kernelets
-      tagline: ["The speed of a container,", "the security of a microVM."]
-      text: A kernelet embeds an Asterinas kernel inside the Linux kernel, safely and without the cost of hardware isolation. Many kernelets run side by side without interfering with one another or with the host, each serving a workload too risky for the host to run itself. That makes kernelets a perfect fit for agent sandboxing.
+      tagline: ["MicroVM&#8209;grade isolation,", "without the VM tax."]
+      text: A microVM protects the host by giving each workload its own kernel, at the price of hardware virtualization. A kernelet also gives each workload its own kernel, but no virtual machine is involved. It is an Asterinas kernel, embedded safely inside the Linux kernel. Many kernelets run side by side without interfering with one another or with the host, which makes them a perfect fit for agent sandboxing.
       soon: Kernelets will launch soon.
     graft:
       name: Graft
@@ -155,20 +155,20 @@ en:
         - { sw: fast, t: Fast I/O paths }
 
 zh:
-  title: "迈向<wbr>生产级、<wbr>兼容&nbsp;Linux&nbsp;的 Rust 操作系统<wbr>内核"
-  lead: 星绽是一个内存安全的操作系统内核，无需修改即可运行 Linux 程序。它的目标是在安全要求最高的场景中直接替代 Linux，例如智能体沙箱和机密计算。
+  title: "面向&nbsp;AI&nbsp;时代的<wbr>可信操作系统<wbr>内核"
+  lead: 星绽是用 Rust 编写的、内存安全的操作系统内核，无需修改即可运行 Linux 程序。它聚焦安全要求最高的场景，从智能体沙箱和机密计算起步，再到具身智能。
   cta_code: 查看代码
   cta_docs: 阅读文档
   shots:
     title: Asterinas NixOS
     badge: 实验性
-    desc: 我们基于 NixOS 打造的实验性发行版，运行在星绽内核之上。以下均为真实截图。
+    desc: 基于 NixOS 的发行版，运行在星绽内核之上。
     label: 截图
     prev: 上一张截图
     next: 下一张截图
     items:
-      - { img: nixos-firefox, label: Firefox, alt: "Asterinas NixOS：Firefox 打开 rust-lang.org" }
       - { img: nixos-terminal, label: 终端, alt: "Asterinas NixOS：终端显示 uname 输出和星绽内核镜像" }
+      - { img: nixos-firefox, label: Firefox, alt: "Asterinas NixOS：Firefox 打开 rust-lang.org" }
       - { img: nixos-supertuxkart, label: SuperTuxKart, alt: "Asterinas NixOS：3D 游戏 SuperTuxKart" }
       - { img: nixos-app-finder, label: 应用查找器, alt: "Asterinas NixOS：Xfce 应用查找器" }
 
@@ -204,8 +204,8 @@ zh:
         - { text: "论文（USENIX ATC ’25）", url: "https://www.usenix.org/conference/atc25/presentation/peng-yuke", external: true }
     kernelets:
       name: Kernelet
-      tagline: ["容器的速度，", "微虚拟机的安全。"]
-      text: Kernelet 将星绽内核安全地嵌入 Linux 内核，无需承担硬件隔离的开销。多个 Kernelet 可以同时运行，彼此之间、与宿主 Linux 之间互不干扰，各自承载对宿主而言风险过高的工作负载。这让 Kernelet 成为智能体沙箱的绝佳选择。
+      tagline: ["微虚拟机级的<wbr>隔离，", "没有虚拟机的<wbr>负担。"]
+      text: 微虚拟机让每个工作负载独享内核，以此保护宿主，代价是硬件虚拟化的开销。Kernelet 也能做到，却不需要虚拟机：它是安全嵌入 Linux 内核的星绽内核。多个 Kernelet 同时运行，彼此之间、与宿主之间互不干扰，是智能体沙箱的绝佳选择。
       soon: Kernelet 即将发布。
     graft:
       name: Graft

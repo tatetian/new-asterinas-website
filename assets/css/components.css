@@ -44,7 +44,7 @@ code, kbd, pre { font-family: var(--font-mono); font-size: .88em; font-variant-l
 .container { width: 100%; max-width: calc(var(--content) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .band { padding-block: clamp(64px, 9vw, 128px); }
 .band--tint  { background: var(--paper-2); }
-.band--aster { background: var(--aster); color: var(--on-aster); --link: var(--on-aster); --focus: var(--on-aster); }
+.band--aster { background: var(--aster-field); color: var(--on-aster); --link: var(--on-aster); --focus: var(--on-aster); }
 .band--aster .t-lead, .band--aster .t-caption { color: var(--on-aster-2); }
 .band--night { background: var(--night); color: var(--on-night); --link: var(--aster-light); }
 .section-head { display: grid; gap: var(--s-4); max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
@@ -68,8 +68,9 @@ code, kbd, pre { font-family: var(--font-mono); font-size: .88em; font-variant-l
 .btn--quiet .i { transition: transform var(--dur-1) var(--ease); }
 .btn--quiet:hover .i { transform: translateX(3px); }
 .btn--sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
-/* On the blue field the primary inverts and the outline lightens. */
-.band--aster .btn--primary { background: var(--on-aster); color: var(--aster); }
+/* On the blue field the primary inverts and the outline lightens. The primary
+   is white in both themes, so its tints stay light too. */
+.band--aster .btn--primary { color-scheme: light; background: var(--on-aster); color: var(--aster); }
 .band--aster .btn--primary:hover { background: var(--aster-tint); }
 .band--aster .btn--secondary { color: var(--on-aster); border-color: var(--on-aster-2); }
 .band--aster .btn--secondary:hover { border-color: var(--on-aster); background: rgb(255 255 255 / .08); }
@@ -153,7 +154,7 @@ code, kbd, pre { font-family: var(--font-mono); font-size: .88em; font-variant-l
 .lang-menu__list a[aria-current] { color: var(--ink); font-weight: 600; }
 .lang-menu__list .i { width: 16px; height: 16px; color: var(--link); }
 @container (max-width: 760px) {
-  .site-nav__links, .site-nav__in .repo { display: none; }
+  .site-nav__links, .site-nav__in :is(.repo, .site-nav__github) { display: none; }
   .site-nav__in .lang-menu { margin-left: auto; }
   .site-nav__menu { display: inline-flex; margin-left: 0; }
   .site-nav.is-open .site-nav__sheet {
@@ -173,8 +174,9 @@ code, kbd, pre { font-family: var(--font-mono); font-size: .88em; font-variant-l
 /* ── Screenshot gallery (hero) ──────────────────────────────── */
 /* One screenshot in front, its neighbors half-hidden beside it. Each slide's
    data-pos is 0 (front), 1 (next, right), -1 (previous, left) or x (hidden).
-   The caption bar sits right under the front screenshot. An arrow on each
-   neighbor hints that it can be clicked. */
+   The caption sits on top of the front screenshot, so the first screen says
+   what is shown; the thumbnails sit under it. An arrow on each neighbor hints
+   that it can be clicked. */
 .gallery { margin-top: clamp(40px, 5vw, 72px); }
 .gallery__stage { position: relative; aspect-ratio: 16 / 6.9; user-select: none; touch-action: pan-y; }
 .gallery__slide {
@@ -189,9 +191,12 @@ code, kbd, pre { font-family: var(--font-mono); font-size: .88em; font-variant-l
 .gallery__slide:is([data-pos="1"], [data-pos="-1"]) img { filter: brightness(.86) saturate(.9); }
 .gallery__slide:is([data-pos="1"], [data-pos="-1"]):hover img { filter: none; }
 .gallery__bar {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-5) var(--s-6); align-items: end;
-  margin: var(--s-5) 17% 0; padding-top: var(--s-4); border-top: 1px solid rgb(255 255 255 / .24);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-5) var(--s-6);
+  margin-top: var(--s-5);
 }
+@media (scripting: none) { .gallery__bar { display: none; } } /* the thumbnails need gallery.js */
+.gallery > .gallery__caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-1) var(--s-5); margin: 0 17% var(--s-4); }
+.gallery > .gallery__caption .gallery__desc { margin-top: 0; max-width: none; }
 .gallery__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); font-size: var(--fs-h4); }
 .gallery__title strong { font-weight: 600; }
 .gallery__desc { margin-top: var(--s-1); max-width: 46ch; color: var(--on-aster-2); font-size: var(--fs-small); line-height: 1.5; }
@@ -222,17 +227,15 @@ code, kbd, pre { font-family: var(--font-mono); font-size: .88em; font-variant-l
 .gallery__arrow .i { width: 22px; height: 22px; }
 .gallery__arrow[data-step="-1"] .i { transform: rotate(180deg); }
 .gallery:not(.is-ready) .gallery__arrow { display: none; }
-@media (max-width: 1100px) { .gallery__bar { margin-inline: 0; } }
 @media (max-width: 760px) {
   .gallery__stage { aspect-ratio: 1280 / 800; }
   .gallery__slide { left: 0; width: 100%; }
   .gallery__slide:is([data-pos="1"], [data-pos="-1"], [data-pos="x"]) { transform: scale(.94); opacity: 0; pointer-events: none; }
-  .gallery__bar { grid-template-columns: minmax(0, 1fr); }
-  /* One screenshot at a time: the arrows sit on its edges. */
-  .gallery__arrow { top: 50%; width: 40px; height: 40px; margin-top: -20px; }
-  .gallery__arrow[data-step="-1"] { left: 8px; }
-  .gallery__arrow[data-step="1"] { right: 8px; }
-  .gallery__arrow .i { width: 18px; height: 18px; }
+  .gallery > .gallery__caption { margin-inline: 0; }
+  /* One screenshot at a time, with no neighbor to put an arrow on: it would
+     cover the picture. Swipe, or use the thumbnails. */
+  .gallery__arrow { display: none; }
+  .gallery__nav { width: 100%; }
   .gallery__thumbs { width: 100%; justify-content: space-between; }
   .gallery__thumb img { width: 72px; }
 }
