@@ -40,9 +40,22 @@ nav: community
         <ol class="orgs" id="orgs"></ol>
         <button class="btn btn--secondary btn--sm ranking-more" type="button" id="orgs-more" hidden>{{ k.js.show_all_orgs }}</button>
       </section>
+      {%- comment %} Folded: a detail few readers need. The links to #method open it (thanks.js). {%- endcomment %}
+      <details class="thanks-method">
+        <summary><h3 class="t-h3">{{ k.method_title }}</h3>{% include icon.html name="chevron-down" %}</summary>
+        <div class="thanks-method__body" id="method">
+          <ul>
+            {%- for m in k.method %}
+            <li>{{ m }}</li>
+            {%- endfor %}
+          </ul>
+          <p>{{ k.method_repos }} <span id="repo-list"></span></p>
+          <p>{{ k.method_more }}</p>
+          <ul class="link-row"><li><a href="{{ site.links.source }}/tree/main/tools/thank-you">{{ k.method_link }}{% include icon.html name="arrow-up-right" %}</a></li></ul>
+        </div>
+      </details>
       <noscript><p class="thanks-empty"><a href="{{ '/assets/data/thank-you.json' | relative_url }}">thank-you.json</a></p></noscript>
     </div>
-
   </div>
 </section>
 
@@ -53,22 +66,6 @@ nav: community
       <p class="t-lead">{{ k.board_lead }}</p>
     </div>
     {% include board.html %}
-  </div>
-</section>
-
-<section class="community-page__method" aria-labelledby="method-title">
-  <div class="container">
-    <div class="thanks-method" id="method">
-      <h2 class="t-h2" id="method-title">{{ k.method_title }}</h2>
-      <ul>
-        {%- for m in k.method %}
-        <li>{{ m }}</li>
-        {%- endfor %}
-      </ul>
-      <p>{{ k.method_repos }} <span id="repo-list"></span></p>
-      <p>{{ k.method_more }}</p>
-      <ul class="link-row"><li><a href="{{ site.links.source }}/tree/main/tools/thank-you">{{ k.method_link }}{% include icon.html name="arrow-up-right" %}</a></li></ul>
-    </div>
   </div>
 </section>
 <script type="application/json" id="thanks-i18n">{{ k.js | jsonify }}</script>

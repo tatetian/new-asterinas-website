@@ -66,7 +66,6 @@
 /* ── Community page ─────────────────────────────────────────── */
 .community-page__intro { padding-block: clamp(48px, 7vw, 96px) clamp(64px, 9vw, 128px); }
 .community-page__intro h2 { margin-bottom: var(--s-6); }
-.community-page__method { padding-bottom: clamp(64px, 9vw, 128px); }
 .band--tint .segmented { background: var(--line); }
 /* Five periods don't fit one row on phones: wrap them rather than hide some off the edge. */
 @media (max-width: 600px) {
@@ -77,11 +76,16 @@
 .ranking__avatar img { position: absolute; inset: 0; }
 .avatars > span { position: relative; }
 .avatars img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.thanks-method { max-width: var(--prose); }
-.thanks-method h2 { margin-bottom: var(--s-4); }
-.thanks-method ul:not(.link-row) { display: grid; gap: var(--s-2); padding-left: 1.2em; color: var(--ink-2); }
-.thanks-method p { color: var(--ink-2); }
-.thanks-method p + p, .thanks-method p + ul, .thanks-method ul + p { margin-top: var(--s-3); }
+/* "How we count", folded: a row with a chevron that turns when it opens. */
+.thanks-method { border-block: 1px solid var(--line); }
+.thanks-method summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 64px; cursor: pointer; list-style: none; }
+.thanks-method summary::-webkit-details-marker { display: none; }
+.thanks-method summary:hover { color: var(--link); }
+.thanks-method summary .i { flex: none; width: 22px; height: 22px; color: var(--ink-3); transition: transform var(--dur-1) var(--ease); }
+.thanks-method[open] summary .i { transform: rotate(180deg); }
+.thanks-method__body { max-width: var(--prose); padding-block: var(--s-2) var(--s-6); color: var(--ink-2); scroll-margin-top: 72px; } /* a link lands with the row in view */
+.thanks-method__body ul:not(.link-row) { display: grid; gap: var(--s-2); padding-left: 1.2em; }
+.thanks-method__body > * + * { margin-top: var(--s-3); }
 .thanks-empty { padding: var(--s-6); border-radius: var(--r-m); background: var(--paper); color: var(--ink-2); }
 .ranking-more { justify-self: start; }
 .ranking-more[hidden] { display: none; } /* .btn's display would win over the attribute */

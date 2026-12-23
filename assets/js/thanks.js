@@ -87,6 +87,13 @@
     more.textContent = fill(T.show_all, { count: num(shown.length) });
   }
 
+  // "How we count" is folded; a link to it opens it. Browsers that open a
+  // <details> for a link to something inside it do this without the script.
+  const method = $('#method');
+  const openMethod = () => { method.closest('details').open = true; };
+  if (location.hash === '#method') openMethod();
+  $$('a[href="#method"]').forEach(a => a.addEventListener('click', openMethod));
+
   let moved = false;
   ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
 
@@ -103,7 +110,7 @@
       $('#repo-list').innerHTML = D.repos.map(r => `<a href="https://github.com/${esc(r)}">${esc(r)}</a>`).join(ZH ? '、' : ', ');
       render();
       // The lists just pushed everything below them down. If the reader came for
-      // one of those sections (#board, #method) and hasn't moved, take them back.
+      // one of those (#board, #method) and hasn't moved, take them back.
       if (!moved && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' });
     })
     .catch(() => {

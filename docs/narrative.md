@@ -57,11 +57,11 @@ The **Community page** (`/community/`) gathers everything about people:
 1. **How to contribute.** Issues and discussions, the coding guidelines, the
    RFC process. (Not the book's "Before You Contribute", which is one line.)
 2. **Thank you.** The top 10 people, then the top 5 organizations; buttons
-   show the rest. The list is short so that it doesn't bury the board.
+   show the rest. The list is short so that it doesn't bury the board. "How
+   we count" closes the section, folded: a detail for the few who want it.
 3. **Board of governance.** Two co-chairs and three members, with
    pen-and-ink portraits. It isn't under "Thank you": the project would be
    thanking its own leaders.
-4. **How we count.**
 
 ## Rules for the copy
 

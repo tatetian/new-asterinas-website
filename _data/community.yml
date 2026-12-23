@@ -1,5 +1,6 @@
-# Community page copy: how to contribute, the thank-you, the board, how we
-# count. The page script (assets/js/thanks.js) reads the `js` block; {n}, {phrase}, {date} and {count} are filled in at run time.
+# Community page copy: how to contribute, the thank-you (with how we count),
+# the board. The page script (assets/js/thanks.js) reads the `js` block; {n},
+# {phrase}, {date} and {count} are filled in at run time.
 
 en:
   title: Community
