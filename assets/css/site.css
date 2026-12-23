@@ -84,6 +84,7 @@
 .thanks-method p + p, .thanks-method p + ul, .thanks-method ul + p { margin-top: var(--s-3); }
 .thanks-empty { padding: var(--s-6); border-radius: var(--r-m); background: var(--paper-2); color: var(--ink-2); }
 .ranking-more { justify-self: start; }
+.ranking-more[hidden] { display: none; } /* .btn's display would win over the attribute */
 
 /* ── 404 ────────────────────────────────────────────────────── */
 .not-found { padding-block: clamp(80px, 12vw, 160px); }

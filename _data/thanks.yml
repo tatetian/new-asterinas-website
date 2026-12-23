@@ -9,7 +9,7 @@ en:
   score_rule: 1 point per commit and per 50 changed lines
   how: How we count
   orgs_title: Organizations
-  orgs_note: A person’s work in a year counts for an organization when they committed with its email that year.
+  orgs_note: Affiliations are inferred from the email addresses in commits, so they may not be accurate.
   people_title: People
   method_title: How we count
   method:
@@ -34,6 +34,7 @@ en:
     points: points
     independent: Independent or unknown
     show_all: "Show all {count}"
+    show_all_orgs: Show all organizations
     show_everyone: Show everyone
     error: The contribution data couldn’t be loaded. Please try again later.
     locale: en-US
@@ -46,7 +47,7 @@ zh:
   score_rule: 每次提交、每 50 行改动各计 1 分
   how: 计分方式
   orgs_title: 单位
-  orgs_note: 某人某一年的贡献，若当年用某单位的邮箱提交过代码，就计入该单位。
+  orgs_note: 贡献者所属单位根据提交所用的邮箱地址推断，可能不够准确。
   people_title: 贡献者
   method_title: 计分方式
   method:
@@ -71,6 +72,7 @@ zh:
     points: 分
     independent: 个人或未知
     show_all: "显示全部 {count} 位"
+    show_all_orgs: 显示全部单位
     show_everyone: 显示全部
     error: 贡献数据加载失败，请稍后再试。
     locale: zh-CN

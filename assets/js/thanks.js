@@ -11,10 +11,11 @@
   const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
   const num = n => n.toLocaleString('en-US');
   const PAGE = 40; // people shown before "Show all"
+  const TOP_ORGS = 5; // organizations shown before "Show all organizations"
 
   const per = $('#periods'), orgsEl = $('#orgs'), rk = $('#ranking'), sum = $('#contrib-sum');
-  const chip = $('#org-filter'), more = $('#ranking-more');
-  let D, period = 'all', filter = null, showAll = false;
+  const chip = $('#org-filter'), more = $('#ranking-more'), orgsMore = $('#orgs-more');
+  let D, period = 'all', filter = null, showAll = false, showAllOrgs = false;
 
   const orgName = id => {
     if (id === null) return T.independent;
@@ -36,11 +37,14 @@
     const [, phrase] = T.periods[period];
     sum.innerHTML = fill(esc(T.summary), { n: `<strong style="color:var(--ink)">${P.contributors}</strong>`, phrase: esc(phrase) });
 
-    // Organizations: ranked bars, largest first; "Independent or unknown" last and gray.
+    // Organizations: ranked bars, largest first; "Independent or unknown" last
+    // and gray. Only the top few show until asked for the rest.
     const rows = P.orgs.filter(o => o.score > 0);
     const max = Math.max(1, ...rows.map(o => o.score));
     const total = rows.reduce((a, o) => a + o.score, 0) || 1;
-    orgsEl.innerHTML = rows.map(o => {
+    const named = rows.filter(o => o.id !== null);
+    orgsMore.hidden = showAllOrgs || named.length <= TOP_ORGS;
+    orgsEl.innerHTML = (orgsMore.hidden ? rows : named.slice(0, TOP_ORGS)).map(o => {
       const other = o.id === null;
       const name = esc(orgName(o.id));
       const label = fill(o.people === 1 ? T.people_one : T.people_many, { count: num(o.people) });
@@ -90,12 +94,13 @@
       per.innerHTML = Object.keys(D.periods).map(k => `<button type="button" role="tab" data-period="${k}">${esc((T.periods[k] || [k])[0])}</button>`).join('');
       $$('button', per).forEach(b => b.addEventListener('click', () => { period = b.dataset.period; showAll = false; render(); }));
       more.addEventListener('click', () => { showAll = true; render(); });
+      orgsMore.addEventListener('click', () => { showAllOrgs = true; render(); });
       const date = new Date(D.generated + 'T00:00:00Z').toLocaleDateString(T.locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
       $('#data-date').textContent = fill(T.updated, { date });
       $('#repo-list').innerHTML = D.repos.map(r => `<a href="https://github.com/${esc(r)}">${esc(r)}</a>`).join(ZH ? '、' : ', ');
       render();
     })
     .catch(() => {
-      orgsEl.insertAdjacentHTML('beforebegin', `<p class="thanks-empty">${esc(T.error)}</p>`);
+      rk.insertAdjacentHTML('beforebegin', `<p class="thanks-empty">${esc(T.error)}</p>`);
     });
 }

@@ -13,14 +13,15 @@ nav: thanks
         <div class="segmented" role="tablist" aria-label="{{ k.period_label }}" id="periods"></div>
         <p class="data-note"><span id="data-date">{{ k.updated_nightly }}</span><span>{{ k.score_rule }}</span><a href="#method">{{ k.how }}</a></p>
       </header>
-      <section class="thanks__part" aria-labelledby="orgs-title">
-        <div class="thanks__part-head"><h2 class="t-h3" id="orgs-title">{{ k.orgs_title }}</h2><p>{{ k.orgs_note }}</p></div>
-        <ol class="orgs" id="orgs"></ol>
-      </section>
       <section class="thanks__part" aria-labelledby="people-title">
         <div class="thanks__part-head"><h2 class="t-h3" id="people-title">{{ k.people_title }}</h2><span id="org-filter"></span></div>
         <ol class="ranking" id="ranking"></ol>
         <button class="btn btn--secondary btn--sm ranking-more" type="button" id="ranking-more" hidden></button>
+      </section>
+      <section class="thanks__part" aria-labelledby="orgs-title">
+        <div class="thanks__part-head"><h2 class="t-h3" id="orgs-title">{{ k.orgs_title }}</h2><p>{{ k.orgs_note }}</p></div>
+        <ol class="orgs" id="orgs"></ol>
+        <button class="btn btn--secondary btn--sm ranking-more" type="button" id="orgs-more" hidden>{{ k.js.show_all_orgs }}</button>
       </section>
       <noscript><p class="thanks-empty"><a href="{{ '/assets/data/thank-you.json' | relative_url }}">thank-you.json</a></p></noscript>
     </div>
