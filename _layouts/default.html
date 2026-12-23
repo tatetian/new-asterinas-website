@@ -11,13 +11,13 @@
 {{ content }}
 </main>
 {% include footer.html %}
-<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {%- if page.layout == "home" %}
-<script src="{{ '/assets/js/gallery.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/js/innovations.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/gallery.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/innovations.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {%- endif %}
 {%- for s in page.scripts %}
-<script src="{{ s | relative_url }}" defer></script>
+<script src="{{ s | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {%- endfor %}
 </body>
 </html>
