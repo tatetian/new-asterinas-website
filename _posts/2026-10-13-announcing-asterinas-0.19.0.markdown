@@ -3,6 +3,7 @@ layout: post
 title:  "Announcing Asterinas 0.19.0"
 date:   2026-10-13 09:00:00 +0800
 author: "Hongliang Tian"
+summary: "A graphics subsystem that runs Xorg and OpenGL games, Arm as the fourth CPU architecture, and Asterinas building and booting itself."
 ---
 
 The [Asterinas](https://github.com/asterinas/asterinas) community is happy to announce a new version of Asterinas, [0.19.0](https://github.com/asterinas/asterinas/releases/tag/v0.19.0)!

@@ -44,6 +44,9 @@ github:
 links:
   book: /book/
   publications: /book/index.html#publications
+  contribute: /book/to-contribute/
+  # This website's own repository. Change it if the website moves (docs/deployment.md).
+  source: https://github.com/tatetian/new-asterinas-website
 
 exclude:
   - AGENTS.md

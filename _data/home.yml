@@ -25,16 +25,16 @@ en:
   features:
     - icon: safety
       title: Safety
-      text: Rust, the framekernel design and formal verification work together to eliminate memory-safety bugs from the kernel, once and for all.
+      text: Safe Rust keeps memory-safety bugs out of most of the kernel. The core that may use unsafe Rust is small enough to audit, and key parts of it are formally verified.
     - icon: performance
       title: Performance
       text: Safety and security come without costly hardware isolation or protection mechanisms, so the kernel keeps the speed of a monolithic design.
     - icon: generality
       title: Generality
-      text: Runs on x86, ARM and RISC-V, in virtual machines, on laptops and on servers.
+      text: Runs on x86-64, ARM and RISC-V, with x86-64 the most mature. Built for virtual machines first, it has also booted on a laptop.
     - icon: compatibility
       title: Compatibility
-      text: Over 240 Linux system calls, and an experimental Linux distribution, Asterinas NixOS.
+      text: Over 100 popular packages verified, from Firefox and QEMU to the AI coding agent Codex, on top of more than 240 Linux system calls.
 
   perlis:   # opens the innovation lead, linked to its source
     text: “A language that doesn’t affect the way you think about programming is not worth knowing.”
@@ -88,9 +88,10 @@ en:
   tier_sponsors: Sponsors
   sponsor_placeholder: Sponsor
   thanks_more: Everyone who contributes
+  contribute: How to contribute
 
   board_title: Board of governance
-  board_lead: The board steers Asterinas. It makes the project’s big decisions, and the maintainers follow its lead.
+  board_lead: The board guides the project’s direction and makes its major decisions. Maintainers and contributors carry the work forward, in the open.
   role_chair: Co-chair
   role_member: Member
 
@@ -176,16 +177,16 @@ zh:
   features:
     - icon: safety
       title: 安全
-      text: Rust、框内核架构与形式化验证相结合，从根本上消除内核中的内存安全漏洞。
+      text: 内核的绝大部分用安全 Rust 编写，从源头避免内存安全漏洞；可以使用 unsafe Rust 的核心足够小，便于审计，其中的关键部分已通过形式化验证。
     - icon: performance
       title: 快速
       text: 安全无需依赖代价高昂的硬件隔离或保护机制，内核因此保持宏内核的速度。
     - icon: generality
       title: 通用
-      text: 支持 x86、ARM 和 RISC-V，可运行在虚拟机、笔记本电脑和服务器上。
+      text: 支持 x86-64、ARM 和 RISC-V，其中 x86-64 最为成熟。它首先面向虚拟机，也已在笔记本电脑上成功启动。
     - icon: compatibility
       title: 兼容
-      text: 支持 240 多个 Linux 系统调用，并提供实验性的 Linux 发行版 Asterinas NixOS。
+      text: 已验证 100 多个常用软件包，从 Firefox、QEMU 到 AI 编程智能体 Codex；支持 240 多个 Linux 系统调用。
 
   perlis:
     text: “不能影响你编程思维方式的语言，不值得学习。”
@@ -239,9 +240,10 @@ zh:
   tier_sponsors: 赞助单位
   sponsor_placeholder: 赞助单位
   thanks_more: 致谢每一位贡献者
+  contribute: 如何参与贡献
 
   board_title: 理事会
-  board_lead: "理事会为星绽掌舵：项目的重大决策由理事会作出，维护者据此推进。"
+  board_lead: "理事会把握项目方向，作出重大决策；维护者与贡献者以开放协作的方式推动项目前进。"
   role_chair: 联合主席
   role_member: 理事
 

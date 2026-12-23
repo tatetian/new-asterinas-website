@@ -146,7 +146,7 @@ layout: default
       <p class="t-lead">{{ h.thanks_lead }}</p>
     </div>
     {% include sponsors.html %}
-    <ul class="link-row sponsors__more"><li><a href="{{ pre | append: '/thank-you/' | relative_url }}">{{ h.thanks_more }}{% include icon.html name="arrow-right" %}</a></li></ul>
+    <ul class="link-row sponsors__more"><li><a href="{{ pre | append: '/thank-you/' | relative_url }}">{{ h.thanks_more }}{% include icon.html name="arrow-right" %}</a></li><li><a href="{{ site.links.contribute | relative_url }}">{{ h.contribute }}{% include icon.html name="arrow-right" %}</a></li></ul>
   </div>
 </section>
 

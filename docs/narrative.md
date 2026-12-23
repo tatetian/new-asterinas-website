@@ -30,7 +30,9 @@ kernel has: the framekernel, kernelets and Graft.
    first: it says "asterinas", while the Firefox one shows the Rust project's
    page and its "Get started" button.
 2. **Why Asterinas.** Four features: safety, performance, generality,
-   compatibility.
+   compatibility. Each claims only what the book or a release post backs up:
+   the architectures' tiers (`/book/kernel/`), the verified packages and the
+   system-call count.
 3. **Rethinking the OS kernel in Rust.** The lead opens with Alan Perlis's
    epigram, "A language that doesn't affect the way you think about
    programming is not worth knowing", linked to its source, and ends on
@@ -48,7 +50,7 @@ kernel has: the framekernel, kernelets and Graft.
    sandboxing and confidential VMs; later, bare-metal servers, vehicles and
    embodied AI.
 5. **Thank you.** Sponsors in two tiers, *Lead sponsors* and *Sponsors*, and
-   a link to the Thank-you page.
+   links to the Thank-you page and the contribution guide.
 6. **Board of Governance.** Two co-chairs and three members, with
    pen-and-ink portraits.
 

@@ -27,3 +27,16 @@ document.addEventListener('DOMContentLoaded', function () {
     if (heading) a.textContent = heading.textContent.trim();
   });
 });
+
+// Redraws the diagrams when the reader switches between a light and a dark
+// theme. Mermaid draws them once, in the colors of the theme the page loaded
+// with; mdbook-mermaid's own reload looks for theme buttons by the ids they
+// had before mdBook 0.5.
+(function () {
+  var html = document.documentElement;
+  var isDark = function () { return /\b(navy|coal|ayu)\b/.test(html.className); };
+  var drawn = isDark();
+  new MutationObserver(function () {
+    if (isDark() !== drawn && document.querySelector('.mermaid')) location.reload();
+  }).observe(html, { attributes: true, attributeFilter: ['class'] });
+})();

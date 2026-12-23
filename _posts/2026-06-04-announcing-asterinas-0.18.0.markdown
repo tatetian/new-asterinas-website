@@ -3,6 +3,7 @@ layout: post
 title:  "Announcing Asterinas 0.18.0"
 date:   2026-06-04 09:00:00 +0800
 author: "Hongliang Tian"
+summary: "A major step toward secure containers with Kata and CoCo, support for GDB and strace, and over 100 popular packages verified on Asterinas NixOS."
 ---
 
 The [Asterinas](https://github.com/asterinas/asterinas) community is happy to announce a new version of Asterinas, [0.18.0](https://github.com/asterinas/asterinas/releases/tag/v0.18.0)!

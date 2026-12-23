@@ -46,8 +46,9 @@ then re-run the workflow.
   reviewed.
 - **Later:** to replace `asterinas.github.io`, the repository's content
   moves to (or replaces) the `asterinas/asterinas.github.io` repository,
-  whose Pages source is also set to GitHub Actions. Nothing in the site
-  needs to change: the base path becomes empty.
+  whose Pages source is also set to GitHub Actions. In the site,
+  only `links.source` in `_config.yml` (this repository's address) needs to
+  change; the base path becomes empty.
 
   Today `asterinas.github.io/book/` is served by a separate repository,
   `asterinas/book`, which the asterinas repository's CI publishes to. When

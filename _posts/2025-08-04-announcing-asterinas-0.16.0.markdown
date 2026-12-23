@@ -3,6 +3,7 @@ layout: post
 title:  "Announcing Asterinas 0.16.0"
 date:   2025-08-04 21:00:00 +0800
 author: "Hongliang Tian"
+summary: "Initial support for LoongArch, nine new system calls, and Asterinas booting on a Lenovo laptop."
 ---
 
 The Asterinas community is happy to announce a new version of Asterinas, 0.16.0!

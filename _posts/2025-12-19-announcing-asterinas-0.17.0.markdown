@@ -3,6 +3,7 @@ layout: post
 title:  "Announcing Asterinas 0.17.0"
 date:   2025-12-19 09:00:00 +0800
 author: "Hongliang Tian"
+summary: "Introducing Asterinas NixOS, our first distribution, with XFCE, Podman and systemd, plus a formal RFC process and much-improved RISC-V support."
 ---
 
 The [Asterinas](https://github.com/asterinas/asterinas) community is happy to announce a new version of Asterinas, [0.17.0](https://github.com/asterinas/asterinas/releases/tag/v0.17.0)!

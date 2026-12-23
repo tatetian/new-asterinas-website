@@ -29,7 +29,6 @@
 
 /* ── Blog ───────────────────────────────────────────────────── */
 .blog-page { padding-block: clamp(48px, 7vw, 96px) clamp(64px, 9vw, 128px); }
-.post .badge { grid-column: 2; justify-self: start; }
 .post-head { display: grid; gap: var(--s-4); justify-items: start; max-width: var(--prose); margin-inline: auto; }
 .post-head .t-h1 { font-size: clamp(32px, 4.4vw, 52px); }
 .post-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--ink-3); font-size: var(--fs-small); }

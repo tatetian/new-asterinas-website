@@ -31,6 +31,7 @@ en:
     blog: Blog
     thanks: Thank you
     releases: Releases
+    contribute: Contribute
     github: GitHub
     rss: RSS feed
     framekernel: Framekernel
@@ -80,6 +81,7 @@ zh:
     blog: 博客
     thanks: 致谢
     releases: 版本发布
+    contribute: 参与贡献
     github: GitHub
     rss: RSS 订阅
     framekernel: 框内核
