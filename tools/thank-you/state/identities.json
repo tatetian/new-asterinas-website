@@ -163,6 +163,16 @@
   "sample": "asterinas/asterinas@e75b6320ad4ee9baa2bbc27bc276afbeda99df4b",
   "seen": "2024-12-26"
  },
+ "1847b16009788d44": {
+  "checked": "2026-12-23",
+  "gh": {
+   "id": 53438495,
+   "login": "cocopork"
+  },
+  "name": "Nan Zhang",
+  "sample": "asterinas/asterinas@a3dca0d78a713841fffa4fd6044bb9ccb091ab2f",
+  "seen": "2026-12-23"
+ },
  "1854248ddd2cb42a": {
   "checked": "2026-12-19",
   "gh": {
@@ -1206,6 +1216,16 @@
   "sample": "asterinas/asterinas@3a34935ba3ebdfbc96472e992acda5a74d3b9352",
   "seen": "2026-07-05"
  },
+ "c79cd2c609415e35": {
+  "checked": "2026-12-23",
+  "gh": {
+   "id": 68886502,
+   "login": "TankTechnology"
+  },
+  "name": "TankTechnology",
+  "sample": "asterinas/asterinas@2bb72d5e4f3599788d829523cba738e8d180582f",
+  "seen": "2026-12-23"
+ },
  "c91273204706b56e": {
   "checked": "2026-12-19",
   "gh": {
@@ -1303,8 +1323,8 @@
    "login": "chinrw"
   },
   "name": "Ruowen Qin",
-  "sample": "asterinas/asterinas@44ea402b8c98b9845f7ff6250aed00d5ab7a3565",
-  "seen": "2026-12-13"
+  "sample": "asterinas/asterinas@8bf98d7442914161561a9f67f46642134925aa7d",
+  "seen": "2026-12-23"
  },
  "d70ea1641b959fed": {
   "checked": "2026-12-19",
