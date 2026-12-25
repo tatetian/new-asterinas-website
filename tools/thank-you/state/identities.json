@@ -16,6 +16,16 @@
   "sample": "asterinas/asterinas@59c8063b688eabf8a6009721046b68a9d2d166f1",
   "seen": "2026-07-10"
  },
+ "02ab064c59a73d28": {
+  "checked": "2026-12-25",
+  "gh": {
+   "id": 107762234,
+   "login": "Plucky923"
+  },
+  "name": "Zhenchen Wang",
+  "sample": "asterinas/asterinas@2912c53908ad0e910fa7659f3b4ba1cc6b1a2d0e",
+  "seen": "2026-12-25"
+ },
  "04a5baa023318ace": {
   "checked": "2026-12-19",
   "gh": {
@@ -1153,8 +1163,8 @@
    "login": "whyprogrammer"
   },
   "name": "Neo_Wang",
-  "sample": "asterinas/asterinas@7e0f2a14ff52457620948830f3c556787a7e1063",
-  "seen": "2026-12-09"
+  "sample": "asterinas/asterinas@17a96ad2ca24b8a5ac677cbfba5ad6a4e4ef19db",
+  "seen": "2026-12-25"
  },
  "bcc919716da3527d": {
   "checked": "2026-12-19",
