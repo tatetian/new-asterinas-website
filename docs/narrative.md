@@ -47,9 +47,10 @@ kernel has: the framekernel, kernelets and Graft.
      speed of X, the security of Y": that is the framekernel's line.)
    - **Graft**: Linux's vast driver ecosystem, reused safely and efficiently,
      by running a sandboxed Linux beside Asterinas.
-4. **Roadmap.** 2027's priority is production readiness on x86-64, for agent
-   sandboxing and confidential VMs; later, bare-metal servers, vehicles and
-   embodied AI.
+4. **Roadmap.** 2027's goal is Asterinas 1.0.0, the first stable version, for
+   agent sandboxing and confidential VMs; later, bare-metal servers, vehicles
+   and embodied AI. Version 1.0.0 and production readiness (on x86-64) are one
+   milestone: always name them together.
 5. **Thank you.** Sponsors in two tiers, *Lead sponsors* and *Sponsors*, and
    links to the parts of the Community page.
 

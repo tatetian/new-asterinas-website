@@ -64,11 +64,11 @@ en:
       text: Graft is the first framework for reusing Linux drivers in a Rust OS kernel. When Asterinas runs as the host OS, Graft runs a sandboxed Linux instance alongside it and hands the devices that Linux manages over to Asterinas. A new kernel gets broad hardware support from day one.
 
   roadmap_title: Roadmap
-  roadmap_lead: In 2027, our priority is to bring Asterinas to production readiness on x86-64, with two uses first in line.
+  roadmap_lead: In 2027, our goal is to release Asterinas 1.0.0, the first stable, production-ready version, with a focus on two uses.
   roadmap:
     now:
       when: "2027"
-      title: Production readiness on x86-64
+      title: "Asterinas 1.0.0: production-ready on x86-64"
       items:
         - icon: sandbox
           title: Agent sandboxing
@@ -214,11 +214,11 @@ zh:
       text: Graft 是首个面向 Rust 操作系统内核的 Linux 驱动复用框架。当星绽作为宿主操作系统运行时，Graft 在星绽旁运行一个沙箱化的 Linux 实例，并把由 Linux 启用和管理的设备交给星绽使用。新内核因此从第一天起就拥有广泛的硬件支持。
 
   roadmap_title: 路线图
-  roadmap_lead: 2027 年，我们的首要目标是让星绽在 x86-64 上达到生产可用，率先面向以下两个场景。
+  roadmap_lead: 2027 年，我们的目标是发布星绽 1.0.0，即首个稳定、生产可用的版本，率先面向以下两个场景。
   roadmap:
     now:
       when: "2027"
-      title: 在 x86-64 上达到生产可用
+      title: 星绽 1.0.0：在 x86-64 上达到生产可用
       items:
         - icon: sandbox
           title: 智能体沙箱
