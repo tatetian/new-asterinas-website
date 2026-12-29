@@ -514,8 +514,8 @@
    "login": "Marsman1996"
   },
   "name": "Marsman1996",
-  "sample": "asterinas/asterinas@c9affe7d46f9d0de9581e3a11e800958d2b639a0",
-  "seen": "2026-12-02"
+  "sample": "asterinas/asterinas@6764cd88768b6d57afb58385e2199c367bb7c1a4",
+  "seen": "2026-12-29"
  },
  "50db774ad00bdceb": {
   "checked": "2026-12-19",
@@ -835,8 +835,8 @@
    "login": "Halifuda"
   },
   "name": "Halifuda",
-  "sample": "asterinas/asterinas@b551980b098f4afd8376da313682459b587e1ba9",
-  "seen": "2026-12-10"
+  "sample": "asterinas/asterinas@c4fefe5206fea84377d685b6a51099f6cc3c8c49",
+  "seen": "2026-12-29"
  },
  "7e327af3f6c10375": {
   "checked": "2026-12-19",
@@ -902,8 +902,8 @@
    "login": "lrh2000"
   },
   "name": "Ruihan Li",
-  "sample": "asterinas/asterinas@0039f7c5c98c4cc7786eeff17fecb2302ff4b0ff",
-  "seen": "2026-12-28"
+  "sample": "asterinas/asterinas@8daea83ccd0367f451d25edd441a333804ec9ae5",
+  "seen": "2026-12-29"
  },
  "8e493ca91b41e2b7": {
   "checked": "2026-12-19",
@@ -1467,6 +1467,16 @@
   "sample": "asterinas/asterinas@885e0f5c411725f30f47a10d76d7cdd18de769d9",
   "seen": "2026-11-27"
  },
+ "e7fcba7640b0d2ef": {
+  "checked": "2026-12-29",
+  "gh": {
+   "id": 157275997,
+   "login": "StellunaCitron"
+  },
+  "name": "StellunaCitron",
+  "sample": "asterinas/asterinas@ffa9c577b4e21d37ce0dd13e47acca10f69bf3ef",
+  "seen": "2026-12-29"
+ },
  "e884f7e74272976e": {
   "checked": "2026-12-29",
   "gh": {
@@ -1564,6 +1574,16 @@
   "sample": "asterinas/asterinas@a42b4cd078cb24b0f4c49e1a05a86a997a32a79e",
   "seen": "2026-01-04"
  },
+ "f6042218eba4878d": {
+  "checked": "2026-12-29",
+  "gh": {
+   "id": 144111914,
+   "login": "Lit-Codegit"
+  },
+  "name": "Lit-CodegitMac",
+  "sample": "asterinas/asterinas@66479b54ae2872b6091d4d00017faaf3dce684ad",
+  "seen": "2026-12-29"
+ },
  "f9e6d82e20b5065f": {
   "checked": "2026-04-20",
   "gh": {
@@ -1603,6 +1623,16 @@
   "name": "Bet4",
   "sample": "asterinas/asterinas@06171fdb67bdd5789e2b05e021ef8dfa39da2851",
   "seen": "2026-08-27"
+ },
+ "fb89ec91429f8783": {
+  "checked": "2026-12-29",
+  "gh": {
+   "id": 102978772,
+   "login": "carlosqwqqwq"
+  },
+  "name": "Yang Wang",
+  "sample": "asterinas/asterinas@5430f5a0c96dbd11d3844d732e206c7634730015",
+  "seen": "2026-12-29"
  },
  "fde3dcf682cd05f1": {
   "checked": "2026-12-19",
